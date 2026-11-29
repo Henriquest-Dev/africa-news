@@ -1768,12 +1768,16 @@ function render(T) {
     let y = groundY(shot.set, x, z);
     if (s.a === 'lie') { y = 0.9; z += 0.6; }
     if (s.a === 'sitbed') { y = 0.6; z -= 0.9; }
+    // lift: altura extra (m) — número ou [de, até] ao longo do plano; flutua com um leve balanço (gravidade zero)
+    if (s.lift !== undefined) { const L = Array.isArray(s.lift) ? lerp(s.lift[0], s.lift[1], smooth(u)) : s.lift; y += L + (L > 0.05 ? Math.sin(T * 1.7 + c.seed) * 0.06 : 0); }
     c.root.position.set(x, y, z);
     c.root.rotation.set(0, ry, 0);
     const dist = s.to ? Math.hypot(s.to[0] - s.p[0], s.to[1] - s.p[1]) * k : 0;
     const talking = speaker === n;
     pose(c, s.a || 'idle', { t: T, lt, u, amp: talking ? amp : 0, talking, walkPhase: dist * (s.a === 'run' ? 3.2 : 4.2), moving, style2: !!shot.style2 });
     c.root.rotation.y = ry;
+    // tilt: inclinação/rodopio em graus — número ou [de, até] (ex. a girar no ar)
+    if (s.tilt !== undefined) { const tl = Array.isArray(s.tilt) ? lerp(s.tilt[0], s.tilt[1], smooth(u)) : s.tilt; c.root.rotation.z = tl * D2R; } else c.root.rotation.z = 0;
     setFace(c, s.e || 'neutral', talking ? amp : 0, T, shot.wink !== undefined && u > shot.wink && n === 'zinho');
     for (const [pk, pm] of Object.entries(c.props)) pm.visible = pk === 'cane' ? true : s.prop === pk;
   }

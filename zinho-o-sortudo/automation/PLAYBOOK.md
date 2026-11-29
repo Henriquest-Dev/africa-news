@@ -18,7 +18,21 @@ Nunca copiar roteiros, personagens ou títulos de outros canais — só formatos
 A sessão de produção corre todos os dias às 03:23 de Maputo (01:23 UTC) e prepara o Short desse dia
 (upload privado com `publishAt` às 15:00 UTC).
 
-## Formatos dos Shorts (desde 23/11/2026, escolhidos pelo dono do canal) — SUBSTITUI a série das portas
+## Formato atual (desde 29/11/2026, pedido do dono) — "E se você…?" estilo Toddyn — SUBSTITUI os formatos abaixo
+
+O dono disse que os Shorts curtos com diálogos "não fazem sentido" e estão a flopar, e pediu para seguir o estudo do
+vídeo do Toddyn (ver `automation/ESTUDO-TODDYN.md`). A partir de agora:
+
+- **Pergunta "E se você…?"** (física impossível, lógica de jogo, curiosidade, sobrevivência ou terror curto),
+  narrada na **2.ª pessoa** ("Imagina que você…"); o **Zinho faz a experiência** no mundo dele.
+- **62–80 s** (mais de 1 minuto para valer no TikTok), vertical 1080x1920, só NARRADOR (sem diálogos entre crianças).
+- **Estrutura de 5 partes:** Gancho (≤3 s, a pergunta em texto grande no topo) → Contextualização → Progressão
+  (pequenas recompensas a cada ~6 s) → Escala (obstáculo / inesperado) → Payoff (entrega a promessa + reviravolta).
+- Uma só ideia, causa → efeito em cada plano. Resumir numa frase antes de escrever.
+- Narração primeiro, imagem segue o áudio; pré-visualização, corrigir, só depois render final.
+- Ideias nossas, nunca os títulos ou roteiros do Toddyn.
+
+## Formatos dos Shorts (23/11 a 28/11/2026 — SUBSTITUÍDO pelo formato "E se você…?" acima)
 
 O dono do canal disse que os vídeos de portas "não têm sentido" (cenas soltas sem ligação: cozinha → sala → rua).
 A partir de 24/11 a **série das portas acabou**. Rodar estes três formatos, todos com **pegada Roblox**:

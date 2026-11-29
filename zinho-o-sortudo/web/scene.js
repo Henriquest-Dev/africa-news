@@ -16,6 +16,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const HQ = new URLSearchParams(location.search).get('hq') === '1';
 // visual de bonecos de blocos (?blocky=1): corpo, braços e pernas em caixas, cabeça em bloco arredondado, sem contorno
 const BLOCKY = new URLSearchParams(location.search).get('blocky') === '1';
+const RETRO = new URLSearchParams(location.search).get('retro') === '1';   // texturas low-res estilo jogo antigo (assets/textures/retro)
 // proporções de boneco de blocos "R6": pernas do tamanho do tronco, cabeça pequena (medidas tiradas do rig Noob)
 const R6 = { legH: 0.56, hipY: 0.64, head: 0.56, headY: 0.87 };
 
@@ -364,11 +365,12 @@ const PR = {};
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const o = (y % 2) * 16; g.fillStyle = ['#c7c1b5', '#aea79b', '#bdb6aa', '#cfc9bd'][(x * 7 + y * 3) % 4]; g.fillRect(x * 32 + o + 2, y * 32 + 2, 28, 28); } });
   stoneTex.wrapS = stoneTex.wrapT = THREE.RepeatWrapping; stoneTex.repeat.set(5, 5);
   const stone = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.9 });
+  stone.userData.retro = ['PavingStones126A', 2.2, 0];
   const pathTex = stoneTex.clone(); pathTex.needsUpdate = true; pathTex.repeat.set(1.2, 8);
   mk(G.box(500, 0.1, 500), M('#86c96b'), { p: [0, -0.05, 0], parent: P, ol: 0, cast: false });
   mk(G.cyl(11, 11, 0.08, 64), stone, { p: [0, 0.04, 0], parent: P, ol: 0, cast: false });
   mk(new THREE.TorusGeometry(11, 0.18, 8, 64), M('#8f887c'), { p: [0, 0.08, 0], r: [Math.PI / 2, 0, 0], parent: P, ol: 0, cast: false });
-  for (const a of [0, 1, 2, 3]) { const pm = new THREE.MeshStandardMaterial({ map: pathTex, roughness: 0.9 }); const m = mk(G.box(3.4, 0.07, 30), pm, { p: [Math.sin(a * Math.PI / 2) * 25, 0.035, Math.cos(a * Math.PI / 2) * 25], r: [0, a * Math.PI / 2, 0], parent: P, ol: 0, cast: false }); }
+  for (const a of [0, 1, 2, 3]) { const pm = new THREE.MeshStandardMaterial({ map: pathTex, roughness: 0.9 }); pm.userData.retro = ['PavingStones126A', 2.2, 0]; const m = mk(G.box(3.4, 0.07, 30), pm, { p: [Math.sin(a * Math.PI / 2) * 25, 0.035, Math.cos(a * Math.PI / 2) * 25], r: [0, a * Math.PI / 2, 0], parent: P, ol: 0, cast: false }); }
   // fonte
   const sm = M('#d8d2c4'), wm = new THREE.MeshStandardMaterial({ color: '#3fb6e8', roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.85, emissive: '#0d4f73', emissiveIntensity: 0.3 });
   PR.fount = new THREE.Group(); P.add(PR.fount);
@@ -2446,4 +2448,40 @@ async function loadModels() {
   for (let i = 0; i < 12; i++) { const a = hash(i * 6.6) * Math.PI * 2, r = 6 + hash(i * 3.1) * 14; put(wild, rocks[i % rocks.length], Math.cos(a) * r, Math.sin(a) * r - 6, 1.5 + hash(i) * 2, hash(i * 2) * 6); }
   for (let i = 0; i < 9; i++) { const a = -Math.PI * 0.95 + i * 0.24, r = 48 + hash(i) * 12; put(wild, cliffs[i % cliffs.length], Math.cos(a) * r, Math.sin(a) * r, 2.2 + hash(i * 3) * 1.2, hash(i * 5) * 6); }
 }
-loadModels().catch((e) => console.error('modelos:', e.message)).finally(() => { window.__loaded = true; });
+// ─── RETRO: texturas de baixa resolução (ambientCG, CC0) aplicadas aos cenários, estilo jogo antigo ───
+// Cada material liso é trocado por um com textura (pixels nítidos, NearestFilter), repetida pelo tamanho real da peça.
+async function applyRetro() {
+  const ok = await fetch('/assets/textures/retro/Grass004.png', { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
+  if (!ok) return;
+  const TL = new THREE.TextureLoader(), cache = {};
+  const tex = async (n) => cache[n] ??= await TL.loadAsync(`/assets/textures/retro/${n}.png`).then((t) => {
+    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestMipmapLinearFilter; t.anisotropy = 4; return t; });
+  // cor original → [textura, metros por repetição, quanto da cor original fica (0 = textura pura)]
+  const byColor = {
+    '#86c96b': ['Grass004', 3, 0.35], '#cfc6b6': ['Tiles139', 1.6, 0.1], '#ebe1c6': ['Plaster001', 3, 0.5], '#e3d7b8': ['Plaster001', 3, 0.5],
+    '#d8d2c4': ['Concrete034', 2, 0.2], '#c8b89a': ['Rock063', 2, 0.3], '#a8987a': ['Rock063', 2, 0.3], '#8f887c': ['Concrete034', 2, 0.2],
+    '#c8553d': ['RoofingTiles013A', 2, 0.55], '#3a5a8a': ['RoofingTiles013A', 2, 0.6], '#b9472f': ['RoofingTiles013A', 2, 0.55], '#8e3b2e': ['RoofingTiles013A', 2, 0.55],
+    '#9a6a3a': ['Planks037A', 1.5, 0.3], '#8a5a34': ['Planks037A', 1.5, 0.3], '#6d4528': ['Planks037A', 1.5, 0.3], '#7a4a2a': ['Planks037A', 1.2, 0.3],
+    '#a0522d': ['Planks037A', 1.2, 0.3], '#6d4c41': ['Planks037A', 1.2, 0.3], '#d4a373': ['WoodFloor043', 1.2, 0.4], '#2b2f3a': ['Metal049A', 1.5, 0.6],
+  };
+  const walls = ['#f5deb3', '#9fd3e6', '#f4a7a0', '#a8e0b5', '#f2c14e', '#c9b3e6', '#f0a35e', '#b8d98a'];   // paredes das casas: reboco com a cor da casa
+  walls.forEach((c, i) => { byColor[c] = [i % 3 === 0 ? 'Bricks105' : 'PaintedPlaster017', i % 3 === 0 ? 2.2 : 3, i % 3 === 0 ? 0.35 : 0.75]; });
+  const white = new THREE.Color('#ffffff'), size = V(), box = new THREE.Box3();
+  for (const set of Object.values(sets)) {
+    const meshes = []; set.traverse((m) => { if (m.isMesh && m.material && !Array.isArray(m.material)) meshes.push(m); });
+    for (const m of meshes) {
+      const mat = m.material, hex = '#' + mat.color?.getHexString?.();
+      let spec = !mat.map && !mat.transparent && byColor[hex];
+      if (!spec && mat.userData?.retro) spec = mat.userData.retro;      // materiais com textura de canvas marcados à mão (calçada da praça)
+      if (!spec) continue;
+      const [name, tile, keep] = spec, t = (await tex(name)).clone(); t.needsUpdate = true;
+      box.setFromObject(m).getSize(size);
+      const flat = size.y < Math.min(size.x, size.z) * 0.2;
+      t.repeat.set(Math.max(1, (flat ? size.x : Math.max(size.x, size.z)) / tile), Math.max(1, (flat ? size.z : size.y) / tile));
+      const nm = mat.clone(); nm.map = t; nm.color = mat.color.clone().lerp(white, 1 - keep);
+      if (nm.roughness !== undefined) nm.roughness = 0.95;
+      m.material = nm;
+    }
+  }
+}
+loadModels().then(() => (RETRO ? applyRetro() : null)).catch((e) => console.error('modelos:', e.message)).finally(() => { window.__loaded = true; });

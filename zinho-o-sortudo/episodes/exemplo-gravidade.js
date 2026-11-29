@@ -11,7 +11,7 @@ const COUNT = (n) => ({ t: `${n}`, s: 'segundos sem gravidade', at: 0, top: true
 
 export default [
   // ── GANCHO (0–3 s): a pergunta + a imagem mais estranha do vídeo ──
-  P({ who: 'NAR', text: 'E se a gravidade desligasse por dez segundos?', hq: true, blocky: true, min: 2.8,
+  P({ who: 'NAR', text: 'E se a gravidade desligasse por dez segundos?', hq: true, blocky: true, retro: true, min: 2.8,
     music: 'file:assets/music/fundo.mp3', musicGain: 0.2, duck: 0.6, voiceSpeed: 1.08, lead: 0.0, tail: 0.15,
     cam: { at: 'zinho', d: 3.4, yaw: 15, h: -0.6, push: 0.3, fov: 60 },
     actors: { zinho: zf([2.2, 2.6], { a: 'cheer', e: 'happy', tilt: [-15, 15] }) },

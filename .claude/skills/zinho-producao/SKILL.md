@@ -65,6 +65,15 @@ Andar/correr: `p: [x, z], to: [x, z], a: 'walk'|'run'`.
 `door` (porta proibida), `meteorGlow`, `card` (texto grande), `shake`, `sfx: [['boom'|'thud'|'whoosh'|'clang'|
 'ding'|'bonk'|'sparkle'|'powerdown', t]]`.
 
+## Modo RETRO e pacotes gratuitos (desde 29/11/2026)
+- `retro: true` no 1.º plano (como `hq`/`blocky`): troca as cores lisas dos cenários por texturas de baixa resolução
+  (relva, calçada, tijolo, reboco, telha, madeira, metal, chão da sala) — visual de jogo antigo, como o Toddyn.
+  Texturas em `assets/textures/retro/*.png` (ambientCG, CC0). Para mapear uma cor nova, editar `byColor` em `applyRetro()`.
+- Modelos 3D Quaternius (CC0) em `assets/packs/` (carros, ruas modulares, mobília, natureza, transportes) — ainda por
+  ligar ao motor.
+- Tudo isto fica fora do git: depois de a sessão reiniciar, `bash tools/baixar-assets.sh` volta a baixar.
+- Atores: `lift` (altura extra em m, número ou [de, até]) e `tilt` (rodopio em graus) — para gravidade zero, voar, cair.
+
 ## Assets do dono do canal (em `assets/models/`, fora do git)
 - `r15.obj` (corpo R15), `noob.glb` (referência do Noob), `sword.obj` + `sword_diffuse.png`.
 - Forest Pack: `trees.fbx`, `rocks.fbx`, `cliffs.fbx` (pintados por altura).

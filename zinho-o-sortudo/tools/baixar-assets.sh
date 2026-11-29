@@ -20,7 +20,7 @@ im.quantize(colors=48,dither=Image.Dither.FLOYDSTEINBERG).convert('RGB').save('a
 done
 # 2) Quaternius (CC0) — pastas públicas do Google Drive
 pip install -q gdown >/dev/null 2>&1
-for p in "cars 1fKlbDry77iY8KlEoxzUxIAZQL_XhzWlA" "modularstreets 1-YvMpLDYBIy-0Ms7ZlFmUpChTbHku8IJ" "furniture 1CLWStkb7cipC1ZdTunYJXKVqEVwtXWXK" "simplenature 18hb-5HGCLL9BS8jmxkE4h31wmHGeqfts" "publictransport 1GUIE138uPVNraiQEf33dIx9wENhttZ15"; do
+for p in "cars 1fKlbDry77iY8KlEoxzUxIAZQL_XhzWlA" "modularstreets 1-YvMpLDYBIy-0Ms7ZlFmUpChTbHku8IJ" "furniture 1CLWStkb7cipC1ZdTunYJXKVqEVwtXWXK" "simplenature 18hb-5HGCLL9BS8jmxkE4h31wmHGeqfts" "publictransport 1GUIE138uPVNraiQEf33dIx9wENhttZ15" "animatedmen 17LibivOaUidsQhSkcxP3YYvDr0n7wIwu" "animatedwomen 1c13R--fMqdR6r2MRlcKKsbPky0__T-yJ" "buildings 1uWCsV9QfnAu8u_QbwkYwOfuU3McME7CA" "simplebuildings 1r-FcNFxC6ziN0oI3GqZJdEkdzglFQHQH"; do
   set -- $p; [ -d "assets/packs/$1" ] && continue
   timeout 900 gdown --folder --quiet "https://drive.google.com/drive/folders/$2" -O "assets/packs/$1" >/dev/null 2>&1 && echo "pacote $1"
 done

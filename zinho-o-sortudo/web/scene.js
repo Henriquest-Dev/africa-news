@@ -12,6 +12,8 @@ import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 // modo de alta qualidade (?hq=1): mesmo low poly, mas com materiais PBR, luz ambiente, AO, bloom e sombras mais finas
 const HQ = new URLSearchParams(location.search).get('hq') === '1';
 // visual de bonecos de blocos (?blocky=1): corpo, braços e pernas em caixas, cabeça em bloco arredondado, sem contorno
@@ -204,9 +206,10 @@ function windowAt(parent, x, y, z, w = 1.2, h = 1.05) {
   mk(G.box(w, h, 0.14), winMat, { p: [x, y, z], parent, ol: 0, cast: false });
   mk(G.box(0.07, h, 0.16), M('#fbfbf4'), { p: [x, y, z], parent, ol: 0 });
 }
+const HOUSES = [];   // casas de cor lisa (no modo retro são trocadas por prédios Quaternius)
 function house(parent, x, z, w, h, color, o = {}) {
   const d = o.d || 5;
-  const g = new THREE.Group();
+  const g = new THREE.Group(); HOUSES.push({ g, w, h, d, parent, o });
   g.position.set(x, 0, z); g.rotation.y = z < 0 ? 0 : Math.PI;
   parent.add(g);
   mk(G.box(w, h, d), M(color), { p: [0, h / 2, 0], parent: g, ol: 0.045 });
@@ -222,7 +225,7 @@ function house(parent, x, z, w, h, color, o = {}) {
   if (h > 4.5) { windowAt(g, -w * 0.22, 4.1, d / 2 + 0.03); windowAt(g, w * 0.22, 4.1, d / 2 + 0.03); }
   if (o.sign) {
     const s = makeSign(o.sign, 3.6, 0.8, o.signBg, o.signFg);
-    s.position.set(0, h - 0.6, d / 2 + 0.08); g.add(s);
+    s.position.set(0, h - 0.6, d / 2 + 0.08); g.add(s); s.userData.keep = true;
   }
   if (o.awning) {
     const aw = canvasTex(256, 64, (gg) => { for (let i = 0; i < 8; i++) { gg.fillStyle = i % 2 ? '#fff' : '#e74c3c'; gg.fillRect(i * 32, 0, 32, 64); } });
@@ -1776,11 +1779,12 @@ function render(T) {
     c.root.rotation.set(0, ry, 0);
     const dist = s.to ? Math.hypot(s.to[0] - s.p[0], s.to[1] - s.p[1]) * k : 0;
     const talking = speaker === n;
-    pose(c, s.a || 'idle', { t: T, lt, u, amp: talking ? amp : 0, talking, walkPhase: dist * (s.a === 'run' ? 3.2 : 4.2), moving, style2: !!shot.style2 });
+    if (c.fbx) fbxPose(c, s.a || 'idle', lt, !!s.to && k > 0 && k < 1);
+    else pose(c, s.a || 'idle', { t: T, lt, u, amp: talking ? amp : 0, talking, walkPhase: dist * (s.a === 'run' ? 3.2 : 4.2), moving, style2: !!shot.style2 });
     c.root.rotation.y = ry;
     // tilt: inclinação/rodopio em graus — número ou [de, até] (ex. a girar no ar)
     if (s.tilt !== undefined) { const tl = Array.isArray(s.tilt) ? lerp(s.tilt[0], s.tilt[1], smooth(u)) : s.tilt; c.root.rotation.z = tl * D2R; } else c.root.rotation.z = 0;
-    setFace(c, s.e || 'neutral', talking ? amp : 0, T, shot.wink !== undefined && u > shot.wink && n === 'zinho');
+    if (!c.fbx) setFace(c, s.e || 'neutral', talking ? amp : 0, T, shot.wink !== undefined && u > shot.wink && n === 'zinho');
     for (const [pk, pm] of Object.entries(c.props)) pm.visible = pk === 'cane' ? true : s.prop === pk;
   }
   scene.updateMatrixWorld();
@@ -2277,7 +2281,7 @@ function render(T) {
   if (shot.style2) {
     rim.intensity = shot.tod === 'cave' ? 1.6 : 1.3; rim.color.set(shot.tod === 'cave' ? '#ffa860' : '#fff1d6');
     rim.target.position.copy(look); rim.position.copy(look).add(look.clone().sub(camera.position).setY(0).normalize().multiplyScalar(10)).add(V(0, 6, 0));
-    renderer.domElement.style.filter = 'saturate(1.32) contrast(1.08) brightness(1.03)';
+    renderer.domElement.style.filter = RETRO ? 'saturate(1.0) contrast(1.06) brightness(1.0)' : 'saturate(1.32) contrast(1.08) brightness(1.03)';
   } else { rim.intensity = 0; renderer.domElement.style.filter = 'none'; }
   // sombra segue o foco
   const dir = V(...tod.dir).normalize();
@@ -2484,4 +2488,83 @@ async function applyRetro() {
     }
   }
 }
-loadModels().then(() => (RETRO ? applyRetro() : null)).catch((e) => console.error('modelos:', e.message)).finally(() => { window.__loaded = true; });
+// ─── RETRO, parte 2: prédios, árvores, carros e adultos realistas (Quaternius, CC0) ───
+// Opção escolhida pelo dono (29/11): o Zinho e as crianças ficam como estão (são a marca do canal);
+// o mundo e os adultos passam a ser modelos low poly mais realistas, com animações próprias.
+const PK = '/assets/packs/';
+// os loaders tratam as cores do Blender (já lineares) como sRGB e escurecem-nas duas vezes: desfaz e passa a MeshStandardMaterial
+const fixMat = (x) => new THREE.MeshStandardMaterial({ name: x.name, color: x.color.clone().convertLinearToSRGB(), map: x.map || null, roughness: 0.85, metalness: 0, envMapIntensity: 0.3 });
+const ADULTS = { mae: 'animatedwomen/FBX/Female_Dress.fbx', prof: 'animatedwomen/FBX/Female_Casual.fbx', rosa: 'animatedwomen/FBX/Female_Alternative.fbx',
+  juca: 'animatedmen/FBX/Male_Suit.fbx', tonho: 'animatedmen/FBX/Male_LongSleeve.fbx', ugo: 'animatedmen/FBX/Male_Casual.fbx' };
+// pose do nosso motor → animação do pacote
+const CLIP = { idle: 'Idle', talk: 'Idle', hold: 'Idle', sign: 'Idle', hug: 'Idle', reach: 'Idle', point: 'Idle', shrug: 'Idle', shock: 'Idle',
+  angry: 'Idle', threat: 'Idle', kick: 'Punch', slash: 'SwordSlash', swordup: 'SwordSlash', guard: 'Standing', walk: 'Walk', creep: 'Walk', run: 'Run',
+  cheer: 'Clapping', wave: 'Clapping', sit: 'Sitting', sitfloor: 'Sitting', sitbed: 'Sitting', headdown: 'Idle', lie: 'Death', trip: 'Death', kickfall: 'Death' };
+function fbxPose(c, a, lt, moving) {
+  const name = moving ? (a === 'run' ? 'Run' : 'Walk') : (CLIP[a] || 'Idle');
+  const act = c.fbx.actions[name] || c.fbx.actions.Idle;
+  for (const x of Object.values(c.fbx.actions)) x.weight = x === act ? 1 : 0;
+  const once = /Death|Sitting/.test(name);
+  act.time = once ? Math.min(lt, act.getClip().duration - 0.01) : lt % act.getClip().duration;
+  c.fbx.mixer.update(0);
+}
+async function retroWorld() {
+  const ok = (u) => fetch(u, { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
+  if (!(await ok(PK + 'buildings/OBJ/House1.obj'))) return;
+  const objCache = {};
+  const obj = async (rel) => objCache[rel] ??= (async () => {
+    const base = PK + rel, mats = await new MTLLoader().loadAsync(base.replace('.obj', '.mtl')); mats.preload();
+    const o = await new OBJLoader().setMaterials(mats).loadAsync(base);
+    o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.material = Array.isArray(m.material) ? m.material.map(fixMat) : fixMat(m.material); } });
+    return o; })();
+  // coloca um modelo: largura (x) ou altura pedida, assente no chão, centrado
+  const place = async (rel, parent, x, z, { w, h, ry = 0 } = {}) => {
+    const o = (await obj(rel)).clone(true), b = new THREE.Box3().setFromObject(o), sz = b.getSize(V());
+    const k = w ? w / sz.x : h / sz.y; o.scale.setScalar(k);
+    const b2 = new THREE.Box3().setFromObject(o), c = b2.getCenter(V()); o.position.set(-c.x, -b2.min.y, -c.z);
+    const g = new THREE.Group(); g.add(o); g.position.set(x, 0, z); g.rotation.y = ry; parent.add(g); return g;
+  };
+  // 1) casas → prédios (mantém só as placas das lojas, à frente da fachada nova)
+  const PICK = ['buildings/OBJ/Building1_Small.obj', 'buildings/OBJ/Building2_Small.obj', 'simplebuildings/OBJ/Shop.obj', 'buildings/OBJ/Building3_Small.obj',
+    'simplebuildings/OBJ/House3.obj', 'buildings/OBJ/House1.obj', 'simplebuildings/OBJ/House2.obj', 'buildings/OBJ/Building4.obj'];
+  let i = 0;
+  for (const H of HOUSES) {
+    if (H.parent !== praca) continue;
+    const rel = PICK[i++ % PICK.length];
+    for (const ch of H.g.children) if (!ch.userData.keep) ch.visible = false;
+    const nb = await place(rel, H.g, 0, 0, { w: H.w * 1.05 });
+    const bb = new THREE.Box3().setFromObject(nb.children[0]), sz = bb.getSize(V());   // em coordenadas do mundo (g já está rodado)
+    nb.position.z = -0.2;                                                                // fachada fica alinhada com a placa
+    for (const ch of H.g.children) if (ch.userData.keep) ch.position.y = Math.min(ch.position.y, Math.max(2.6, sz.y * 0.32));
+  }
+  // 2) árvores, arbustos, carros estacionados e postes na praça
+  for (const [x, z, t] of [[-20, -8, 1], [20, 8, 2], [-21, 10, 3], [21, -11, 4], [-8, 22, 1], [8, -23, 2]]) await place(`simplenature/OBJ/Tree${t}.obj`, praca, x, z, { h: 5.5 + (t % 2), ry: x });
+  for (const [x, z, t] of [[-16.5, -12.5, 1], [16.5, 12.5, 2], [-16.5, 12.5, 3]]) await place(`simplenature/OBJ/Bush${t}.obj`, praca, x, z, { h: 1.0 });
+  await place('cars/OBJ/NormalCar1.obj', praca, -7.5, -13.2, { w: 1.9, ry: Math.PI / 2 });
+  await place('cars/OBJ/Taxi.obj', praca, 9.5, 13.4, { w: 1.9, ry: -Math.PI / 2 });
+  await place('publictransport/OBJ/SchoolBus.obj', praca, -10, 23, { h: 3.0, ry: Math.PI / 2 });
+  // 3) adultos: corpo novo (FBX com esqueleto e animações) dentro do mesmo "root" — câmara, posição e falas continuam iguais
+  const FL = new FBXLoader(), fbxCache = {};
+  for (const [n, rel] of Object.entries(ADULTS)) {
+    const c = chars[n]; if (!c || !(await ok(PK + rel))) continue;
+    const src = await (fbxCache[rel] ??= FL.loadAsync(PK + rel));
+    const o = SkeletonUtils.clone(src);
+    o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+      m.material = [].concat(m.material).map((x) => { const y = fixMat(x), cf = c.cfg, nm = x.name.toLowerCase();
+        // cores da personagem original (pele, cabelo, roupa) para continuar reconhecível
+        const col = /skin/.test(nm) ? cf.skin : /hair/.test(nm) ? cf.hairColor : /dress/.test(nm) ? (cf.dress || cf.shirt) : /shirt|top|jacket|suit/.test(nm) ? (cf.vest || cf.shirt)
+          : /pants|trouser/.test(nm) ? cf.pants : /shoe/.test(nm) ? cf.shoes : null;
+        if (col) y.color.set(col); return y; });
+      if (m.material.length === 1) m.material = m.material[0]; } });
+    // altura igual à do boneco antigo (a cabeça fica onde a câmara espera)
+    c.root.updateMatrixWorld(true);
+    const oldH = new THREE.Box3().setFromObject(c.body).getSize(V()).y;
+    o.updateMatrixWorld(true); const nh = new THREE.Box3().setFromObject(o).getSize(V()).y;
+    o.scale.multiplyScalar((oldH * 1.02) / nh);
+    c.body.visible = false; c.root.add(o);
+    const mixer = new THREE.AnimationMixer(o), actions = {};
+    for (const clip of src.animations) { const short = clip.name.split('|').pop().replace(/^(Man|Female)_/, ''); actions[short] = mixer.clipAction(clip); actions[short].play(); actions[short].weight = 0; }
+    c.fbx = { o, mixer, actions };
+  }
+}
+loadModels().then(() => (RETRO ? applyRetro().then(retroWorld) : null)).catch((e) => console.error('modelos:', e.message)).finally(() => { window.__loaded = true; });

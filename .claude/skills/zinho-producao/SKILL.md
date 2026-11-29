@@ -69,8 +69,14 @@ Andar/correr: `p: [x, z], to: [x, z], a: 'walk'|'run'`.
 - `retro: true` no 1.º plano (como `hq`/`blocky`): troca as cores lisas dos cenários por texturas de baixa resolução
   (relva, calçada, tijolo, reboco, telha, madeira, metal, chão da sala) — visual de jogo antigo, como o Toddyn.
   Texturas em `assets/textures/retro/*.png` (ambientCG, CC0). Para mapear uma cor nova, editar `byColor` em `applyRetro()`.
-- Modelos 3D Quaternius (CC0) em `assets/packs/` (carros, ruas modulares, mobília, natureza, transportes) — ainda por
-  ligar ao motor.
+- Com `retro: true`, `retroWorld()` troca também o mundo (opção 2 escolhida pelo dono em 29/11):
+  as casas da praça viram prédios Quaternius (as placas das lojas ficam), há árvores, arbustos, carros e o ônibus escolar,
+  e os ADULTOS (`mae prof rosa juca tonho ugo`) ganham corpo realista com animações (`ADULTS`, `CLIP` em scene.js) e as
+  cores da personagem original. O Zinho e as crianças (beto, dudu, lia, kaka, enzo) ficam iguais — são a marca do canal.
+  Adultos realistas não têm expressões nem adereços; poses → animações: idle/talk→Idle, walk, run, sit→Sitting,
+  cheer/wave→Clapping, lie/trip→Death, slash→SwordSlash.
+- Modelos Quaternius (CC0) em `assets/packs/`: buildings, simplebuildings, cars, publictransport, modularstreets,
+  furniture, simplenature, animatedmen, animatedwomen. Cena de teste: `web/lineup.html`; episódio de teste: `episodes/teste-retro.js`.
 - Tudo isto fica fora do git: depois de a sessão reiniciar, `bash tools/baixar-assets.sh` volta a baixar.
 - Atores: `lift` (altura extra em m, número ou [de, até]) e `tilt` (rodopio em graus) — para gravidade zero, voar, cair.
 

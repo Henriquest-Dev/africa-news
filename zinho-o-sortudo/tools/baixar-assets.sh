@@ -24,3 +24,10 @@ for p in "cars 1fKlbDry77iY8KlEoxzUxIAZQL_XhzWlA" "modularstreets 1-YvMpLDYBIy-0
   set -- $p; [ -d "assets/packs/$1" ] && continue
   timeout 900 gdown --folder --quiet "https://drive.google.com/drive/folders/$2" -O "assets/packs/$1" >/dev/null 2>&1 && echo "pacote $1"
 done
+# 3) Músicas Kevin MacLeod (incompetech.com, CC BY 4.0 — pôr o crédito na descrição de cada vídeo)
+mkdir -p assets/music/lib
+for t in "Monkeys Spinning Monkeys" "Sneaky Snitch" "Investigations" "Fluffing a Duck" "Scheming Weasel faster" "Run Amok" "Local Forecast - Elevator" "Wallpaper"; do
+  f="assets/music/lib/$(echo "$t" | tr ' ' '_').mp3"; [ -f "$f" ] && continue
+  curl -s -m 120 -o "$f" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$t").mp3" && echo "música $t"
+done
+[ -f assets/music/fundo.mp3 ] || cp assets/music/lib/Monkeys_Spinning_Monkeys.mp3 assets/music/fundo.mp3

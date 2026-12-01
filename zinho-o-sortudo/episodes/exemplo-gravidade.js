@@ -12,7 +12,7 @@ const COUNT = (n) => ({ t: `${n}`, s: 'segundos sem gravidade', at: 0, top: true
 export default [
   // ── GANCHO (0–3 s): a pergunta + a imagem mais estranha do vídeo ──
   P({ who: 'NAR', text: 'E se a gravidade desligasse por dez segundos?', hq: true, blocky: true, retro: true, min: 2.8,
-    music: 'file:assets/music/fundo.mp3', musicGain: 0.2, duck: 0.6, voiceSpeed: 1.08, lead: 0.0, tail: 0.15,
+    music: 'file:assets/music/lib/Monkeys_Spinning_Monkeys.mp3', musicGain: 0.2, duck: 0.6, voiceSpeed: 1.08, lead: 0.0, tail: 0.15,
     cam: { at: 'zinho', d: 3.4, yaw: 15, h: -0.6, push: 0.3, fov: 60 },
     actors: { zinho: zf([2.2, 2.6], { a: 'cheer', e: 'happy', tilt: [-15, 15] }) },
     card: { t: 'E SE A GRAVIDADE DESLIGASSE?', s: 'por 10 segundos', at: 0, top: true }, sfx: [['whoosh', 0.05]] }),
@@ -86,7 +86,7 @@ export default [
 export const meta = {
   kind: 'short',
   title: 'E se a gravidade desligasse por 10 segundos? 🌍⬆️',
-  description: 'Você tá na praça comprando sorvete e, de repente, a gravidade desliga por dez segundos. O que acontece quando ela volta? 👇\n\n#ese #curiosidades #animação #zinhoosortudo #shorts\n\nAnimação original feita com ajuda de IA (vozes e produção).',
+  description: 'Você tá na praça comprando sorvete e, de repente, a gravidade desliga por dez segundos. O que acontece quando ela volta? 👇\n\n#ese #curiosidades #animação #zinhoosortudo #shorts\n\nAnimação original feita com ajuda de IA (vozes e produção).\nMúsica: "Monkeys Spinning Monkeys" — Kevin MacLeod (incompetech.com), licença Creative Commons BY 4.0 (creativecommons.org/licenses/by/4.0/).',
   tags: ['e se', 'e se a gravidade desligasse', 'sem gravidade', 'curiosidades', 'animação 3d', 'animação estilo roblox', 'animação de blocos', 'zinho o sortudo', 'shorts'],
   categoryId: '1',
 };

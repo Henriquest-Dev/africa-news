@@ -80,6 +80,17 @@ Andar/correr: `p: [x, z], to: [x, z], a: 'walk'|'run'`.
 - Tudo isto fica fora do git: depois de a sessão reiniciar, `bash tools/baixar-assets.sh` volta a baixar.
 - Atores: `lift` (altura extra em m, número ou [de, até]) e `tilt` (rodopio em graus) — para gravidade zero, voar, cair.
 
+## Músicas (desde 01/12/2026)
+Nunca usar músicas de artistas ou "sons em alta" do TikTok (Content ID tira a monetização ou bloqueia). Usar a biblioteca
+Kevin MacLeod em `assets/music/lib/` (CC BY 4.0 — **crédito obrigatório na descrição**: `Música: "<nome>" — Kevin MacLeod
+(incompetech.com), licença Creative Commons BY 4.0 (creativecommons.org/licenses/by/4.0/)`). Escolher pelo tom do vídeo:
+- `Monkeys_Spinning_Monkeys` — brincalhão, absurdo (o "E se…?" engraçado, física maluca)
+- `Sneaky_Snitch`, `Scheming_Weasel_faster` — travessura, plano secreto, fuga
+- `Investigations` — mistério, curiosidade, "o que é isto?"
+- `Fluffing_a_Duck` — comédia leve; `Run_Amok` — caos, correria
+- `Local_Forecast_-_Elevator` — calma irónica; `Wallpaper` — fundo neutro
+`assets/music/fundo.mp3` é uma cópia da Monkeys (padrão). `bash tools/baixar-assets.sh` volta a baixar tudo.
+
 ## Assets do dono do canal (em `assets/models/`, fora do git)
 - `r15.obj` (corpo R15), `noob.glb` (referência do Noob), `sword.obj` + `sword_diffuse.png`.
 - Forest Pack: `trees.fbx`, `rocks.fbx`, `cliffs.fbx` (pintados por altura).

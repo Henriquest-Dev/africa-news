@@ -75,7 +75,7 @@ async function main() {
   const f0 = Math.round(from * FPS), f1 = Math.round(to * FPS);
   // Cada quadro vai para out/frames/NNNNN.jpg; os que já existem são saltados,
   // por isso um render interrompido retoma de onde parou.
-  const frameDir = path.join(OUT, 'frames-' + ep); await mkdir(frameDir, { recursive: true });
+  const frameDir = path.join(OUT, `frames-${ep}-${W}x${H}`);   // por resolução: um teste em 540p nunca entra no render final await mkdir(frameDir, { recursive: true });
   const framePath = (f) => path.join(frameDir, String(f).padStart(5, '0') + '.jpg');
   const todo = [];
   for (let f = f0; f < f1; f++) if (!existsSync(framePath(f))) todo.push(f);

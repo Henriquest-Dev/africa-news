@@ -55,6 +55,12 @@ GEMINI_VOICES = {  # voz pré-definida do Gemini, direção de interpretação
     'VOZJUCA': ('Gacrux', 'Narrador idoso muito calmo e lento, voz de avô contando história'),
     'VOZCAO':  ('Schedar', 'Narrador britânico chique e dramático de documentário sobre animais'),
     'VOZZINHO': ('Algenib', 'Voz maligna e debochada, sussurro rouco, fala mal do menino com prazer, arrepiante e engraçada'),
+    'NARR':  ('Charon',  'Narrador de saga dramática, voz grave, pausada, cinematográfica'),
+    'VOCE':  ('Puck',    'Jovem calmo e frio, fala pouco e baixinho'),
+    'ASTRO': ('Fenrir',  'Super-herói famoso, voz de galã, arrogante'),
+    'CIFRA': ('Iapetus', 'Cientista velho, arrogante, voz seca'),
+    'TEMPESTADE': ('Kore', 'Heroína fria e confiante'),
+    'GUARDA': ('Orus',   'Guarda grosseiro'),
 }
 EDGE_VOICES = {  # voz, velocidade, tom
     'NAR':   ('pt-BR-AntonioNeural', '+12%', '-4Hz'),
@@ -77,6 +83,12 @@ EDGE_VOICES = {  # voz, velocidade, tom
     'VOZJUCA': ('pt-BR-AntonioNeural', '-18%', '-22Hz'),
     'VOZCAO':  ('pt-BR-AntonioNeural', '-6%', '-8Hz'),
     'VOZZINHO': ('pt-BR-AntonioNeural', '-12%', '-46Hz'),
+    'NARR':  ('pt-BR-AntonioNeural', '-4%', '-10Hz'),
+    'VOCE':  ('pt-BR-AntonioNeural', '-8%', '+6Hz'),
+    'ASTRO': ('pt-BR-AntonioNeural', '+0%', '-18Hz'),
+    'CIFRA': ('pt-BR-AntonioNeural', '+4%', '+10Hz'),
+    'TEMPESTADE': ('pt-BR-FranciscaNeural', '+0%', '-8Hz'),
+    'GUARDA': ('pt-BR-AntonioNeural', '+6%', '-14Hz'),
 }
 
 

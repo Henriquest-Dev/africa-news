@@ -754,6 +754,12 @@ const CHARS = {
   vozcao:  { skin: '#c08a5c', shirt: '#ffffff', jacket: '#7a1f2b', pants: '#2b2b3a', shoes: '#1a1a1a', hair: 'short', hairColor: '#3b2414', glasses: '#222', ghost: '#ff9a3c', float: true, scale: 0.8 },
   vozzinho: { skin: '#17161d', shirt: '#17161d', pants: '#17161d', shoes: '#17161d', hair: 'none', hairColor: '#000', monster: true, longArms: 1.2, scale: 1.15, ghost: '#9b4dff', ghostOpacity: 0.62, float: true },
   // criatura de terror (a coisa atrás da porta proibida): corpo R15 todo preto, braços compridos, olhos e sorriso brancos
+  // vídeo longo "Sorte infinita" (outro canal): mascote simples branca + Liga Dourada
+  voce:  { noBlush: true, skin: '#ffffff', shirt: '#9aa3ad', pants: '#3a3f4b', shoes: '#f4f4f4', hair: 'none', hairColor: '#000' },
+  astro: { skin: '#e8b98f', shirt: '#ffffff', jacket: '#f4f1e8', vest: '#e0b030', pants: '#f4f1e8', shoes: '#e0b030', hair: 'short', hairColor: '#e8c860', scale: 1.08 },
+  cifra: { skin: '#d8a47f', shirt: '#4a6fa5', jacket: '#f2f2f2', pants: '#3a3a40', shoes: '#2b2b2b', hair: 'old', hairColor: '#cfcfcf', glasses: '#222' },
+  tempestade: { skin: '#8d5a3c', shirt: '#2b2f45', jacket: '#3d4a8a', pants: '#2b2f45', shoes: '#b87333', hair: 'bob', hairColor: '#e8e8f0' },
+  guarda: { skin: '#c08a5c', shirt: '#3a3f4b', jacket: '#2b2f38', pants: '#2b2f38', shoes: '#111111', hair: 'short', hairColor: '#1a1a1a', hat: '#2b2f38' },
   sorriso: { skin: '#17161d', shirt: '#17161d', pants: '#17161d', shoes: '#17161d', hair: 'none', hairColor: '#000', monster: true, longArms: 1.35, scale: 1.45 },
   kid1:  { skin: '#a8704a', shirt: '#f39c12', pants: '#34495e', shoes: '#ecf0f1', hair: 'afro', hairColor: '#1a1a1a', scale: 0.92 },
   kid2:  { skin: '#e8b98f', shirt: '#27ae60', pants: '#2c3e50', shoes: '#ecf0f1', hair: 'ponytail', hairColor: '#e0b44a', scale: 0.92 },
@@ -1088,7 +1094,7 @@ const chars = {};
 Object.entries(CHARS).forEach(([n, cfg], i) => { chars[n] = makeChar(n, cfg, i * 1.37 + 0.4); scene.add(chars[n].root);
   if (cfg.ghost) chars[n].root.traverse((m) => { if (!m.isMesh) return; const mats = [].concat(m.material).map((x) => { const c = x.clone(); c.transparent = true; c.opacity = (c.opacity ?? 1) * (cfg.ghostOpacity ?? 0.55); c.depthWrite = false;
     if (c.emissive) { c.emissive.set(cfg.ghost); c.emissiveIntensity = 0.6; } return c; }); m.material = Array.isArray(m.material) ? mats : mats[0]; m.castShadow = false; m.renderOrder = 5; }); });
-const WHO = { ZINHO: 'zinho', MAE: 'mae', BETO: 'beto', LIA: 'lia', JUCA: 'juca', PROF: 'prof', UGO: 'ugo', NEFER: 'nefer', KHA: 'kha', ROSA: 'rosa', TONHO: 'tonho', DUDU: 'dudu', KAKA: 'kaka', ENZO: 'enzo', SORRISO: 'sorriso', VOZLIA: 'vozlia', VOZJUCA: 'vozjuca', VOZCAO: 'vozcao', VOZZINHO: 'vozzinho' };
+const WHO = { ZINHO: 'zinho', MAE: 'mae', BETO: 'beto', LIA: 'lia', JUCA: 'juca', PROF: 'prof', UGO: 'ugo', NEFER: 'nefer', KHA: 'kha', ROSA: 'rosa', TONHO: 'tonho', DUDU: 'dudu', KAKA: 'kaka', ENZO: 'enzo', SORRISO: 'sorriso', VOCE: 'voce', ASTRO: 'astro', CIFRA: 'cifra', TEMPESTADE: 'tempestade', GUARDA: 'guarda', VOZLIA: 'vozlia', VOZJUCA: 'vozjuca', VOZCAO: 'vozcao', VOZZINHO: 'vozzinho' };
 
 const EXPR = {
   neutral: { eye: 1, lid: 1, brow: [0, 0], by: 0, mouth: 'smile', ms: 0.55 },
@@ -1973,6 +1979,53 @@ function render(T) {
     skyU.top.value.lerp(new THREE.Color('#ff7a3a'), 0.5 * v); skyU.bot.value.lerp(new THREE.Color('#ffb070'), 0.6 * v);
   }
   let impactShake = 0, flashOv = flash * 0.25;
+  // ─── efeitos genéricos (vídeo longo): funcionam em qualquer cenário e posição ───
+  // fx.throw = [{ shape: 'box'|'bus'|'piano'|'coin'|'rock', from: [x,y,z], to: [x,y,z], at: [t0,t1] (fração do plano), size: [w,h,d], color, arc: m, spin }]
+  // fx.boom  = [{ p: [x,y,z], at, size }]   explosão com clarão, fumo e destroços
+  // fx.bolt  = [{ from: [x,y,z], to: [x,y,z], at: [t0,t1] }]   raio
+  // fx.lasers = { p: [x,y,z], w, h, n, color }   grelha de lasers
+  // shot.news = 'TEXTO'   barra de telejornal (BREAKING NEWS)
+  GX.throws.forEach((o) => { o.visible = false; }); GX.booms.forEach((b) => { b.visible = false; }); GX.bolts.forEach((b) => { b.visible = false; }); GX.lasers.visible = false;
+  (fx.throw || []).forEach((t, i) => {
+    const o = GX.throws[i]; if (!o) return;
+    const [t0, t1] = t.at || [0, 1], k = clamp((u - t0) / Math.max(0.01, t1 - t0));
+    if (u < t0) return;
+    o.visible = true; const sz = t.size || (t.shape === 'bus' ? [2.6, 3, 11] : t.shape === 'piano' ? [1.6, 1.3, 1.6] : t.shape === 'coin' ? [0.5, 0.06, 0.5] : [2, 2, 2]);
+    o.scale.set(...sz); o.material.color.set(t.color || (t.shape === 'bus' ? '#f2b632' : t.shape === 'piano' ? '#111111' : t.shape === 'coin' ? '#e0b030' : '#9a9a9a'));
+    o.material.emissive?.set(t.shape === 'coin' ? '#6b4700' : '#000000');
+    const f = t.from, d = t.to, arc = t.arc ?? 3;
+    o.position.set(lerp(f[0], d[0], k), lerp(f[1], d[1], k) + Math.sin(k * Math.PI) * arc, lerp(f[2], d[2], k));
+    const sp = (t.spin ?? 1) * (k < 1 ? 1 : 0);
+    o.rotation.set(k * 4 * sp, k * 3 * sp, k * 2 * sp);
+    o.geometry = t.shape === 'coin' ? GX.cylG : GX.boxG;
+  });
+  (fx.boom || []).forEach((b, i) => {
+    const g = GX.booms[i]; if (!g) return;
+    const dt = lt - (b.at ?? 0) * shot.dur; if (dt < 0) return;
+    g.visible = true; g.position.set(...b.p); const sc = b.size ?? 1;
+    g.children.forEach((c, j) => {
+      const kk = clamp(dt / 2.5 + hash(j) * 0.05), a = hash(j + 3) * 6.28, up = hash(j + 9);
+      if (j < 8) { c.position.set(Math.cos(a) * kk * 2.2 * sc, (0.4 + kk * (1.5 + up * 3)) * sc, Math.sin(a) * kk * 2.2 * sc); c.scale.setScalar((0.5 + kk * 1.8) * sc); c.material.opacity = 0.9 * (1 - kk * 0.8); }
+      else { const tt = Math.min(dt, 1.4), v = (3 + up * 5) * sc; c.position.set(Math.cos(a) * v * tt * 0.5, Math.max(0.1, (5 + up * 6) * tt - 4.9 * tt * tt) * sc, Math.sin(a) * v * tt * 0.5); c.rotation.set(tt * 5, tt * 4, 0); }
+    });
+    flashOv = Math.max(flashOv, clamp(1 - dt / 0.6) * 0.8); impactShake = Math.max(impactShake, clamp(1 - dt / 1.6) * 0.45 * sc);
+  });
+  (fx.bolt || []).forEach((b, i) => {
+    const m = GX.bolts[i]; if (!m) return;
+    const [t0, t1] = b.at || [0.3, 0.45]; if (u < t0 || u > t1) return;
+    m.visible = true; const pts = [], n = 14, seed = Math.floor(T * 20) + i * 7;
+    for (let j = 0; j <= n; j++) { const k = j / n, jit = j === 0 || j === n ? 0 : 0.6;
+      pts.push(new THREE.Vector3(lerp(b.from[0], b.to[0], k) + (hash(seed + j) - 0.5) * jit, lerp(b.from[1], b.to[1], k), lerp(b.from[2], b.to[2], k) + (hash(seed + j + 50) - 0.5) * jit)); }
+    m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.07, 5, false);
+    flashOv = Math.max(flashOv, 0.55); fxLight.color.set('#cfe3ff'); fxLight.position.set(...b.to); fxLight.position.y += 2; fxLight.intensity = 300; fxLight.distance = 40;
+  });
+  if (fx.lasers) { const L = fx.lasers; GX.lasers.visible = true; GX.lasers.position.set(...L.p);
+    GX.lasers.children.forEach((c, j) => { const on = j < (L.n ?? 8); c.visible = on; c.scale.x = L.w ?? 8; c.position.y = ((j + 0.5) / (L.n ?? 8)) * (L.h ?? 3) + Math.sin(T * 2 + j) * 0.15; c.material.color.set(L.color || '#ff2a2a'); }); }
+  { const nb = document.getElementById('news') || (() => { const d = document.createElement('div'); d.id = 'news';
+      d.style.cssText = 'position:absolute;left:0;right:0;bottom:9vh;z-index:6;display:none;font-family:Inter,DejaVu Sans,sans-serif';
+      d.innerHTML = '<div style="display:inline-block;background:#c0392b;color:#fff;font:900 3.2vh Inter,sans-serif;padding:0.8vh 1.6vw;letter-spacing:.06em">BREAKING NEWS</div><div id="newsT" style="background:rgba(10,12,20,.9);color:#fff;font:700 2.8vh Inter,sans-serif;padding:1vh 1.6vw"></div>';
+      document.getElementById('stage').appendChild(d); return d; })();
+    nb.style.display = shot.news ? 'block' : 'none'; if (shot.news) document.getElementById('newsT').textContent = shot.news; }
   if (fx.impact !== undefined) {
     const dt = lt - fx.impact * shot.dur;
     if (dt >= 0) {
@@ -2140,7 +2193,7 @@ function render(T) {
     FX.wave.lookAt(camera.position);
   }
   if (shot.set === 'wild') WL.grass.forEach((g) => { g.rotation.z = Math.sin(T * 1.6 + g.userData.h * 9) * 0.12; g.rotation.x = Math.cos(T * 1.2 + g.userData.h * 7) * 0.06; });
-  for (const c of Object.values(chars)) c.face.blush.forEach((b) => { b.visible = !!shot.style2 && c.root.visible; });
+  for (const c of Object.values(chars)) c.face.blush.forEach((b) => { b.visible = !!shot.style2 && c.root.visible && !c.cfg.noBlush && !shot.grade; });
 
   // ─── mundo vazio ───
   stars.visible = ((shot.set === 'street' || shot.set === 'egypt' || shot.set === 'wild' || shot.set === 'praca') && (shot.tod === 'night')) || (shot.set === 'domain' && !!shot.domain?.stars);
@@ -2281,7 +2334,7 @@ function render(T) {
   if (shot.style2) {
     rim.intensity = shot.tod === 'cave' ? 1.6 : 1.3; rim.color.set(shot.tod === 'cave' ? '#ffa860' : '#fff1d6');
     rim.target.position.copy(look); rim.position.copy(look).add(look.clone().sub(camera.position).setY(0).normalize().multiplyScalar(10)).add(V(0, 6, 0));
-    renderer.domElement.style.filter = RETRO ? 'saturate(1.0) contrast(1.06) brightness(1.0)' : 'saturate(1.32) contrast(1.08) brightness(1.03)';
+    renderer.domElement.style.filter = shot.grade || (RETRO ? 'saturate(1.0) contrast(1.06) brightness(1.0)' : 'saturate(1.32) contrast(1.08) brightness(1.03)');
   } else { rim.intensity = 0; renderer.domElement.style.filter = 'none'; }
   // sombra segue o foco
   const dir = V(...tod.dir).normalize();
@@ -2370,6 +2423,16 @@ function render(T) {
 window.__setup = (tl) => { TL = tl; drawBoard(null); window.__ready = true; return TL.shots.length; };
 window.__render = (t) => { render(t); return true; };
 // ───────── modelos externos (assets/models, fora do git): espada e Forest Pack ─────────
+// pool dos efeitos genéricos (ver "efeitos genéricos" no render)
+const GX = { boxG: new THREE.BoxGeometry(1, 1, 1), cylG: new THREE.CylinderGeometry(0.5, 0.5, 1, 24) };
+GX.throws = Array.from({ length: 10 }, () => { const m = new THREE.Mesh(GX.boxG, new THREE.MeshToonMaterial({ color: '#999', gradientMap: gradMap, emissive: '#000' })); m.castShadow = true; m.visible = false; scene.add(m); return m; });
+GX.booms = Array.from({ length: 6 }, () => { const g = new THREE.Group(); g.visible = false; scene.add(g);
+  for (let j = 0; j < 8; j++) g.add(new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8), new THREE.MeshBasicMaterial({ color: j % 3 ? '#5a5560' : '#ffb35a', transparent: true, depthWrite: false })));
+  for (let j = 0; j < 10; j++) g.add(new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.3), new THREE.MeshToonMaterial({ color: '#7a7470', gradientMap: gradMap })));
+  return g; });
+GX.bolts = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: '#e8f2ff' })); m.visible = false; scene.add(m); return m; });
+GX.lasers = new THREE.Group(); GX.lasers.visible = false; scene.add(GX.lasers);
+for (let j = 0; j < 12; j++) GX.lasers.add(new THREE.Mesh(new THREE.BoxGeometry(1, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: '#ff2a2a' })));
 async function loadModels() {
   const ok = (u) => fetch(u, { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
   // espada de cristal: substitui a espada de caixas em todos os personagens

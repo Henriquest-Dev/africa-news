@@ -36,9 +36,12 @@ const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return
 const pulse = (u, a, b) => (u < a || u > b ? 0 : Math.sin(Math.PI * (u - a) / (b - a)));
 
 // ───────────────────────── renderer ─────────────────────────
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+// PS1: imagem desenhada a 1/3 da resolução e ampliada com pixels nítidos (estilo PlayStation 1 / GTA San Andreas)
+const PS1 = new URLSearchParams(location.search).get('ps1') === '1';
+const renderer = new THREE.WebGLRenderer({ antialias: !PS1, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
-renderer.setSize(RW, RH, false);
+renderer.setSize(PS1 ? Math.round(RW / 3) : RW, PS1 ? Math.round(RH / 3) : RH, false);
+if (PS1) renderer.domElement.style.imageRendering = 'pixelated';
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -755,7 +758,7 @@ const CHARS = {
   vozzinho: { skin: '#17161d', shirt: '#17161d', pants: '#17161d', shoes: '#17161d', hair: 'none', hairColor: '#000', monster: true, longArms: 1.2, scale: 1.15, ghost: '#9b4dff', ghostOpacity: 0.62, float: true },
   // criatura de terror (a coisa atrás da porta proibida): corpo R15 todo preto, braços compridos, olhos e sorriso brancos
   // vídeo longo "Sorte infinita" (outro canal): mascote simples branca + Liga Dourada
-  voce:  { noBlush: true, skin: '#ffffff', shirt: '#9aa3ad', pants: '#3a3f4b', shoes: '#f4f4f4', hair: 'none', hairColor: '#000' },
+  voce:  { noBlush: true, skin: PS1 ? '#c68e62' : '#ffffff', shirt: '#9aa3ad', pants: '#3a3f4b', shoes: '#f4f4f4', hair: 'none', hairColor: '#000' },
   astro: { skin: '#e8b98f', shirt: '#ffffff', jacket: '#f4f1e8', vest: '#e0b030', pants: '#f4f1e8', shoes: '#e0b030', hair: 'short', hairColor: '#e8c860', scale: 1.08 },
   cifra: { skin: '#d8a47f', shirt: '#4a6fa5', jacket: '#f2f2f2', pants: '#3a3a40', shoes: '#2b2b2b', hair: 'old', hairColor: '#cfcfcf', glasses: '#222' },
   tempestade: { skin: '#8d5a3c', shirt: '#2b2f45', jacket: '#3d4a8a', pants: '#2b2f45', shoes: '#b87333', hair: 'bob', hairColor: '#e8e8f0' },
@@ -2558,7 +2561,10 @@ const PK = '/assets/packs/';
 // os loaders tratam as cores do Blender (já lineares) como sRGB e escurecem-nas duas vezes: desfaz e passa a MeshStandardMaterial
 const fixMat = (x) => new THREE.MeshStandardMaterial({ name: x.name, color: x.color.clone().convertLinearToSRGB(), map: x.map || null, roughness: 0.85, metalness: 0, envMapIntensity: 0.3 });
 const ADULTS = { mae: 'animatedwomen/FBX/Female_Dress.fbx', prof: 'animatedwomen/FBX/Female_Casual.fbx', rosa: 'animatedwomen/FBX/Female_Alternative.fbx',
-  juca: 'animatedmen/FBX/Male_Suit.fbx', tonho: 'animatedmen/FBX/Male_LongSleeve.fbx', ugo: 'animatedmen/FBX/Male_Casual.fbx' };
+  juca: 'animatedmen/FBX/Male_Suit.fbx', tonho: 'animatedmen/FBX/Male_LongSleeve.fbx', ugo: 'animatedmen/FBX/Male_Casual.fbx',
+  // vídeo longo "Sorte infinita" (estilo PS1): todas as personagens humanas low poly
+  ...(PS1 ? { voce: 'animatedmen/FBX/Male_Casual.fbx', astro: 'animatedmen/FBX/Male_Shirt.fbx', cifra: 'animatedmen/FBX/Male_Suit.fbx',
+    tempestade: 'animatedwomen/FBX/Female_Alternative.fbx', guarda: 'animatedmen/FBX/Male_LongSleeve.fbx' } : {}) };
 // pose do nosso motor → animação do pacote
 const CLIP = { idle: 'Idle', talk: 'Idle', hold: 'Idle', sign: 'Idle', hug: 'Idle', reach: 'Idle', point: 'Idle', shrug: 'Idle', shock: 'Idle',
   angry: 'Idle', threat: 'Idle', kick: 'Punch', slash: 'SwordSlash', swordup: 'SwordSlash', guard: 'Standing', walk: 'Walk', creep: 'Walk', run: 'Run',
@@ -2628,6 +2634,9 @@ async function retroWorld() {
     const mixer = new THREE.AnimationMixer(o), actions = {};
     for (const clip of src.animations) { const short = clip.name.split('|').pop().replace(/^(Man|Female)_/, ''); actions[short] = mixer.clipAction(clip); actions[short].play(); actions[short].weight = 0; }
     c.fbx = { o, mixer, actions };
+    // a câmara mira a cabeça do esqueleto novo (o boneco antigo fica escondido e tinha a cabeça mais baixa)
+    let hb = null; o.traverse((b) => { if (!hb && b.isBone && /head/i.test(b.name)) hb = b; });
+    if (hb) { const g = new THREE.Object3D(); hb.add(g); c.head = g; }
   }
 }
 loadModels().then(() => (RETRO ? applyRetro().then(retroWorld) : null)).catch((e) => console.error('modelos:', e.message)).finally(() => { window.__loaded = true; });

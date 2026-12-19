@@ -3,7 +3,8 @@
 // Horizontal 1920x1080. Narração NARR (voz grátis Microsoft). "Você" = a mascote branca `voce`.
 // Construído por atos: ATO1 abertura no clímax… (os outros atos entram a seguir no mesmo array).
 
-const CINE = { style2: true, cap: false, letterbox: true, grade: 'saturate(0.8) contrast(1.12) brightness(0.97)', voiceSpeed: 0.96 };
+// estilo PS1 / San Andreas: humanos low poly (Quaternius) + texturas retro + imagem pixelizada; sem contorno de desenho
+const CINE = { style2: true, cap: false, letterbox: true, grade: 'saturate(0.85) contrast(1.1) brightness(0.98)', voiceSpeed: 0.96 };
 const S = (o) => ({ ...CINE, ...o });
 const AV = (o) => S({ set: 'praca', tod: 'dusk', ...o });          // a avenida/praça da cidade, ao fim da tarde
 // marcações da luta da abertura (praça): você junto à fonte, o Astro a pairar a norte
@@ -12,7 +13,7 @@ const voce = (a = 'hold', e = 'flat', extra = {}) => ({ p: VC, r: 200, a, e, pro
 const astro = (a = 'idle', e = 'angry', lift = 4, extra = {}) => ({ p: AS, r: 15, a, e, lift, ...extra });
 
 const ATO1 = [
-  AV({ who: 'NARR', text: 'O herói mais amado do Brasil vai acabar com você ao vivo.', min: 3.6, music: 'file:assets/music/lib/Investigations.mp3', musicGain: 0.16, duck: 0.6,
+  AV({ who: 'NARR', text: 'O herói mais amado do Brasil vai acabar com você ao vivo.', hq: true, blocky: true, retro: true, ps1: true, min: 3.6, music: 'file:assets/music/lib/Investigations.mp3', musicGain: 0.16, duck: 0.6,
     cam: { pos: [7.5, 0.6, 12.5], look: [0.5, 4.2, 1.5], pos2: [6.6, 0.7, 11.2], look2: [0.5, 4.4, 1.5], fov: 44 },
     actors: { astro: astro('idle', 'smug', [5, 4.4]), voce: voce() } }),
   AV({ who: 'NARR', text: 'Você está chupando um picolé de limão.', min: 2.8,

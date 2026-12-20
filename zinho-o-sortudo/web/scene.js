@@ -40,7 +40,7 @@ const pulse = (u, a, b) => (u < a || u > b ? 0 : Math.sin(Math.PI * (u - a) / (b
 const PS1 = new URLSearchParams(location.search).get('ps1') === '1';
 const renderer = new THREE.WebGLRenderer({ antialias: !PS1, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
-renderer.setSize(PS1 ? Math.round(RW / 3) : RW, PS1 ? Math.round(RH / 3) : RH, false);
+renderer.setSize(PS1 ? Math.round(RW / 2) : RW, PS1 ? Math.round(RH / 2) : RH, false);
 if (PS1) renderer.domElement.style.imageRendering = 'pixelated';
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -155,7 +155,7 @@ const rim = new THREE.DirectionalLight(0xfff1d6, 0);
 scene.add(fxLight, fxLight2, fill, rim, rim.target);
 scene.fog = new THREE.Fog(0xffffff, 40, 160);
 // alta qualidade: reflexos suaves de um ambiente neutro + composição com oclusão ambiente e brilho
-let composer = null, gtao = null;
+let composer = null, gtao = null, bloom = null;
 if (HQ) {
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -166,7 +166,7 @@ if (HQ) {
   gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.6, thickness: 1.5, scale: 1.1, samples: 12 });
   gtao.blendIntensity = 0.85;
   composer.addPass(gtao);
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.14, 0.4, 0.97));
+  bloom = new UnrealBloomPass(new THREE.Vector2(RW, RH), 0.14, 0.4, 0.97); composer.addPass(bloom);
   composer.addPass(new OutputPass());
 }
 
@@ -175,7 +175,7 @@ const TOD = {
   day:   { top: '#56aef0', bot: '#f6e8ca', hs: '#e8f4ff', hg: '#a4976e', hi: 1.35, sc: '#fff2dc', si: 2.5, dir: [-12, 22, 14], fog: '#e8e6d8', fogN: 50, fogF: 190, lamps: 0, win: 0 , fill: 0.25 },
   dusk:  { top: '#4b4d96', bot: '#ffab76', hs: '#ffd9bb', hg: '#6a5869', hi: 1.05, sc: '#ffb070', si: 2.1, dir: [-26, 11, 9], fog: '#d6957f', fogN: 35, fogF: 150, lamps: 1, win: 0.6 , fill: 0.45 },
   horror: { top: '#04030a', bot: '#1c1226', hs: '#7a74b8', hg: '#16141e', hi: 1.0, sc: '#9aa6e8', si: 0.85, dir: [10, 25, 10], fog: '#0b0810', fogN: 7, fogF: 48, lamps: 1, win: 0.4, fill: 0.7 },
-  night: { top: '#081236', bot: '#26386a', hs: '#6074b8', hg: '#22222e', hi: 0.85, sc: '#a2b7ff', si: 0.9, dir: [10, 25, 10], fog: '#1c2749', fogN: 25, fogF: 120, lamps: 1, win: 1 , fill: 0.7 },
+  night: { top: '#040a22', bot: '#1c2a55', hs: '#4a5c9c', hg: '#141420', hi: 0.5, sc: '#8fa8ff', si: 1.6, dir: [14, 22, 6], fog: '#141d3a', fogN: 14, fogF: 95, lamps: 1, win: 1 , fill: 0.35 },
   storm: { top: '#242a36', bot: '#5a616f', hs: '#9da6b8', hg: '#393940', hi: 1.0, sc: '#c9d3ea', si: 0.85, dir: [-8, 25, 12], fog: '#4b515d', fogN: 20, fogF: 110, lamps: 1, win: 0.8 , fill: 0.6 },
   indoor: { top: '#8fd0f7', bot: '#fbeacb', hs: '#fff4e2', hg: '#9c8466', hi: 1.45, sc: '#fff0d6', si: 1.7, dir: [-6, 9, 7], fog: null, lamps: 0, win: 0 , fill: 0.3 },
   fog:   { top: '#8d969f', bot: '#c9ccc8', hs: '#d6dbe0', hg: '#7d7a6e', hi: 1.25, sc: '#e6e9ee', si: 0.7, dir: [-10, 20, 12], fog: '#bfc3c2', fogN: 6, fogF: 42, lamps: 0, win: 0, fill: 0.35 },
@@ -644,6 +644,14 @@ const MET = { lit: [], cars: [] };
     mk(G.box(0.22, 7, 0.22), poleM, { p: [sx * 10.6, 3.5, z], parent: P, ol: 0 }); mk(G.box(2.2, 0.2, 0.3), poleM, { p: [sx * 9.6, 7, z], parent: P, ol: 0 });
     mk(G.box(0.8, 0.18, 0.5), bulbM, { p: [sx * 8.8, 6.85, z], parent: P, ol: 0, cast: false });
   }
+  // postes nas 4 esquinas do cruzamento + luzes reais (laranja de vapor de sódio) que iluminam a ação
+  MET.lamps = [];
+  for (const [lx, lz] of [[-10.6, -11.5], [10.6, -11.5], [-10.6, 11.5], [10.6, 11.5], [-10.6, 24], [10.6, 24], [-10.6, -24], [10.6, -24]]) {
+    const sx = Math.sign(lx);
+    if (Math.abs(lz) < 14) { mk(G.box(0.22, 7, 0.22), poleM, { p: [lx, 3.5, lz], parent: P, ol: 0 }); mk(G.box(2.2, 0.2, 0.3), poleM, { p: [lx - sx * 1, 7, lz], parent: P, ol: 0 });
+      mk(G.box(0.8, 0.18, 0.5), bulbM, { p: [lx - sx * 1.8, 6.85, lz], parent: P, ol: 0, cast: false }); }
+    const L = new THREE.PointLight('#ffb35c', 0, 22, 1.6); L.position.set(lx - sx * 1.8, 6.5, lz); P.add(L); MET.lamps.push(L);
+  }
   // arranha-céus nos quarteirões
   let bi = 0;
   const tower = (x, z, w, d, h, kind) => {
@@ -833,7 +841,7 @@ const CHARS = {
   dudu:  { body: 'r6', skin: '#f1c9a5', shirt: '#f39c12', pants: '#2c3e50', shoes: '#27ae60', hair: 'messy', hairColor: '#8a5a2b', scale: 0.95 },
   // o menino rico do bairro (formato Pobre vs Rico): casaco dourado, óculos escuros, corrente de ouro
   enzo:  { body: 'r6', skin: '#f1c9a5', shirt: '#ffffff', jacket: '#d4a017', pants: '#1c1c22', shoes: '#ffffff', hair: 'short', hairColor: '#e0b44a', shades: true, chain: true },
-  kaka:  { skin: '#4a2e1f', shirt: PS1 ? '#f2f2f2' : '#9b59b6', pants: '#34495e', shoes: '#ffffff', hair: 'afro', hairColor: '#1a1410', scale: 0.95 },
+  kaka:  { skin: '#7a4e33', shirt: PS1 ? '#f2f2f2' : '#9b59b6', pants: '#34495e', shoes: '#ffffff', hair: 'afro', hairColor: '#1a1410', scale: 0.95 },
   // narradores fantasma ("nesse bairro todo mundo tem um narrador"): translúcidos, flutuam atrás da pessoa
   vozlia:  { skin: '#f1c9a5', shirt: '#ffffff', jacket: '#6a3d9a', pants: '#2b2b3a', shoes: '#1a1a1a', hair: 'bob', hairColor: '#3a2a20', ghost: '#b07cff', float: true },
   vozjuca: { skin: '#d8a47f', shirt: '#ffffff', jacket: '#3a3a40', pants: '#2b2b3a', shoes: '#1a1a1a', hair: 'old', hairColor: '#f2f2f2', mustache: true, ghost: '#5aa8ff', float: true },
@@ -1804,7 +1812,10 @@ function render(T) {
   for (const b of bolts) { const dt = lt - b * shot.dur; if (dt >= 0 && dt < 0.35) flash = Math.max(flash, (dt < 0.08 ? 1 : 0.4) * (1 - dt / 0.35)); }
   const tod = applyTod(shot.tod, flash);
   if (shot.set === 'metropole') { if (shot.traffic) MET.cars.forEach((c) => { let z = c.z0 + c.dir * c.sp * T; z = ((z + 150) % 300 + 300) % 300 - 150; c.g.position.z = z; });
-    const on = tod.lamps ? 1 : 0; MET.lit.forEach((m) => { m.emissiveIntensity = on ? 0.9 : 0.04; }); MET.bulbM.emissiveIntensity = on ? 3 : 0.3; }
+    const on = tod.lamps ? 1 : 0; MET.lit.forEach((m) => { m.emissiveIntensity = on ? 0.8 : 0.04; }); MET.bulbM.emissiveIntensity = on ? 4 : 0.3;
+    MET.lamps.forEach((l) => { l.intensity = on ? 60 : 0; }); }
+  else MET.lamps.forEach((l) => { l.intensity = 0; });
+  if (bloom) { const nt = tod.lamps || shot.tod === 'cave' || shot.tod === 'horror'; bloom.strength = nt ? 0.55 : 0.14; bloom.threshold = nt ? 0.75 : 0.97; bloom.radius = nt ? 0.6 : 0.4; }
   if (shot.set === 'bedroom') { BR.glass.color.set(tod.lamps ? '#16264f' : '#9fd8f5'); BR.moon.visible = !!tod.lamps; }
   if (shot.set === 'praca') {
     PR.water.position.y = 0.66 + Math.sin(T * 3) * 0.01; PR.jet.scale.y = 1 + Math.sin(T * 9) * 0.08; PR.falls.forEach((f, i) => { f.scale.y = 1 + Math.sin(T * 7 + i) * 0.06; });
@@ -1854,9 +1865,16 @@ function render(T) {
   // atores: posição
   const pos = {};
   for (const [n, c] of Object.entries(chars)) { c.root.visible = false; if (c.fbx?.cape) c.fbx.cape.visible = false; if (c.fbx?.halo) c.fbx.halo.visible = false; }
-  const actors = shot.actors || {};
+  // seq: [[u, {a, r, e, p, to, mv...}], ...] troca a ação a meio do plano (u = fração do plano);
+  // mv: [u0, u1] janela da deslocação p→to. O tempo das animações recomeça em cada troca.
+  const LT0 = {};
+  const actors = Object.fromEntries(Object.entries(shot.actors || {}).map(([n, s0]) => {
+    if (!s0.seq) { LT0[n] = 0; return [n, s0]; }
+    let r = { ...s0 }, t0 = 0; for (const [uk, o] of s0.seq) if (u >= uk) { r = { ...r, ...o }; t0 = uk * shot.dur; }
+    LT0[n] = t0; return [n, r]; }));
   const moveK = (spec) => {
     if (!spec.to) return 0;
+    if (spec.mv) return clamp((u - spec.mv[0]) / Math.max(0.01, spec.mv[1] - spec.mv[0]));
     const end = spec.a === 'trip' ? 0.45 : 1;
     return clamp(u / end);
   };
@@ -1871,7 +1889,9 @@ function render(T) {
     let [x, z] = pos[n];
     let ry = 0;
     const moving = !!s.to && k > 0 && k < 1;
-    if (s.r !== undefined) ry = s.r * D2R;
+    const loco = /^(walk|run|carry|creep)$/.test(s.a || '');
+    if (s.to && loco) ry = Math.atan2(s.to[0] - s.p[0], s.to[1] - s.p[1]);
+    else if (s.r !== undefined) ry = s.r * D2R;
     else if (s.look && pos[s.look]) ry = Math.atan2(pos[s.look][0] - x, pos[s.look][1] - z);
     else if (Array.isArray(s.look)) ry = Math.atan2(s.look[0] - x, s.look[1] - z);
     else if (s.to) ry = Math.atan2(s.to[0] - s.p[0], s.to[1] - s.p[1]);
@@ -1884,7 +1904,7 @@ function render(T) {
     c.root.rotation.set(0, ry, 0);
     const dist = s.to ? Math.hypot(s.to[0] - s.p[0], s.to[1] - s.p[1]) * k : 0;
     const talking = speaker === n;
-    if (c.fbx) fbxPose(c, s.a || 'idle', lt, !!s.to && k > 0 && k < 1);
+    if (c.fbx) fbxPose(c, s.a || 'idle', lt - (LT0[n] || 0), !!s.to && k > 0 && k < 1);
     else pose(c, s.a || 'idle', { t: T, lt, u, amp: talking ? amp : 0, talking, walkPhase: dist * (s.a === 'run' ? 3.2 : 4.2), moving, style2: !!shot.style2 });
     c.root.rotation.y = ry;
     // tilt: inclinação/rodopio em graus — número ou [de, até] (ex. a girar no ar)
@@ -2089,9 +2109,10 @@ function render(T) {
     const o = GX.throws[i]; if (!o) return;
     const [t0, t1] = t.at || [0, 1], k = clamp((u - t0) / Math.max(0.01, t1 - t0));
     if (u < t0) return;
+    if (o.userData.mat) o.material = o.userData.mat;
     o.visible = true; const sz = t.size || (t.shape === 'bus' ? [2.6, 3, 11] : t.shape === 'piano' ? [1.6, 1.3, 1.6] : t.shape === 'coin' ? [0.5, 0.06, 0.5] : [2, 2, 2]);
     o.scale.set(...sz); o.material.color.set(t.color || (t.shape === 'bus' ? '#f2b632' : t.shape === 'piano' ? '#111111' : t.shape === 'coin' ? '#e0b030' : '#9a9a9a'));
-    o.material.emissive?.set(t.shape === 'coin' ? '#6b4700' : '#000000');
+    o.material.emissive?.set(t.glow ? (t.color || '#ffffff') : t.shape === 'coin' && !t.color ? '#6b4700' : '#000000');
     const f = t.from, d = t.to, arc = t.arc ?? 3;
     o.position.set(lerp(f[0], d[0], k), lerp(f[1], d[1], k) + Math.sin(k * Math.PI) * arc, lerp(f[2], d[2], k));
     const sp = (t.spin ?? 1) * (k < 1 ? 1 : 0);
@@ -2679,12 +2700,17 @@ const CLIP = { idle: 'Idle', talk: 'Idle', hold: 'Idle', sign: 'Idle', hug: 'Idl
   lie: 'Death', trip: 'Death', kickfall: 'Death', jump: 'Jump|RunningJump', roll: 'Roll|RunningJump|Jump', shoot: 'Shoot_OneHanded', defeat: 'Defeat|Idle', hurt: 'RecieveHit|Idle', carry: 'Run_Carry|Run' };
 const CAPE_SIDE = -1;  // os FBX Quaternius olham para +fw: a capa vai para -fw (costas)
 function fbxPose(c, a, lt, moving) {
+  if (!moving && /^(walk|run|carry|creep)$/.test(a)) a = 'idle';
   const cands = (moving ? (a === 'run' || a === 'carry' ? (a === 'carry' ? 'Run_Carry|Run' : 'Run') : a === 'roll' ? 'Roll' : 'Walk') : (CLIP[a] || 'Idle')).split('|');
-  const name = cands.find((k) => c.fbx.actions[k]) || 'Idle';
+  let name = cands.find((k) => c.fbx.actions[k]) || 'Idle';
+  // os FBX não têm "levar golpe" nem "derrota": usa o início da queda (Death) como recuo, e a queda até meio como joelhos
+  let capT = Infinity;
+  if (name === 'Idle' && (a === 'hurt' || a === 'shock') && c.fbx.actions.Death) { name = 'Death'; capT = 0.32; }
+  if (name === 'Idle' && (a === 'defeat' || a === 'headdown') && c.fbx.actions.Death) { name = 'Death'; capT = 0.55; }
   const act = c.fbx.actions[name] || c.fbx.actions.Idle;
   for (const x of Object.values(c.fbx.actions)) x.weight = x === act ? 1 : 0;
   const once = /Death|Sitting|SitDown|Defeat|Roll|Jump|RecieveHit|Victory|Punch|SwordSlash|Shoot/.test(name);
-  act.time = once ? Math.min(lt, act.getClip().duration - 0.01) : lt % act.getClip().duration;
+  act.time = once ? Math.min(lt, capT, act.getClip().duration - 0.01) : lt % act.getClip().duration;
   c.fbx.mixer.update(0);
   c.root.updateMatrixWorld(true);
   const vis = c.root.visible, ry = c.root.rotation.y, fw = V(Math.sin(ry), 0, Math.cos(ry));
@@ -2764,7 +2790,7 @@ async function retroWorld() {
     const oldH = new THREE.Box3().setFromObject(c.body).getSize(V()).y;
     o.updateMatrixWorld(true); const nh = new THREE.Box3().setFromObject(o).getSize(V()).y;
     o.scale.multiplyScalar((oldH * 1.02) / nh);
-    if (isG) o.rotation.y += Math.PI;   // os glTF do pacote Ultimate olham para o lado oposto aos FBX
+    // os glTF do pacote Ultimate olham para +z, como os FBX (sem rotação extra)
     c.body.visible = false; c.root.add(o);
     const mixer = new THREE.AnimationMixer(o), actions = {};
     for (const clip of src.animations) { const short = clip.name.split('|').pop().replace(/^(Man|Female)_/, '').replace(/^CharacterArmature\|/, ''); actions[short] = mixer.clipAction(clip); actions[short].play(); actions[short].weight = 0; }

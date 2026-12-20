@@ -6,7 +6,7 @@
 // estilo PS1 / San Andreas: humanos low poly (Quaternius) + texturas retro + imagem pixelizada; sem contorno de desenho
 const CINE = { style2: true, cap: false, letterbox: true, grade: 'saturate(0.85) contrast(1.1) brightness(0.98)', voiceSpeed: 0.96 };
 const S = (o) => ({ ...CINE, ...o });
-const AV = (o) => S({ set: 'praca', tod: 'dusk', ...o });          // a avenida/praça da cidade, ao fim da tarde
+const AV = (o) => S({ set: 'metropole', tod: 'dusk', ...o });      // a grande avenida da metrópole, ao fim da tarde
 // marcações da luta da abertura (praça): você junto à fonte, o Astro a pairar a norte
 const VC = [2.6, 7.6], AS = [-0.5, 0.5];
 const voce = (a = 'hold', e = 'flat', extra = {}) => ({ p: VC, r: 200, a, e, prop: 'icecream', ...extra });
@@ -22,11 +22,11 @@ const ATO1 = [
   AV({ who: 'NARR', text: 'Astro arranca um prédio inteiro da avenida e atira na sua direção.', min: 3.8,
     cam: { at: 'astro', d: 5.5, yaw: -30, h: -1.2, push: 0.2, fov: 46 },
     actors: { astro: astro('threat', 'angry', 4.4) },
-    fx: { throw: [{ shape: 'box', size: [4, 7, 3], color: '#b9b2a6', from: [-6, 4, -10], to: [-1, 6.5, -1], at: [0.15, 0.75], arc: 2, spin: 0.2 }] }, sfx: [['whoosh', 0.5]] }),
+    fx: { throw: [{ shape: 'building', size: [4, 7, 3], from: [-6, 4, -10], to: [-1, 6.5, -1], at: [0.15, 0.75], arc: 2, spin: 0.2 }] }, sfx: [['whoosh', 0.5]] }),
   AV({ who: 'NARR', text: 'Trinta andares de concreto.', min: 2.4,
     cam: { pos: [9, 1.4, 14], look: [2, 2.5, 6], fov: 50 },
     actors: { voce: voce(), astro: astro('threat', 'angry', 4.4) },
-    fx: { throw: [{ shape: 'box', size: [4, 7, 3], color: '#b9b2a6', from: [-1, 7, -1], to: [3.4, 1.2, 4.6], at: [0.0, 0.55], arc: 1, spin: 0.4 }], boom: [{ p: [3.6, 0, 4.4], at: 0.55, size: 1.6 }] },
+    fx: { throw: [{ shape: 'building', size: [4, 7, 3], from: [-1, 7, -1], to: [3.4, 1.2, 4.6], at: [0.0, 0.55], arc: 1, spin: 0.4 }], boom: [{ p: [3.6, 0, 4.4], at: 0.55, size: 1.6 }] },
     sfx: [['boom', 0.55]] }),
   AV({ who: 'NARR', text: 'Cada pedaço cai a dez centímetros de você. Nenhum a nove.', min: 3.6, shake: 0.02,
     cam: { at: 'voce', d: 3.4, yaw: -25, h: 0.4, push: 0.15, fov: 44 },
@@ -35,11 +35,11 @@ const ATO1 = [
       to: [VC[0] + (i % 2 ? 0.75 : -0.75), 0.3, VC[1] + (i - 2.5) * 0.25], at: [0.1 + i * 0.1, 0.3 + i * 0.1], arc: 0.3 })) },
     sfx: [['thud', 0.3], ['thud', 0.5], ['thud', 0.7]] }),
   AV({ who: 'NARR', text: 'Ele atira um ônibus.', min: 2.2,
-    cam: { at: 'astro', d: 6, yaw: 25, h: -1, push: 0.2, fov: 46 },
-    actors: { astro: astro('threat', 'angry', 4.4) },
+    cam: { pos: [14, 3, 18], look: [-1, 5, -2], pos2: [13, 3.2, 16.5], look2: [-1, 5.5, -2], fov: 50 },
+    actors: { astro: astro('threat', 'angry', 4.4), voce: voce() },
     fx: { throw: [{ shape: 'bus', from: [-4, 5, -6], to: [-0.5, 7, 0], at: [0.1, 0.9], arc: 1, spin: 0.15 }] }, sfx: [['whoosh', 0.4]] }),
   AV({ who: 'NARR', text: 'O ônibus capota, desliza… e para com a porta aberta na sua frente.', min: 4,
-    cam: { pos: [8.5, 1.2, 9.5], look: [2.6, 1.4, 6.6], pos2: [7.6, 1.1, 9.0], look2: [2.6, 1.3, 6.6], fov: 48 },
+    cam: { pos: [15, 3.2, 17], look: [2.6, 1.4, 6.2], pos2: [14, 3.0, 16], look2: [2.6, 1.3, 6.2], fov: 46 },
     actors: { voce: voce('hold', 'flat') },
     fx: { throw: [{ shape: 'bus', from: [-1, 8, 0], to: [2.4, 1.5, 5.4], at: [0.0, 0.55], arc: 0.5, spin: 0.6 }], boom: [{ p: [2.4, 0, 5.0], at: 0.5, size: 1.1 }] },
     sfx: [['boom', 0.5], ['bonk', 0.85]] }),
@@ -50,12 +50,12 @@ const ATO1 = [
   AV({ who: 'NARR', text: 'E tropeça numa casca de banana.', min: 2.6,
     cam: { pos: [4.6, 0.5, 8.2], look: [1.8, 0.8, 5.8], fov: 46 },
     actors: { voce: voce(), astro: { p: [1.6, 5.6], to: [2.0, 6.4], r: 20, a: 'trip', e: 'shock' } },
-    fx: { throw: [{ shape: 'box', size: [0.35, 0.05, 0.14], color: '#f2d23c', from: [2.0, 0.05, 6.3], to: [2.0, 0.05, 6.3], at: [0, 1], arc: 0, spin: 0 }] },
+    fx: { throw: [{ shape: 'banana', from: [2.0, 0.05, 6.3], to: [2.0, 0.05, 6.3], at: [0, 1], arc: 0, spin: 0 }] },
     sfx: [['bonk', 0.5]] }),
   AV({ who: 'NARR', text: 'Uma casca de banana que estava ali há vinte minutos, esperando por ele.', min: 3.6,
     cam: { pos: [2.6, 0.35, 7.6], look: [2.0, 0.1, 6.3], pos2: [2.4, 0.3, 7.1], look2: [2.0, 0.1, 6.3], fov: 40 },
     actors: { astro: { p: [2.0, 6.4], r: 20, a: 'lie', e: 'shock' } },
-    fx: { throw: [{ shape: 'box', size: [0.35, 0.05, 0.14], color: '#f2d23c', from: [2.0, 0.05, 6.3], to: [2.0, 0.05, 6.3], at: [0, 1], arc: 0, spin: 0 }] } }),
+    fx: { throw: [{ shape: 'banana', from: [2.0, 0.05, 6.3], to: [2.0, 0.05, 6.3], at: [0, 1], arc: 0, spin: 0 }] } }),
   AV({ who: 'NARR', text: 'As câmeras de todo o país mostram o herói de joelhos.', min: 3.4, news: 'ASTRO, DA LIGA DOURADA, DE JOELHOS NO CENTRO DA CIDADE',
     cam: { at: 'astro', d: 3.2, yaw: 35, h: 0.6, push: 0.12, fov: 44 },
     actors: { astro: { p: [2.0, 6.4], r: 200, a: 'sitfloor', e: 'shock' }, voce: voce('hold', 'flat') } }),
@@ -72,7 +72,102 @@ const ATO1 = [
     sfx: [['ding', 0.75, 0.6]] }),
 ];
 
-export default [...ATO1];
+
+// ── ATO 2: AS REGRAS ──
+const RUA = (o) => S({ set: 'street', tod: 'night', ...o });
+const COZ = (o) => S({ set: 'kitchen', tod: 'indoorNight', ...o });
+const ATO2 = [
+  AV({ who: 'NARR', text: 'Neste mundo, todo mundo nasce com um poder.', tod: 'day', min: 3,
+    cam: { pos: [0, 40, 60], look: [0, 10, -20], pos2: [0, 32, 46], look2: [0, 8, -20], fov: 55 }, actors: {} }),
+  AV({ who: 'NARR', text: 'A vizinha esquenta o café com o olhar. O padeiro nunca se queima.', tod: 'day', min: 3.8,
+    cam: { at: 'rosa', d: 3, yaw: 20, h: 0.1, push: 0.2, fov: 42 },
+    actors: { rosa: { p: [14, 6], r: 250, a: 'hold', e: 'happy' }, tonho: { p: [15.5, 4.8], r: 230, a: 'cheer', e: 'happy' } } }),
+  S({ who: 'NARR', text: 'Você nasceu com o mais estranho de todos: sorte.', set: 'domain', tod: 'night', min: 3.2,
+    domain: { deco: 'void', top: '#05060c', bot: '#141a2e', floor: '#0c0f1a', line: '#e0b030' },
+    cam: { at: 'voce', d: 3.2, yaw: 0, h: 0.1, push: 0.25, fov: 40 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } },
+    card: { t: 'SORTE', s: '', at: 0.35, top: false } }),
+  S({ who: 'NARR', text: 'Não é magia. É probabilidade. Tudo o que pode dar certo, por mais improvável que seja, dá certo para você.', set: 'domain', tod: 'night', min: 6,
+    domain: { deco: 'void', top: '#05060c', bot: '#141a2e', floor: '#0c0f1a', line: '#e0b030' },
+    cam: { pos: [3, 1.5, 4], look: [0, 1.2, 0], pos2: [-3, 1.5, 4], look2: [0, 1.2, 0], fov: 44 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } },
+    fx: { throw: [0, 1, 2, 3, 4].map((i) => ({ shape: 'coin', from: [-3 + i * 1.5, 0.3, -2], to: [-3 + i * 1.5, 0.3, -2], at: [0.1 + i * 0.12, 0.4 + i * 0.12], arc: 2, spin: 3 })) },
+    sfx: [['ding', 0.4, 0.4], ['ding', 0.64, 0.4], ['ding', 0.88, 0.4]] }),
+  AV({ who: 'NARR', text: 'Aos dois anos, você cai do terceiro andar e aterra em cima de um colchão que alguém estava jogando fora naquele minuto.', tod: 'day', min: 6,
+    cam: { pos: [6, 1.2, 22], look: [0, 6, 14], pos2: [5, 1, 20], look2: [0, 1, 14], fov: 50 },
+    actors: { vocekid: { p: [0, 14], r: 0, a: 'shock', e: 'shock', lift: [9, 0.6], tilt: [40, 0] } },
+    fx: { throw: [{ shape: 'box', size: [1.4, 0.5, 2.0], color: '#e8e0d0', from: [-2, 0.3, 14], to: [0, 0.3, 14], at: [0, 0.4], arc: 0, spin: 0 }] }, sfx: [['bonk', 0.85]] }),
+  COZ({ who: 'NARR', text: 'Aos quatro, raspa uma raspadinha do avô. Ganha. Raspa outra. Ganha de novo.', min: 5,
+    cam: { at: 'vocekid', d: 2.2, yaw: 20, h: 0.2, push: 0.2, fov: 40 },
+    actors: { vocekid: { p: [0, -1], r: 0, a: 'cheer', e: 'happy' }, juca: { p: [1.2, -1.4], r: -30, a: 'shock', e: 'shock' } },
+    card: { t: 'GANHOU!', s: '', at: 0.35, top: true }, sfx: [['ding', 0.35, 0.6], ['ding', 0.75, 0.6]] }),
+  S({ who: 'NARR', text: 'Só há uma regra: a sorte protege você. Só você.', set: 'domain', tod: 'night', min: 4,
+    domain: { deco: 'void', top: '#05060c', bot: '#1d1020', floor: '#0c0f1a', line: '#c0392b' },
+    cam: { at: 'voce', d: 2.4, yaw: -15, h: 0.1, push: 0.25, fov: 38 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } },
+    card: { t: 'SÓ VOCÊ', s: '', at: 0.5, top: false } }),
+  RUA({ who: 'NARR', text: 'E foi por causa dessa regra que, numa noite de chuva, três heróis da Liga Dourada bateram à sua porta.', min: 6, fx: { rainAll: true },
+    cam: { pos: [0, 1.6, -1], look: [0, 2, -9], pos2: [0, 1.5, -3], look2: [0, 2, -9], fov: 46 },
+    actors: { astro: { p: [-1.2, -6.5], r: 180, a: 'idle', e: 'flat' }, cifra: { p: [0, -6.2], r: 180, a: 'idle', e: 'smug' }, tempestade: { p: [1.2, -6.5], r: 180, a: 'idle', e: 'flat' } },
+    sfx: [['thud', 0.75], ['thud', 0.85]] }),
+  COZ({ who: 'NARR', text: 'Os seus pais estavam jantando. Você estava debaixo da mesa brincando com um carrinho.', min: 5.5,
+    cam: { pos: [2.6, 1.2, 2.6], look: [0, 0.9, -1], pos2: [2.2, 1.0, 2.2], look2: [0, 0.7, -1], fov: 44 },
+    actors: { mae: { p: [-1, -1.2], r: 60, a: 'sit', e: 'happy' }, tonho: { p: [1, -1.2], r: -60, a: 'sit', e: 'happy' }, vocekid: { p: [0, -0.6], r: 0, a: 'sitfloor', e: 'happy' } } }),
+  RUA({ who: 'NARR', text: 'Quando a casa caiu, a mesa ficou de pé. Só a mesa.', min: 4.4, shake: 0.06, fx: { rainAll: true, boom: [{ p: [0, 0, -9], at: 0.15, size: 2.2 }, { p: [2.5, 0, -10], at: 0.3, size: 1.6 }] },
+    cam: { pos: [6, 2.4, 2], look: [0, 2.5, -9], fov: 50 }, actors: {}, sfx: [['boom', 0.15], ['boom', 0.3]] }),
+  RUA({ who: 'NARR', text: 'O Astro tirou você dos escombros na frente das câmeras.', min: 4.4, fx: { rainAll: true },
+    cam: { at: 'astro', d: 3.4, yaw: 20, h: 0.2, push: 0.15, fov: 44 },
+    actors: { astro: { p: [0, -5], r: 0, a: 'hold', e: 'smug' }, vocekid: { p: [0.4, -4.6], r: 0, a: 'idle', e: 'sad', lift: 0.7 } }, sfx: [['sparkle', 0.4]] }),
+  AV({ who: 'NARR', text: 'O pequeno sobrevivente, disseram os jornais.', tod: 'day', min: 3.4, news: 'O PEQUENO SOBREVIVENTE: ASTRO SALVA MENINO DOS ESCOMBROS',
+    cam: { pos: [-15, 26, 30], look: [-21.6, 30, 32], pos2: [-14, 27, 31], look2: [-21.6, 30, 32], fov: 40 }, actors: {} }),
+  RUA({ who: 'NARR', text: 'Ninguém perguntou porque é que a casa caiu.', min: 3.6, tod: 'horror', fx: { rainAll: true },
+    cam: { pos: [0, 1.0, -3], look: [0, 0.8, -9], pos2: [0, 1.2, -5], look2: [0, 0.8, -9], fov: 42 }, actors: {} }),
+];
+
+// ── ATO 3: O CASSINO DE CONCRETO ──
+const CAS = (o) => S({ set: 'domain', tod: 'night', domain: { deco: 'slot', top: '#05060a', bot: '#1a1208', floor: '#121014', line: '#e0b030' }, ...o });
+const ATO3 = [
+  S({ who: 'NARR', text: 'Levam você para um bunker debaixo da cidade. Os guardas chamam de o Cassino.', set: 'cave', tod: 'cave', min: 5,
+    cam: { pos: [3, 1.6, 4], look: [0, 1.2, -2], pos2: [2, 1.5, 2.5], look2: [0, 1.2, -2], fov: 46 },
+    actors: { guarda: { p: [-0.8, -1], r: 0, a: 'walk', e: 'flat', to: [-0.8, -3] }, vocekid: { p: [0.4, -1], r: 180, a: 'walk', e: 'sad', to: [0.4, -3] } } }),
+  CAS({ who: 'NARR', text: 'No centro há uma máquina do tamanho de uma igreja: a Roleta.', min: 4.4,
+    cam: { pos: [0, 2, 10], look: [0, 4, -4], pos2: [0, 1.4, 7], look2: [0, 5, -4], fov: 52 }, actors: { voce: { p: [0, 2], r: 180, a: 'idle', e: 'flat' } },
+    card: { t: 'A ROLETA', s: '', at: 0.5, top: true } }),
+  CAS({ who: 'NARR', text: 'Todas as manhãs, a Roleta coloca você numa situação em que deveria morrer.', min: 5,
+    cam: { at: 'voce', d: 3, yaw: 20, h: 0.2, push: 0.2, fov: 42 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } } }),
+  CAS({ who: 'NARR', text: 'Um piano cai do teto.', min: 2.6,
+    cam: { pos: [3.5, 1.2, 4], look: [0, 1.5, 0], fov: 46 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } },
+    fx: { throw: [{ shape: 'piano', from: [0.9, 12, 0], to: [0.9, 0.65, 0.2], at: [0.1, 0.6], arc: 0, spin: 0.2 }], boom: [{ p: [0.9, 0, 0.2], at: 0.6, size: 0.8 }] }, sfx: [['boom', 0.6]] }),
+  CAS({ who: 'NARR', text: 'Um corredor enche-se de lasers ao acaso.', min: 3,
+    cam: { pos: [0, 1.4, 6], look: [0, 1.2, 0], fov: 46 }, actors: { voce: { p: [0, 0], r: 180, a: 'walk', e: 'flat', to: [0, 3] } },
+    fx: { lasers: { p: [-4, 0, 1.5], w: 8, h: 2.6, n: 9 } } }),
+  CAS({ who: 'NARR', text: 'Uma porta em cada cem não tem chão do outro lado.', min: 3.4,
+    cam: { at: 'voce', d: 3.4, yaw: 30, h: 0.3, push: 0.2, fov: 44 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'worried' } } }),
+  CAS({ who: 'NARR', text: 'E todas as manhãs, você sobrevive.', min: 3,
+    cam: { at: 'voce', d: 2.2, yaw: -10, h: 0.05, push: 0.25, fov: 36 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } } }),
+  CAS({ who: 'NARR', text: 'Cada vez que a sorte salva você, uma faísca dourada sai do seu corpo e vai parar em três amuletos de vidro.', min: 6.5,
+    cam: { pos: [4, 2, 5], look: [0, 1.6, -1], pos2: [-4, 2, 5], look2: [0, 1.6, -1], fov: 46 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'sad' } },
+    fx: { throw: [0, 1, 2].map((i) => ({ shape: 'coin', size: [0.25, 0.25, 0.25], from: [0, 1.4, 0], to: [-2 + i * 2, 3.2, -4], at: [0.15 + i * 0.12, 0.6 + i * 0.12], arc: 1, spin: 4 })) },
+    sfx: [['sparkle', 0.2], ['sparkle', 0.35], ['sparkle', 0.5]] }),
+  AV({ who: 'NARR', text: 'Os amuletos da Liga Dourada.', min: 3, tod: 'day',
+    cam: { pos: [26, 3.2, -24], look: [28, 5, -28], pos2: [25, 3.6, -23], look2: [28, 5.5, -28], fov: 42 }, actors: {} }),
+  AV({ who: 'NARR', text: 'É por isso que o Astro nunca falha um salvamento. É por isso que nenhum bandido acerta um tiro na Tempestade.', min: 6.5, tod: 'day',
+    cam: { at: 'astro', d: 4, yaw: 25, h: 0.3, push: 0.15, fov: 44 },
+    actors: { astro: { p: [2, 4], r: 200, a: 'cheer', e: 'smug' }, tempestade: { p: [4, 5], r: 220, a: 'idle', e: 'smug' } }, news: 'LIGA DOURADA: 1000 SALVAMENTOS, ZERO FALHAS' }),
+  CAS({ who: 'NARR', text: 'A sorte que os faz heróis é a sua. Roubada, uma manhã de cada vez.', min: 5,
+    cam: { at: 'voce', d: 2.4, yaw: 0, h: 0.05, push: 0.2, fov: 38 }, actors: { voce: { p: [0, 0], r: 0, a: 'headdown', e: 'sad' } } }),
+  S({ who: 'NARR', text: 'Para entender o tamanho disto: a chance de alguém ser atingido por um raio num ano é de uma em um milhão.', set: 'metropole', tod: 'horror', min: 6.5,
+    cam: { pos: [8, 2, 22], look: [0, 6, 0], fov: 52 }, actors: {}, fx: { rainAll: true, bolt: [{ from: [2, 60, -10], to: [2, 0, -10], at: [0.4, 0.5] }] },
+    card: { t: '1 EM 1 MILHÃO', s: 'ser atingido por um raio num ano', at: 0.35, top: true }, sfx: [['boom', 0.42]] }),
+  CAS({ who: 'NARR', text: 'A chance de ganhar a Mega-Sena com um bilhete é de uma em cinquenta milhões.', min: 5.5,
+    cam: { pos: [0, 2, 8], look: [0, 3, -4], fov: 50 }, actors: {}, card: { t: '1 EM 50 MILHÕES', s: 'ganhar a Mega-Sena', at: 0.3, top: true } }),
+  CAS({ who: 'NARR', text: 'Você sobrevive a coisas assim antes do café da manhã. Durante doze anos.', min: 5,
+    cam: { at: 'voce', d: 3, yaw: 20, h: 0.1, push: 0.2, fov: 42 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } }, card: { t: '12 ANOS', s: '', at: 0.6, top: true } }),
+  S({ who: 'NARR', text: 'O Professor Cifra anota tudo. Ele consegue ver a probabilidade de qualquer coisa a flutuar no ar, como números.', set: 'cave', tod: 'cave', min: 6.5,
+    cam: { at: 'cifra', d: 3, yaw: -20, h: 0.1, push: 0.2, fov: 42 }, actors: { cifra: { p: [0, -2], r: 10, a: 'hold', e: 'smug' } } }),
+  CAS({ who: 'NARR', text: 'Sobre a sua cabeça, há doze anos, os números dizem sempre o mesmo: cem por cento.', min: 5.5,
+    cam: { at: 'voce', d: 2.6, yaw: 0, h: 0.4, push: 0.2, fov: 40 }, actors: { voce: { p: [0, 0], r: 0, a: 'idle', e: 'flat' } },
+    card: { t: '100%', s: 'chance de sobreviver', at: 0.55, top: true } }),
+];
+
+export default [...ATO1, ...ATO2, ...ATO3];
 
 export const meta = {
   kind: 'long',

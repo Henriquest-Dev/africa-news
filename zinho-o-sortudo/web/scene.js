@@ -597,6 +597,89 @@ const cave = new THREE.Group(); sets.cave = cave; scene.add(cave);
   for (let i = 0; i < 10; i++) mk(new THREE.ConeGeometry(0.25, 1.2 + hash(i), 5), M('#6b5644', { flatShading: true }), { p: [(hash(i * 2.1) - 0.5) * 10, 4.4, (hash(i * 3.7) - 0.5) * 8], r: [Math.PI, 0, 0], parent: cave, ol: 0.015 });
 }
 
+// ───────────────────────── METRÓPOLE (vídeo longo): cidade de arranha-céus, estilo PS1 ─────────────────────────
+// Avenida principal ao longo de z (x ∈ [-10,10]) e avenida transversal ao longo de x (z ∈ [-10,10]); cruzamento em (0,0).
+// Passeios de 6 m; quarteirões de arranha-céus; praça da Liga Dourada com a estátua do Astro no canto nordeste (x 14..40, z -14..-40).
+const metropole = new THREE.Group(); sets.metropole = metropole; scene.add(metropole);
+const MET = { lit: [] };
+{
+  const P = metropole, rnd = (i) => hash(i * 7.31 + 1.7);
+  const pix = (t) => { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestMipmapLinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  // fachadas: 4 colunas × 8 andares de janelas por "ladrilho" (14 m × 28 m)
+  const facades = [['#5b6b80', '#1d2b3f', '#9fc3e8'], ['#8d8a84', '#2a2a2e', '#c9d6e0'], ['#b9a57f', '#3a3226', '#d8e4ea'], ['#3d4250', '#151820', '#7fa6c9'], ['#7a8a96', '#202a33', '#b5d4e8']]
+    .map(([wall, win, glint], fi) => {
+      const draw = (lit) => canvasTex(64, 128, (g, W, H) => {
+        g.fillStyle = lit ? '#000' : wall; g.fillRect(0, 0, W, H);
+        for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) {
+          const on = rnd(fi * 100 + y * 4 + x) > 0.55;
+          g.fillStyle = lit ? (on ? '#ffd88a' : '#000') : (on && rnd(x + y * 9) > 0.5 ? glint : win);
+          g.fillRect(x * 16 + 3, y * 16 + 3, 10, 11);
+        }
+      });
+      return { map: pix(draw(false)), em: pix(draw(true)) };
+    });
+  const tex = (n) => { const t = new THREE.TextureLoader().load(`/assets/textures/retro/${n}.png`); t.colorSpace = THREE.SRGBColorSpace; return pix(t); };
+  MET.facade = facades[1];
+  // chão: asfalto, passeios, faixas
+  const asph = tex('Asphalt031'); asph.repeat.set(120, 120);
+  mk(G.box(900, 0.1, 900), new THREE.MeshStandardMaterial({ map: asph, roughness: 1, color: '#9a9aa0' }), { p: [0, -0.05, 0], parent: P, ol: 0, cast: false });
+  const side = tex('PavingStones126A'); side.repeat.set(4, 200);
+  const sideM = new THREE.MeshStandardMaterial({ map: side, roughness: 1 });
+  for (const sx of [-1, 1]) {
+    mk(G.box(6, 0.06, 900), sideM, { p: [sx * 13, 0.03, 0], parent: P, ol: 0, cast: false });
+    const s2 = sideM.clone(); s2.map = side.clone(); s2.map.needsUpdate = true; s2.map.repeat.set(200, 4);
+    mk(G.box(900, 0.06, 6), s2, { p: [0, 0.03, sx * 13], parent: P, ol: 0, cast: false });
+  }
+  const lineM = M('#e8e4d0');
+  for (let z = -440; z < 440; z += 9) if (Math.abs(z) > 16) mk(G.box(0.25, 0.02, 4), lineM, { p: [0, 0.011, z], parent: P, ol: 0, cast: false });
+  for (let x = -440; x < 440; x += 9) if (Math.abs(x) > 16) mk(G.box(4, 0.02, 0.25), lineM, { p: [x, 0.011, 0], parent: P, ol: 0, cast: false });
+  for (const sd of [-1, 1]) for (let i = -4; i <= 4; i++) {   // passadeiras
+    mk(G.box(1.1, 0.02, 3.4), lineM, { p: [i * 2.1, 0.012, sd * 12], parent: P, ol: 0, cast: false });
+    mk(G.box(3.4, 0.02, 1.1), lineM, { p: [sd * 12, 0.012, i * 2.1], parent: P, ol: 0, cast: false });
+  }
+  // postes de luz ao longo dos passeios
+  const poleM = M('#3a3d45'), bulbM = new THREE.MeshStandardMaterial({ color: '#fff3c4', emissive: '#ffd27a', emissiveIntensity: 0.3 });
+  MET.bulbM = bulbM;
+  for (let z = -200; z <= 200; z += 24) for (const sx of [-1, 1]) if (Math.abs(z) > 14) {
+    mk(G.box(0.22, 7, 0.22), poleM, { p: [sx * 10.6, 3.5, z], parent: P, ol: 0 }); mk(G.box(2.2, 0.2, 0.3), poleM, { p: [sx * 9.6, 7, z], parent: P, ol: 0 });
+    mk(G.box(0.8, 0.18, 0.5), bulbM, { p: [sx * 8.8, 6.85, z], parent: P, ol: 0, cast: false });
+  }
+  // arranha-céus nos quarteirões
+  let bi = 0;
+  const tower = (x, z, w, d, h, kind) => {
+    const f = facades[kind % facades.length], map = f.map.clone(), em = f.em.clone(); map.needsUpdate = em.needsUpdate = true;
+    map.repeat.set(Math.max(1, w / 8), Math.max(1, h / 16)); em.repeat.copy(map.repeat);
+    const m = new THREE.MeshStandardMaterial({ map, emissiveMap: em, emissive: '#ffffff', emissiveIntensity: 0.05, roughness: 0.75, metalness: 0.1 });
+    MET.lit.push(m);
+    mk(G.box(w, h, d), m, { p: [x, h / 2, z], parent: P, ol: 0 });
+    if (rnd(bi * 3) > 0.5) mk(G.box(w * 0.6, h * 0.08, d * 0.6), m, { p: [x, h + h * 0.04, z], parent: P, ol: 0 });       // recuo no topo
+    if (rnd(bi * 5) > 0.6) mk(G.box(0.3, h * 0.12, 0.3), poleM, { p: [x, h * 1.12, z], parent: P, ol: 0 });               // antena
+    bi++;
+  };
+  for (const qx of [-1, 1]) for (const qz of [-1, 1]) for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) {
+    const x = qx * (32 + i * 34), z = qz * (32 + j * 34);
+    if (qx === 1 && qz === -1 && i === 0 && j === 0) continue;         // praça da Liga Dourada
+    const n = i * 7 + j + (qx + 2) * 100 + (qz + 2) * 1000, near = i + j < 3;
+    const h = (near ? 60 : 30) + rnd(n) * (near ? 110 : 90) + (i < 2 && j < 2 ? 40 : 0);
+    tower(x, z, 20 + rnd(n + 1) * 8, 20 + rnd(n + 2) * 8, h, Math.floor(rnd(n + 3) * 5));
+  }
+  // torre icónica com cúpula dourada (o "jornal" da cidade), ao fundo da avenida
+  tower(-32, -100, 26, 26, 150, 2);
+  mk(G.sph(9, 16, 12), new THREE.MeshStandardMaterial({ color: '#e0b030', metalness: 0.6, roughness: 0.35, emissive: '#6b4700', emissiveIntensity: 0.3 }), { p: [-32, 158, -100], parent: P, ol: 0 });
+  // praça da Liga Dourada: pedestal + estátua dourada do Astro (braço erguido) + placa
+  const gold = new THREE.MeshStandardMaterial({ color: '#d9a73a', metalness: 0.7, roughness: 0.35, emissive: '#4a3000', emissiveIntensity: 0.25 });
+  const plazaT = tex('Tiles139'); plazaT.repeat.set(10, 10);
+  mk(G.box(30, 0.12, 30), new THREE.MeshStandardMaterial({ map: plazaT, roughness: 1 }), { p: [30, 0.06, -30], parent: P, ol: 0, cast: false });
+  mk(G.box(6, 2.4, 6), M('#8c8780'), { p: [28, 1.2, -28], parent: P, ol: 0 });
+  const st = new THREE.Group(); st.position.set(28, 2.4, -28); st.rotation.y = -Math.PI * 0.75; P.add(st); MET.statue = st;
+  mk(G.box(1.4, 2.6, 0.8), gold, { p: [0, 3.2, 0], parent: st, ol: 0 }); mk(G.sph(0.55, 10, 8), gold, { p: [0, 4.95, 0], parent: st, ol: 0 });
+  for (const sd of [-1, 1]) mk(G.box(0.55, 2.4, 0.6), gold, { p: [sd * 0.4, 1.1, 0], parent: st, ol: 0 });
+  mk(G.box(0.4, 2.2, 0.4), gold, { p: [-0.95, 5.0, 0], r: [0, 0, 0.15], parent: st, ol: 0 }); mk(G.box(0.4, 1.8, 0.4), gold, { p: [0.95, 3.4, 0], parent: st, ol: 0 });
+  mk(G.box(2.6, 0.2, 1.2), gold, { p: [0, 4.5, -0.5], r: [0.3, 0, 0], parent: st, ol: 0 });   // capa
+  const sign = makeSign('PRAÇA DA LIGA DOURADA', 8, 1.2, '#1b2238', '#e0b030'); sign.position.set(16.2, 1.4, -24); sign.rotation.y = Math.PI / 2; P.add(sign);
+  // ecrã gigante num prédio (para o telejornal ao vivo)
+  const scr = makeSign('AO VIVO · ASTRO', 18, 8, '#0c1a33', '#ffffff'); scr.position.set(-21.6, 30, 32); scr.rotation.y = Math.PI / 2; P.add(scr);
+}
 const groundY = (set, x, z) => (set === 'street' && Math.abs(z) > 3.0 && Math.abs(z) < 5.2 ? 0.12 : 0);
 
 // ───────────────────────── cenário: cozinha ─────────────────────────
@@ -1709,6 +1792,7 @@ function render(T) {
   const bolts = fx.cloud?.bolts || [];
   for (const b of bolts) { const dt = lt - b * shot.dur; if (dt >= 0 && dt < 0.35) flash = Math.max(flash, (dt < 0.08 ? 1 : 0.4) * (1 - dt / 0.35)); }
   const tod = applyTod(shot.tod, flash);
+  if (shot.set === 'metropole') { const on = tod.lamps ? 1 : 0; MET.lit.forEach((m) => { m.emissiveIntensity = on ? 0.9 : 0.04; }); MET.bulbM.emissiveIntensity = on ? 3 : 0.3; }
   if (shot.set === 'bedroom') { BR.glass.color.set(tod.lamps ? '#16264f' : '#9fd8f5'); BR.moon.visible = !!tod.lamps; }
   if (shot.set === 'praca') {
     PR.water.position.y = 0.66 + Math.sin(T * 3) * 0.01; PR.jet.scale.y = 1 + Math.sin(T * 9) * 0.08; PR.falls.forEach((f, i) => { f.scale.y = 1 + Math.sin(T * 7 + i) * 0.06; });
@@ -1988,7 +2072,7 @@ function render(T) {
   // fx.bolt  = [{ from: [x,y,z], to: [x,y,z], at: [t0,t1] }]   raio
   // fx.lasers = { p: [x,y,z], w, h, n, color }   grelha de lasers
   // shot.news = 'TEXTO'   barra de telejornal (BREAKING NEWS)
-  GX.throws.forEach((o) => { o.visible = false; }); GX.booms.forEach((b) => { b.visible = false; }); GX.bolts.forEach((b) => { b.visible = false; }); GX.lasers.visible = false;
+  GX.throws.forEach((o) => { o.visible = false; }); Object.values(GX.models).forEach((m) => { m.visible = false; }); GX.booms.forEach((b) => { b.visible = false; }); GX.bolts.forEach((b) => { b.visible = false; }); GX.lasers.visible = false;
   (fx.throw || []).forEach((t, i) => {
     const o = GX.throws[i]; if (!o) return;
     const [t0, t1] = t.at || [0, 1], k = clamp((u - t0) / Math.max(0.01, t1 - t0));
@@ -2000,7 +2084,13 @@ function render(T) {
     o.position.set(lerp(f[0], d[0], k), lerp(f[1], d[1], k) + Math.sin(k * Math.PI) * arc, lerp(f[2], d[2], k));
     const sp = (t.spin ?? 1) * (k < 1 ? 1 : 0);
     o.rotation.set(k * 4 * sp, k * 3 * sp, k * 2 * sp);
-    o.geometry = t.shape === 'coin' ? GX.cylG : GX.boxG;
+    o.geometry = t.shape === 'coin' ? GX.cylG : t.shape === 'banana' ? GX.banG : GX.boxG;
+    if (t.shape === 'banana') { o.scale.setScalar(0.16); o.material.color.set('#f2d23c'); }
+    if (t.shape === 'building' && MET.facade) { if (!GX.bldM) GX.bldM = new THREE.MeshStandardMaterial({ map: MET.facade.map.clone(), roughness: 0.8 });
+      GX.bldM.map.needsUpdate = true; GX.bldM.map.repeat.set(sz[0] / 8, sz[1] / 16); o.userData.mat ??= o.material; o.material = GX.bldM; }
+    else if (o.userData.mat) o.material = o.userData.mat;
+    const mdl = GX.models[t.shape];
+    if (mdl) { o.visible = false; mdl.visible = true; mdl.position.copy(o.position); mdl.rotation.copy(o.rotation); }
   });
   (fx.boom || []).forEach((b, i) => {
     const g = GX.booms[i]; if (!g) return;
@@ -2011,7 +2101,7 @@ function render(T) {
       if (j < 8) { c.position.set(Math.cos(a) * kk * 2.2 * sc, (0.4 + kk * (1.5 + up * 3)) * sc, Math.sin(a) * kk * 2.2 * sc); c.scale.setScalar((0.5 + kk * 1.8) * sc); c.material.opacity = 0.9 * (1 - kk * 0.8); }
       else { const tt = Math.min(dt, 1.4), v = (3 + up * 5) * sc; c.position.set(Math.cos(a) * v * tt * 0.5, Math.max(0.1, (5 + up * 6) * tt - 4.9 * tt * tt) * sc, Math.sin(a) * v * tt * 0.5); c.rotation.set(tt * 5, tt * 4, 0); }
     });
-    flashOv = Math.max(flashOv, clamp(1 - dt / 0.6) * 0.8); impactShake = Math.max(impactShake, clamp(1 - dt / 1.6) * 0.45 * sc);
+    flashOv = Math.max(flashOv, clamp(1 - dt / 0.5) * 0.3); impactShake = Math.max(impactShake, clamp(1 - dt / 1.6) * 0.45 * sc);
   });
   (fx.bolt || []).forEach((b, i) => {
     const m = GX.bolts[i]; if (!m) return;
@@ -2427,7 +2517,7 @@ window.__setup = (tl) => { TL = tl; drawBoard(null); window.__ready = true; retu
 window.__render = (t) => { render(t); return true; };
 // ───────── modelos externos (assets/models, fora do git): espada e Forest Pack ─────────
 // pool dos efeitos genéricos (ver "efeitos genéricos" no render)
-const GX = { boxG: new THREE.BoxGeometry(1, 1, 1), cylG: new THREE.CylinderGeometry(0.5, 0.5, 1, 24) };
+const GX = { boxG: new THREE.BoxGeometry(1, 1, 1), cylG: new THREE.CylinderGeometry(0.5, 0.5, 1, 24), banG: new THREE.TorusGeometry(1, 0.22, 6, 12, Math.PI * 0.8), models: {} };
 GX.throws = Array.from({ length: 10 }, () => { const m = new THREE.Mesh(GX.boxG, new THREE.MeshToonMaterial({ color: '#999', gradientMap: gradMap, emissive: '#000' })); m.castShadow = true; m.visible = false; scene.add(m); return m; });
 GX.booms = Array.from({ length: 6 }, () => { const g = new THREE.Group(); g.visible = false; scene.add(g);
   for (let j = 0; j < 8; j++) g.add(new THREE.Mesh(new THREE.SphereGeometry(0.6, 10, 8), new THREE.MeshBasicMaterial({ color: j % 3 ? '#5a5560' : '#ffb35a', transparent: true, depthWrite: false })));
@@ -2612,6 +2702,18 @@ async function retroWorld() {
   await place('cars/OBJ/NormalCar1.obj', praca, -7.5, -13.2, { w: 1.9, ry: Math.PI / 2 });
   await place('cars/OBJ/Taxi.obj', praca, 9.5, 13.4, { w: 1.9, ry: -Math.PI / 2 });
   await place('publictransport/OBJ/SchoolBus.obj', praca, -10, 23, { h: 3.0, ry: Math.PI / 2 });
+  // 2b) metrópole: trânsito parado, táxis, ônibus, semáforos e árvores da praça
+  { const P = metropole, lanes = [-6.5, -2.5, 2.5, 6.5], cars = ['cars/OBJ/NormalCar1.obj', 'cars/OBJ/NormalCar2.obj', 'cars/OBJ/Taxi.obj', 'cars/OBJ/SUV.obj', 'cars/OBJ/Cop.obj', 'cars/OBJ/SportsCar.obj'];
+    let n = 0;
+    for (let z = -150; z <= 150; z += 13) for (const lx of lanes) { if (Math.abs(z) < 26 || hash(n * 3.3 + z) > 0.45) { n++; continue; }
+      await place(cars[n % cars.length], P, lx, z + hash(n) * 4, { w: 2.0, ry: lx < 0 ? 0 : Math.PI }); n++; }
+    for (let x = -150; x <= 150; x += 15) for (const lz of lanes) { if (Math.abs(x) < 26 || hash(n * 5.1 + x) > 0.35) { n++; continue; }
+      await place(cars[n % cars.length], P, x + hash(n) * 4, lz, { w: 2.0, ry: lz < 0 ? Math.PI / 2 : -Math.PI / 2 }); n++; }
+    await place('publictransport/OBJ/Bus.obj', P, -6.5, 40, { h: 3.2 });
+    { const bm = await place('publictransport/OBJ/Bus.obj', scene, 0, 0, { h: 3.2 }); bm.visible = false; GX.models.bus = bm; }   // ônibus atirável (fx.throw shape 'bus')
+    for (const [x, z, r] of [[11, 11, Math.PI], [-11, 11, Math.PI / 2], [11, -11, -Math.PI / 2], [-11, -11, 0]]) await place('publictransport/OBJ/TrafficLight.obj', P, x, z, { h: 4.5, ry: r });
+    for (const [x, z] of [[19, -19], [40, -19], [19, -40], [40, -40], [34, -22]]) await place('simplenature/OBJ/Tree1.obj', P, x, z, { h: 6, ry: x });
+  }
   // 3) adultos: corpo novo (FBX com esqueleto e animações) dentro do mesmo "root" — câmara, posição e falas continuam iguais
   const FL = new FBXLoader(), fbxCache = {};
   for (const [n, rel] of Object.entries(ADULTS)) {

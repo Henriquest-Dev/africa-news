@@ -833,7 +833,7 @@ const CHARS = {
   dudu:  { body: 'r6', skin: '#f1c9a5', shirt: '#f39c12', pants: '#2c3e50', shoes: '#27ae60', hair: 'messy', hairColor: '#8a5a2b', scale: 0.95 },
   // o menino rico do bairro (formato Pobre vs Rico): casaco dourado, óculos escuros, corrente de ouro
   enzo:  { body: 'r6', skin: '#f1c9a5', shirt: '#ffffff', jacket: '#d4a017', pants: '#1c1c22', shoes: '#ffffff', hair: 'short', hairColor: '#e0b44a', shades: true, chain: true },
-  kaka:  { skin: '#4a2e1f', shirt: '#9b59b6', pants: '#34495e', shoes: '#ffffff', hair: 'afro', hairColor: '#1a1410', scale: 0.95 },
+  kaka:  { skin: '#4a2e1f', shirt: PS1 ? '#f2f2f2' : '#9b59b6', pants: '#34495e', shoes: '#ffffff', hair: 'afro', hairColor: '#1a1410', scale: 0.95 },
   // narradores fantasma ("nesse bairro todo mundo tem um narrador"): translúcidos, flutuam atrás da pessoa
   vozlia:  { skin: '#f1c9a5', shirt: '#ffffff', jacket: '#6a3d9a', pants: '#2b2b3a', shoes: '#1a1a1a', hair: 'bob', hairColor: '#3a2a20', ghost: '#b07cff', float: true },
   vozjuca: { skin: '#d8a47f', shirt: '#ffffff', jacket: '#3a3a40', pants: '#2b2b3a', shoes: '#1a1a1a', hair: 'old', hairColor: '#f2f2f2', mustache: true, ghost: '#5aa8ff', float: true },
@@ -843,8 +843,19 @@ const CHARS = {
   // vídeo longo "Sorte infinita" (outro canal): mascote simples branca + Liga Dourada
   voce:  { noBlush: true, skin: PS1 ? '#c68e62' : '#ffffff', shirt: '#9aa3ad', pants: '#3a3f4b', shoes: '#f4f4f4', hair: 'none', hairColor: '#000' },
   astro: { cape: '#d9a020', halo: '#ffd86a', skin: '#e8b98f', shirt: '#f4f1e8', jacket: '#f4f1e8', pants: '#f4f1e8', shoes: '#e0b030', hair: 'short', hairColor: '#e8c860', scale: 1.08 },
-  cifra: { cape: '#5b2d8a', skin: '#d8a47f', shirt: '#4a6fa5', jacket: '#f2f2f2', pants: '#3a3a40', shoes: '#2b2b2b', hair: 'old', hairColor: '#cfcfcf', glasses: '#222' },
+  cifra: { skin: '#d8a47f', shirt: PS1 ? '#f2f2f2' : '#4a6fa5', jacket: '#f2f2f2', pants: '#3a3a40', shoes: '#2b2b2b', hair: 'old', hairColor: '#cfcfcf', glasses: '#222' },
   tempestade: { cape: '#1f3a8a', skin: '#8d5a3c', shirt: '#2b2f45', jacket: '#3d4a8a', pants: '#2b2f45', shoes: '#b87333', hair: 'bob', hairColor: '#e8e8f0' },
+  vocesoldado: { skin: '#c68e62', shirt: '#2d4f8a', pants: '#1f2a3d', shoes: '#111', hair: 'short', hairColor: '#111' },
+  general: { skin: '#d8a47f', shirt: '#3a3f4b', pants: '#3a3f4b', shoes: '#111', hair: 'old', hairColor: '#ccc' },
+  soldado1: { skin: '#c08a5c', shirt: '#4a5a3a', pants: '#4a5a3a', shoes: '#111', hair: 'short', hairColor: '#111' },
+  soldado2: { skin: '#8d5a3c', shirt: '#4a5a3a', pants: '#4a5a3a', shoes: '#111', hair: 'short', hairColor: '#111' },
+  soldado3: { skin: '#e8b98f', shirt: '#4a5a3a', pants: '#4a5a3a', shoes: '#111', hair: 'short', hairColor: '#111' },
+  ninja1: { skin: '#c68e62', shirt: '#111', pants: '#111', shoes: '#111', hair: 'none', hairColor: '#000' },
+  ninja2: { skin: '#c68e62', shirt: '#111', pants: '#111', shoes: '#111', hair: 'none', hairColor: '#000' },
+  ninja3: { skin: '#c68e62', shirt: '#111', pants: '#111', shoes: '#111', hair: 'none', hairColor: '#000' },
+  ninja4: { skin: '#c68e62', shirt: '#111', pants: '#111', shoes: '#111', hair: 'none', hairColor: '#000' },
+  ninja5: { skin: '#c68e62', shirt: '#111', pants: '#111', shoes: '#111', hair: 'none', hairColor: '#000' },
+  ninja6: { skin: '#c68e62', shirt: '#111', pants: '#111', shoes: '#111', hair: 'none', hairColor: '#000' },
   guarda: { skin: '#c08a5c', shirt: '#3a3f4b', jacket: '#2b2f38', pants: '#2b2f38', shoes: '#111111', hair: 'short', hairColor: '#1a1a1a', hat: '#2b2f38' },
   sorriso: { skin: '#17161d', shirt: '#17161d', pants: '#17161d', shoes: '#17161d', hair: 'none', hairColor: '#000', monster: true, longArms: 1.35, scale: 1.45 },
   kid1:  { skin: '#a8704a', shirt: '#f39c12', pants: '#34495e', shoes: '#ecf0f1', hair: 'afro', hairColor: '#1a1a1a', scale: 0.92 },
@@ -1180,7 +1191,7 @@ const chars = {};
 Object.entries(CHARS).forEach(([n, cfg], i) => { chars[n] = makeChar(n, cfg, i * 1.37 + 0.4); scene.add(chars[n].root);
   if (cfg.ghost) chars[n].root.traverse((m) => { if (!m.isMesh) return; const mats = [].concat(m.material).map((x) => { const c = x.clone(); c.transparent = true; c.opacity = (c.opacity ?? 1) * (cfg.ghostOpacity ?? 0.55); c.depthWrite = false;
     if (c.emissive) { c.emissive.set(cfg.ghost); c.emissiveIntensity = 0.6; } return c; }); m.material = Array.isArray(m.material) ? mats : mats[0]; m.castShadow = false; m.renderOrder = 5; }); });
-const WHO = { ZINHO: 'zinho', MAE: 'mae', BETO: 'beto', LIA: 'lia', JUCA: 'juca', PROF: 'prof', UGO: 'ugo', NEFER: 'nefer', KHA: 'kha', ROSA: 'rosa', TONHO: 'tonho', DUDU: 'dudu', KAKA: 'kaka', ENZO: 'enzo', SORRISO: 'sorriso', VOCE: 'voce', ASTRO: 'astro', CIFRA: 'cifra', TEMPESTADE: 'tempestade', GUARDA: 'guarda', VOZLIA: 'vozlia', VOZJUCA: 'vozjuca', VOZCAO: 'vozcao', VOZZINHO: 'vozzinho' };
+const WHO = { ZINHO: 'zinho', MAE: 'mae', BETO: 'beto', LIA: 'lia', JUCA: 'juca', PROF: 'prof', UGO: 'ugo', NEFER: 'nefer', KHA: 'kha', ROSA: 'rosa', TONHO: 'tonho', DUDU: 'dudu', KAKA: 'kaka', ENZO: 'enzo', SORRISO: 'sorriso', VOCE: 'voce', VOCESOLDADO: 'vocesoldado', GENERAL: 'general', SOLDADO: 'soldado1', NINJA: 'ninja1', ASTRO: 'astro', CIFRA: 'cifra', TEMPESTADE: 'tempestade', GUARDA: 'guarda', VOZLIA: 'vozlia', VOZJUCA: 'vozjuca', VOZCAO: 'vozcao', VOZZINHO: 'vozzinho' };
 
 const EXPR = {
   neutral: { eye: 1, lid: 1, brow: [0, 0], by: 0, mouth: 'smile', ms: 0.55 },
@@ -2654,24 +2665,31 @@ const fixMat = (x) => new THREE.MeshStandardMaterial({ name: x.name, color: x.co
 const ADULTS = { mae: 'animatedwomen/FBX/Female_Dress.fbx', prof: 'animatedwomen/FBX/Female_Casual.fbx', rosa: 'animatedwomen/FBX/Female_Alternative.fbx',
   juca: 'animatedmen/FBX/Male_Suit.fbx', tonho: 'animatedmen/FBX/Male_LongSleeve.fbx', ugo: 'animatedmen/FBX/Male_Casual.fbx',
   // vídeo longo "Sorte infinita" (estilo PS1): todas as personagens humanas low poly
-  ...(PS1 ? { voce: 'animatedmen/FBX/Male_Casual.fbx', astro: 'animatedmen/FBX/Male_Shirt.fbx', cifra: 'animatedmen/FBX/Male_Suit.fbx',
-    tempestade: 'animatedwomen/FBX/Female_Alternative.fbx', guarda: 'animatedmen/FBX/Male_LongSleeve.fbx' } : {}) };
+  ...(PS1 ? (() => { const U = 'ultimatechars/glTF/';
+    // protagonista, herói, médicos e general: os humanos "San Andreas" de que o dono gostou; ninjas e soldados: pacote Ultimate
+    return { voce: 'animatedmen/FBX/Male_Casual.fbx', vocesoldado: 'animatedmen/FBX/Male_LongSleeve.fbx', astro: 'animatedmen/FBX/Male_Shirt.fbx',
+      cifra: 'animatedmen/FBX/Smooth_Male_LongSleeve.fbx', kaka: 'animatedwomen/FBX/Female_Casual.fbx', general: 'animatedmen/FBX/Male_Suit.fbx',
+      tempestade: 'animatedwomen/FBX/Female_Alternative.fbx', guarda: U + 'Soldier_Male.gltf',
+      soldado1: U + 'Soldier_Male.gltf', soldado2: U + 'Soldier_Female.gltf', soldado3: U + 'Soldier_Male.gltf',
+      ninja1: U + 'Ninja_Male.gltf', ninja2: U + 'Ninja_Female.gltf', ninja3: U + 'Ninja_Sand.gltf', ninja4: U + 'Ninja_Male.gltf', ninja5: U + 'Ninja_Sand.gltf', ninja6: U + 'Ninja_Female.gltf' }; })() : {}) };
 // pose do nosso motor → animação do pacote
-const CLIP = { idle: 'Idle', talk: 'Idle', hold: 'Idle', sign: 'Idle', hug: 'Idle', reach: 'Idle', point: 'Idle', shrug: 'Idle', shock: 'Idle',
-  angry: 'Idle', threat: 'Idle', kick: 'Punch', slash: 'SwordSlash', swordup: 'SwordSlash', guard: 'Standing', walk: 'Walk', creep: 'Walk', run: 'Run',
-  cheer: 'Clapping', wave: 'Clapping', sit: 'Sitting', sitfloor: 'Sitting', sitbed: 'Sitting', headdown: 'Idle', lie: 'Death', trip: 'Death', kickfall: 'Death' };
+const CLIP = { idle: 'Idle', talk: 'Idle', hold: 'Idle', sign: 'Idle', hug: 'Idle', reach: 'Idle', point: 'Idle', shrug: 'Idle', shock: 'RecieveHit|Idle',
+  angry: 'Idle', threat: 'Idle', kick: 'Punch', punch: 'Punch', slash: 'SwordSlash', swordup: 'SwordSlash', guard: 'Standing|Idle', walk: 'Walk', creep: 'Walk', run: 'Run',
+  cheer: 'Victory|Clapping', victory: 'Victory|Clapping', wave: 'Clapping|Victory', sit: 'SitDown|Sitting', sitfloor: 'SitDown|Sitting', sitbed: 'SitDown|Sitting', headdown: 'Defeat|Idle',
+  lie: 'Death', trip: 'Death', kickfall: 'Death', jump: 'Jump|RunningJump', roll: 'Roll|RunningJump|Jump', shoot: 'Shoot_OneHanded', defeat: 'Defeat|Idle', hurt: 'RecieveHit|Idle', carry: 'Run_Carry|Run' };
 const CAPE_SIDE = 1;   // os modelos Quaternius olham para -fw: a capa vai para +fw (costas)
 function fbxPose(c, a, lt, moving) {
-  const name = moving ? (a === 'run' ? 'Run' : 'Walk') : (CLIP[a] || 'Idle');
+  const cands = (moving ? (a === 'run' || a === 'carry' ? (a === 'carry' ? 'Run_Carry|Run' : 'Run') : a === 'roll' ? 'Roll' : 'Walk') : (CLIP[a] || 'Idle')).split('|');
+  const name = cands.find((k) => c.fbx.actions[k]) || 'Idle';
   const act = c.fbx.actions[name] || c.fbx.actions.Idle;
   for (const x of Object.values(c.fbx.actions)) x.weight = x === act ? 1 : 0;
-  const once = /Death|Sitting/.test(name);
+  const once = /Death|Sitting|SitDown|Defeat|Roll|Jump|RecieveHit|Victory|Punch|SwordSlash|Shoot/.test(name);
   act.time = once ? Math.min(lt, act.getClip().duration - 0.01) : lt % act.getClip().duration;
   c.fbx.mixer.update(0);
   c.root.updateMatrixWorld(true);
   const vis = c.root.visible, ry = c.root.rotation.y, fw = V(Math.sin(ry), 0, Math.cos(ry));
   if (c.fbx.cape) { const cp = c.fbx.cape; cp.visible = vis;
-    if (vis && c.fbx.chest) { const at = c.fbx.chest.getWorldPosition(V()); cp.position.copy(at).addScaledVector(fw, CAPE_SIDE * 0.16); cp.position.y += 0.28;
+    if (vis && c.fbx.chest) { const at = c.fbx.chest.getWorldPosition(V()); cp.position.copy(at).addScaledVector(fw, CAPE_SIDE * 0.22); cp.position.y += 0.28;
       cp.rotation.set(0, ry, 0); cp.rotateX(0.12 + (moving ? 0.55 : 0) + Math.sin(lt * 2.6) * 0.06); cp.rotateZ(c.root.rotation.z);
       const pa = cp.geometry.attributes.position, b0 = c.fbx.capeBase;      // ondular
       for (let i = 0; i < pa.count; i++) { const y = b0[i * 3 + 1], x = b0[i * 3]; pa.array[i * 3 + 2] = b0[i * 3 + 2] + Math.sin(lt * 4 + y * 3 + x * 2) * 0.05 * (-y); }
@@ -2729,9 +2747,12 @@ async function retroWorld() {
   const FL = new FBXLoader(), fbxCache = {};
   for (const [n, rel] of Object.entries(ADULTS)) {
     const c = chars[n]; if (!c || !(await ok(PK + rel))) continue;
-    const src = await (fbxCache[rel] ??= FL.loadAsync(PK + rel));
+    const isG = rel.endsWith('.gltf') || rel.endsWith('.glb');
+    const src = await (fbxCache[rel] ??= (isG ? new GLTFLoader().loadAsync(PK + rel).then((g) => { g.scene.animations = g.animations; return g.scene; }) : FL.loadAsync(PK + rel)));
     const o = SkeletonUtils.clone(src);
     o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+      if (isG) { m.material = [].concat(m.material).map((x) => { const y = fixMat(x); if (/skin/i.test(x.name) && c.cfg.skin) y.color.set(c.cfg.skin); return y; });
+        if (m.material.length === 1) m.material = m.material[0]; return; }
       m.material = [].concat(m.material).map((x) => { const y = fixMat(x), cf = c.cfg, nm = x.name.toLowerCase();
         // cores da personagem original (pele, cabelo, roupa) para continuar reconhecível
         const col = /skin/.test(nm) ? cf.skin : /hair/.test(nm) ? cf.hairColor : /dress/.test(nm) ? (cf.dress || cf.shirt) : /shirt|top|jacket|suit/.test(nm) ? (cf.vest || cf.shirt)
@@ -2743,15 +2764,17 @@ async function retroWorld() {
     const oldH = new THREE.Box3().setFromObject(c.body).getSize(V()).y;
     o.updateMatrixWorld(true); const nh = new THREE.Box3().setFromObject(o).getSize(V()).y;
     o.scale.multiplyScalar((oldH * 1.02) / nh);
+    if (isG) o.rotation.y += Math.PI;   // os glTF do pacote Ultimate olham para o lado oposto aos FBX
     c.body.visible = false; c.root.add(o);
     const mixer = new THREE.AnimationMixer(o), actions = {};
-    for (const clip of src.animations) { const short = clip.name.split('|').pop().replace(/^(Man|Female)_/, ''); actions[short] = mixer.clipAction(clip); actions[short].play(); actions[short].weight = 0; }
+    for (const clip of src.animations) { const short = clip.name.split('|').pop().replace(/^(Man|Female)_/, '').replace(/^CharacterArmature\|/, ''); actions[short] = mixer.clipAction(clip); actions[short].play(); actions[short].weight = 0; }
     c.fbx = { o, mixer, actions };
     // capa e auréola dos heróis (distingue quem é herói de quem não é)
     { const pri = (n) => /chest/i.test(n) ? 4 : /upper.?torso|torso/i.test(n) ? 3 : /spine2|spine1/i.test(n) ? 2 : /spine|abdomen/i.test(n) ? 1 : 0; let best = 0;
       o.traverse((b) => { if (b.isBone && pri(b.name) > best) { best = pri(b.name); c.fbx.chest = b; } });
       if (!c.fbx.chest) { const names = []; o.traverse((b) => { if (b.isBone) names.push(b.name); }); console.log('ossos', n, names.slice(0, 12).join(',')); } }
-    if (c.cfg.cape) { const g = new THREE.PlaneGeometry(0.78, 1.3, 4, 10); g.translate(0, -0.65, 0);
+    if (c.cfg.cape) { const g = new THREE.PlaneGeometry(1, 1.45, 6, 12); g.translate(0, -0.725, 0);
+      { const pa = g.attributes.position; for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), k = -y / 1.45, x = pa.getX(i) * (0.42 + 0.5 * k); pa.setX(i, x); pa.setZ(i, -x * x * 0.3); } }
       const cm = new THREE.MeshStandardMaterial({ color: c.cfg.cape, side: THREE.DoubleSide, roughness: 0.8 });
       c.fbx.cape = new THREE.Mesh(g, cm); c.fbx.cape.castShadow = true; c.fbx.capeBase = g.attributes.position.array.slice(); scene.add(c.fbx.cape); }
     if (c.cfg.halo) { c.fbx.halo = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.025, 6, 32), new THREE.MeshBasicMaterial({ color: c.cfg.halo, transparent: true, opacity: 0.9 })); scene.add(c.fbx.halo); }

@@ -601,7 +601,7 @@ const cave = new THREE.Group(); sets.cave = cave; scene.add(cave);
 // Avenida principal ao longo de z (x ∈ [-10,10]) e avenida transversal ao longo de x (z ∈ [-10,10]); cruzamento em (0,0).
 // Passeios de 6 m; quarteirões de arranha-céus; praça da Liga Dourada com a estátua do Astro no canto nordeste (x 14..40, z -14..-40).
 const metropole = new THREE.Group(); sets.metropole = metropole; scene.add(metropole);
-const MET = { lit: [] };
+const MET = { lit: [], cars: [] };
 {
   const P = metropole, rnd = (i) => hash(i * 7.31 + 1.7);
   const pix = (t) => { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestMipmapLinearFilter; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
@@ -842,9 +842,9 @@ const CHARS = {
   // criatura de terror (a coisa atrás da porta proibida): corpo R15 todo preto, braços compridos, olhos e sorriso brancos
   // vídeo longo "Sorte infinita" (outro canal): mascote simples branca + Liga Dourada
   voce:  { noBlush: true, skin: PS1 ? '#c68e62' : '#ffffff', shirt: '#9aa3ad', pants: '#3a3f4b', shoes: '#f4f4f4', hair: 'none', hairColor: '#000' },
-  astro: { skin: '#e8b98f', shirt: '#ffffff', jacket: '#f4f1e8', vest: '#e0b030', pants: '#f4f1e8', shoes: '#e0b030', hair: 'short', hairColor: '#e8c860', scale: 1.08 },
-  cifra: { skin: '#d8a47f', shirt: '#4a6fa5', jacket: '#f2f2f2', pants: '#3a3a40', shoes: '#2b2b2b', hair: 'old', hairColor: '#cfcfcf', glasses: '#222' },
-  tempestade: { skin: '#8d5a3c', shirt: '#2b2f45', jacket: '#3d4a8a', pants: '#2b2f45', shoes: '#b87333', hair: 'bob', hairColor: '#e8e8f0' },
+  astro: { cape: '#d9a020', halo: '#ffd86a', skin: '#e8b98f', shirt: '#f4f1e8', jacket: '#f4f1e8', pants: '#f4f1e8', shoes: '#e0b030', hair: 'short', hairColor: '#e8c860', scale: 1.08 },
+  cifra: { cape: '#5b2d8a', skin: '#d8a47f', shirt: '#4a6fa5', jacket: '#f2f2f2', pants: '#3a3a40', shoes: '#2b2b2b', hair: 'old', hairColor: '#cfcfcf', glasses: '#222' },
+  tempestade: { cape: '#1f3a8a', skin: '#8d5a3c', shirt: '#2b2f45', jacket: '#3d4a8a', pants: '#2b2f45', shoes: '#b87333', hair: 'bob', hairColor: '#e8e8f0' },
   guarda: { skin: '#c08a5c', shirt: '#3a3f4b', jacket: '#2b2f38', pants: '#2b2f38', shoes: '#111111', hair: 'short', hairColor: '#1a1a1a', hat: '#2b2f38' },
   sorriso: { skin: '#17161d', shirt: '#17161d', pants: '#17161d', shoes: '#17161d', hair: 'none', hairColor: '#000', monster: true, longArms: 1.35, scale: 1.45 },
   kid1:  { skin: '#a8704a', shirt: '#f39c12', pants: '#34495e', shoes: '#ecf0f1', hair: 'afro', hairColor: '#1a1a1a', scale: 0.92 },
@@ -1792,7 +1792,8 @@ function render(T) {
   const bolts = fx.cloud?.bolts || [];
   for (const b of bolts) { const dt = lt - b * shot.dur; if (dt >= 0 && dt < 0.35) flash = Math.max(flash, (dt < 0.08 ? 1 : 0.4) * (1 - dt / 0.35)); }
   const tod = applyTod(shot.tod, flash);
-  if (shot.set === 'metropole') { const on = tod.lamps ? 1 : 0; MET.lit.forEach((m) => { m.emissiveIntensity = on ? 0.9 : 0.04; }); MET.bulbM.emissiveIntensity = on ? 3 : 0.3; }
+  if (shot.set === 'metropole') { if (shot.traffic) MET.cars.forEach((c) => { let z = c.z0 + c.dir * c.sp * T; z = ((z + 150) % 300 + 300) % 300 - 150; c.g.position.z = z; });
+    const on = tod.lamps ? 1 : 0; MET.lit.forEach((m) => { m.emissiveIntensity = on ? 0.9 : 0.04; }); MET.bulbM.emissiveIntensity = on ? 3 : 0.3; }
   if (shot.set === 'bedroom') { BR.glass.color.set(tod.lamps ? '#16264f' : '#9fd8f5'); BR.moon.visible = !!tod.lamps; }
   if (shot.set === 'praca') {
     PR.water.position.y = 0.66 + Math.sin(T * 3) * 0.01; PR.jet.scale.y = 1 + Math.sin(T * 9) * 0.08; PR.falls.forEach((f, i) => { f.scale.y = 1 + Math.sin(T * 7 + i) * 0.06; });
@@ -1841,7 +1842,7 @@ function render(T) {
 
   // atores: posição
   const pos = {};
-  for (const [n, c] of Object.entries(chars)) c.root.visible = false;
+  for (const [n, c] of Object.entries(chars)) { c.root.visible = false; if (c.fbx?.cape) c.fbx.cape.visible = false; if (c.fbx?.halo) c.fbx.halo.visible = false; }
   const actors = shot.actors || {};
   const moveK = (spec) => {
     if (!spec.to) return 0;
@@ -2659,6 +2660,7 @@ const ADULTS = { mae: 'animatedwomen/FBX/Female_Dress.fbx', prof: 'animatedwomen
 const CLIP = { idle: 'Idle', talk: 'Idle', hold: 'Idle', sign: 'Idle', hug: 'Idle', reach: 'Idle', point: 'Idle', shrug: 'Idle', shock: 'Idle',
   angry: 'Idle', threat: 'Idle', kick: 'Punch', slash: 'SwordSlash', swordup: 'SwordSlash', guard: 'Standing', walk: 'Walk', creep: 'Walk', run: 'Run',
   cheer: 'Clapping', wave: 'Clapping', sit: 'Sitting', sitfloor: 'Sitting', sitbed: 'Sitting', headdown: 'Idle', lie: 'Death', trip: 'Death', kickfall: 'Death' };
+const CAPE_SIDE = 1;   // os modelos Quaternius olham para -fw: a capa vai para +fw (costas)
 function fbxPose(c, a, lt, moving) {
   const name = moving ? (a === 'run' ? 'Run' : 'Walk') : (CLIP[a] || 'Idle');
   const act = c.fbx.actions[name] || c.fbx.actions.Idle;
@@ -2666,6 +2668,15 @@ function fbxPose(c, a, lt, moving) {
   const once = /Death|Sitting/.test(name);
   act.time = once ? Math.min(lt, act.getClip().duration - 0.01) : lt % act.getClip().duration;
   c.fbx.mixer.update(0);
+  c.root.updateMatrixWorld(true);
+  const vis = c.root.visible, ry = c.root.rotation.y, fw = V(Math.sin(ry), 0, Math.cos(ry));
+  if (c.fbx.cape) { const cp = c.fbx.cape; cp.visible = vis;
+    if (vis && c.fbx.chest) { const at = c.fbx.chest.getWorldPosition(V()); cp.position.copy(at).addScaledVector(fw, CAPE_SIDE * 0.16); cp.position.y += 0.28;
+      cp.rotation.set(0, ry, 0); cp.rotateX(0.12 + (moving ? 0.55 : 0) + Math.sin(lt * 2.6) * 0.06); cp.rotateZ(c.root.rotation.z);
+      const pa = cp.geometry.attributes.position, b0 = c.fbx.capeBase;      // ondular
+      for (let i = 0; i < pa.count; i++) { const y = b0[i * 3 + 1], x = b0[i * 3]; pa.array[i * 3 + 2] = b0[i * 3 + 2] + Math.sin(lt * 4 + y * 3 + x * 2) * 0.05 * (-y); }
+      pa.needsUpdate = true; } }
+  if (c.fbx.halo) { const h = c.fbx.halo; h.visible = vis; if (vis) { const hp = c.head.getWorldPosition(V()); h.position.copy(hp).addScaledVector(fw, CAPE_SIDE * 0.18); h.position.y += 0.1; h.rotation.set(0, ry, 0); h.material.opacity = 0.7 + Math.sin(lt * 3) * 0.2; } }
 }
 async function retroWorld() {
   const ok = (u) => fetch(u, { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
@@ -2706,7 +2717,7 @@ async function retroWorld() {
   { const P = metropole, lanes = [-6.5, -2.5, 2.5, 6.5], cars = ['cars/OBJ/NormalCar1.obj', 'cars/OBJ/NormalCar2.obj', 'cars/OBJ/Taxi.obj', 'cars/OBJ/SUV.obj', 'cars/OBJ/Cop.obj', 'cars/OBJ/SportsCar.obj'];
     let n = 0;
     for (let z = -150; z <= 150; z += 13) for (const lx of lanes) { if (Math.abs(z) < 26 || hash(n * 3.3 + z) > 0.45) { n++; continue; }
-      await place(cars[n % cars.length], P, lx, z + hash(n) * 4, { w: 2.0, ry: lx < 0 ? 0 : Math.PI }); n++; }
+      MET.cars.push({ g: await place(cars[n % cars.length], P, lx, z + hash(n) * 4, { w: 2.0, ry: lx < 0 ? 0 : Math.PI }), z0: z + hash(n) * 4, dir: lx < 0 ? 1 : -1, sp: 9 + hash(n) * 6 }); n++; }
     for (let x = -150; x <= 150; x += 15) for (const lz of lanes) { if (Math.abs(x) < 26 || hash(n * 5.1 + x) > 0.35) { n++; continue; }
       await place(cars[n % cars.length], P, x + hash(n) * 4, lz, { w: 2.0, ry: lz < 0 ? Math.PI / 2 : -Math.PI / 2 }); n++; }
     await place('publictransport/OBJ/Bus.obj', P, -6.5, 40, { h: 3.2 });
@@ -2736,6 +2747,14 @@ async function retroWorld() {
     const mixer = new THREE.AnimationMixer(o), actions = {};
     for (const clip of src.animations) { const short = clip.name.split('|').pop().replace(/^(Man|Female)_/, ''); actions[short] = mixer.clipAction(clip); actions[short].play(); actions[short].weight = 0; }
     c.fbx = { o, mixer, actions };
+    // capa e auréola dos heróis (distingue quem é herói de quem não é)
+    { const pri = (n) => /chest/i.test(n) ? 4 : /upper.?torso|torso/i.test(n) ? 3 : /spine2|spine1/i.test(n) ? 2 : /spine|abdomen/i.test(n) ? 1 : 0; let best = 0;
+      o.traverse((b) => { if (b.isBone && pri(b.name) > best) { best = pri(b.name); c.fbx.chest = b; } });
+      if (!c.fbx.chest) { const names = []; o.traverse((b) => { if (b.isBone) names.push(b.name); }); console.log('ossos', n, names.slice(0, 12).join(',')); } }
+    if (c.cfg.cape) { const g = new THREE.PlaneGeometry(0.78, 1.3, 4, 10); g.translate(0, -0.65, 0);
+      const cm = new THREE.MeshStandardMaterial({ color: c.cfg.cape, side: THREE.DoubleSide, roughness: 0.8 });
+      c.fbx.cape = new THREE.Mesh(g, cm); c.fbx.cape.castShadow = true; c.fbx.capeBase = g.attributes.position.array.slice(); scene.add(c.fbx.cape); }
+    if (c.cfg.halo) { c.fbx.halo = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.025, 6, 32), new THREE.MeshBasicMaterial({ color: c.cfg.halo, transparent: true, opacity: 0.9 })); scene.add(c.fbx.halo); }
     // a câmara mira a cabeça do esqueleto novo (o boneco antigo fica escondido e tinha a cabeça mais baixa)
     let hb = null; o.traverse((b) => { if (!hb && b.isBone && /head/i.test(b.name)) hb = b; });
     if (hb) { const g = new THREE.Object3D(); hb.add(g); c.head = g; }

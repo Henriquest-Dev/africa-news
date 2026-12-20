@@ -2677,7 +2677,7 @@ const CLIP = { idle: 'Idle', talk: 'Idle', hold: 'Idle', sign: 'Idle', hug: 'Idl
   angry: 'Idle', threat: 'Idle', kick: 'Punch', punch: 'Punch', slash: 'SwordSlash', swordup: 'SwordSlash', guard: 'Standing|Idle', walk: 'Walk', creep: 'Walk', run: 'Run',
   cheer: 'Victory|Clapping', victory: 'Victory|Clapping', wave: 'Clapping|Victory', sit: 'SitDown|Sitting', sitfloor: 'SitDown|Sitting', sitbed: 'SitDown|Sitting', headdown: 'Defeat|Idle',
   lie: 'Death', trip: 'Death', kickfall: 'Death', jump: 'Jump|RunningJump', roll: 'Roll|RunningJump|Jump', shoot: 'Shoot_OneHanded', defeat: 'Defeat|Idle', hurt: 'RecieveHit|Idle', carry: 'Run_Carry|Run' };
-const CAPE_SIDE = 1;   // os modelos Quaternius olham para -fw: a capa vai para +fw (costas)
+const CAPE_SIDE = -1;  // os FBX Quaternius olham para +fw: a capa vai para -fw (costas)
 function fbxPose(c, a, lt, moving) {
   const cands = (moving ? (a === 'run' || a === 'carry' ? (a === 'carry' ? 'Run_Carry|Run' : 'Run') : a === 'roll' ? 'Roll' : 'Walk') : (CLIP[a] || 'Idle')).split('|');
   const name = cands.find((k) => c.fbx.actions[k]) || 'Idle';

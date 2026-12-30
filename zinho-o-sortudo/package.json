@@ -10,6 +10,7 @@
     "all": "npm run tts && npm run audio && npm run render"
   },
   "dependencies": {
+    "@fontsource/montserrat": "^6.0.1",
     "three": "^0.170.0"
   },
   "type": "module",

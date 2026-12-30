@@ -1,0 +1,16 @@
+// node pop/render.mjs --preview → out/pop/prev/NN.jpg (um quadro por fala)
+// node pop/render.mjs [--w 1920] [--workers 4] → out/pop/do-pcc-ao-palco.mp4 (retoma os quadros já feitos)
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { execFileSync, execSync } from 'child_process';
+let pw; try { pw = createRequire(import.meta.url)('playwright'); } catch { pw = createRequire(execSync('npm root -g').toString().trim() + '/')('playwright'); }
+const R = path.resolve(import.meta.dirname, '..'), A = process.argv, arg = (n, d) => (A.includes('--' + n) ? A[A.indexOf('--' + n) + 1] : d), prev = A.includes('--preview');
+const w = +arg('w', prev ? 640 : 1920), workers = +arg('workers', 4), at = +arg('at', 0.6), only = arg('only', '');
+const mime = { '.mjs': 'text/javascript', '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2' };
+const srv = http.createServer((q, s) => { const f = path.join(R, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(R) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }).listen(0); await new Promise((r) => srv.once('listening', r));
+const TL = JSON.parse(fs.readFileSync(R + '/build/pop/timeline.json')), dir = R + (prev ? '/out/pop/prev' : `/out/pop/frames-${w}`); fs.mkdirSync(dir, { recursive: true });
+let jobs = prev ? TL.lines.map((l) => [l.v + (l.b - l.v) * at, `${String(l.i).padStart(2, '0')}.jpg`]).filter((_, i) => !only || only.split(',').includes(String(i))) : Array.from({ length: Math.floor(TL.dur * TL.fps) }, (_, i) => [i / TL.fps, `${String(i).padStart(5, '0')}.jpg`]).filter(([, f]) => !fs.existsSync(dir + '/' + f));
+const total = jobs.length, t0 = Date.now(); let done = 0;
+await Promise.all(Array.from({ length: Math.min(workers, total) }, async () => { const b = await pw.chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', (e) => console.log('ERRO', e.message)); p.on('console', (m) => { if (m.type() === 'error') console.log('console:', m.text().slice(0, 300)); });
+  await p.goto(`http://127.0.0.1:${srv.address().port}/pop/index.html?w=${w}`); await p.waitForFunction('window.ready', null, { timeout: 45000 });
+  while (jobs.length) { const [t, f] = jobs.shift(), d = await p.evaluate((t) => window.frame(t), t); fs.writeFileSync(`${dir}/${f}.tmp`, Buffer.from(d, 'base64')); fs.renameSync(`${dir}/${f}.tmp`, `${dir}/${f}`); if (++done % 100 === 0) console.log(`${done}/${total} ${(done / (Date.now() - t0) * 1000).toFixed(2)} q/s`); } await b.close(); }));
+srv.close(); console.log('quadros', done, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
+if (!prev) { const o = R + '/out/pop/do-pcc-ao-palco.mp4'; execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(TL.fps), '-i', dir + '/%05d.jpg', '-i', R + '/build/pop/mix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', o]); console.log('pronto', o); }

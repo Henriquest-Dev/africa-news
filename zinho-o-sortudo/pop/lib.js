@@ -18,7 +18,7 @@ const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloat
 const comp = new EffectComposer(gl, rt); comp.addPass(new RenderPass(scene, cam));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.32, 0.55, 0.86); comp.addPass(bloom); comp.addPass(new OutputPass());
 const out = document.getElementById('out'); out.width = W; out.height = H; const g2 = out.getContext('2d');
-await document.fonts.load('900 60px Leg', 'ÁÊÃÇ!');
+await Promise.all([document.fonts.load('900 60px Leg', 'ÁÊÃÇ!'), document.fonts.load('700 60px Mao', 'ãê')]);
 
 // ───────── materiais: plástico macio com contraluz colorida (rim) ─────────
 const RIM = { a: { value: new THREE.Color('#ff4fd0') }, b: { value: new THREE.Color('#4a6bff') }, k: { value: 0.5 } };
@@ -59,7 +59,7 @@ const EMO = { // pálpebra de cima (0 aberta, 1 fechada), de baixo, sobrancelha:
 const POSE = { // alvo das mãos (E, D) no referencial do corpo, z para a frente
   solta: [[-0.52, 0.44, 0.2], [0.52, 0.44, 0.2]], palma: [[-0.5, 0.46, 0.24], [0.62, 0.86, 0.42]], palmas: [[-0.66, 0.88, 0.36], [0.66, 0.88, 0.36]], peito: [[-0.5, 0.46, 0.22], [0.14, 0.82, 0.44]],
   aponta: [[-0.5, 0.46, 0.22], [0.5, 1.0, 0.62]], canta: [[-0.8, 1.2, 0.2], [0.17, 1.0, 0.62]], mic: [[-0.52, 0.55, 0.26], [0.17, 0.98, 0.62]], mesa: [[-0.42, 0.66, 0.52], [0.42, 0.66, 0.52]],
-  cima: [[-0.72, 1.36, 0.2], [0.72, 1.36, 0.2]], polegar: [[-0.5, 0.46, 0.22], [0.56, 0.96, 0.5]], xicara: [[-0.5, 0.48, 0.24], [0.42, 0.86, 0.52]], prancheta: [[-0.26, 0.72, 0.52], [0.3, 0.68, 0.54]], joelho: [[-0.3, 0.42, 0.55], [0.3, 0.42, 0.55]], violao: [[-0.44, 0.7, 0.4], [0.62, 0.92, 0.44]], cobre: [[-0.46, 1.55, 0.36], [0.46, 1.55, 0.36]], segura: [[-0.3, 0.52, 0.62], [0.32, 0.5, 0.62]], empurra: [[-0.3, 0.95, 0.72], [0.3, 0.95, 0.72]], algema: [[-0.14, 0.52, 0.5], [0.14, 0.52, 0.5]], bolso: [[-0.42, 0.52, 0.24], [0.42, 0.52, 0.24]], morto: [[-0.55, 0.5, 0.0], [0.3, 0.72, 0.36]], ombro: [[-0.5, 0.46, 0.22], [0.66, 1.0, 0.5]], celular: [[-0.5, 0.46, 0.22], [0.22, 0.98, 0.5]] };
+  cima: [[-0.72, 1.36, 0.2], [0.72, 1.36, 0.2]], polegar: [[-0.5, 0.46, 0.22], [0.56, 0.96, 0.5]], xicara: [[-0.5, 0.48, 0.24], [0.42, 0.86, 0.52]], prancheta: [[-0.26, 0.72, 0.52], [0.3, 0.68, 0.54]], joelho: [[-0.3, 0.42, 0.55], [0.3, 0.42, 0.55]], violao: [[-0.44, 0.7, 0.4], [0.62, 0.92, 0.44]], cobre: [[-0.46, 1.55, 0.36], [0.46, 1.55, 0.36]], segura: [[-0.3, 0.52, 0.62], [0.32, 0.5, 0.62]], empurra: [[-0.3, 0.95, 0.72], [0.3, 0.95, 0.72]], algema: [[-0.14, 0.52, 0.5], [0.14, 0.52, 0.5]], bolso: [[-0.42, 0.52, 0.24], [0.42, 0.52, 0.24]], morto: [[-0.55, 0.5, 0.0], [0.3, 0.72, 0.36]], ombro: [[-0.5, 0.46, 0.22], [0.66, 1.0, 0.5]], celular: [[-0.5, 0.46, 0.22], [0.22, 0.98, 0.5]], papel: [[-0.2, 0.84, 0.52], [0.2, 0.84, 0.52]] };
 
 const lidGeo = new THREE.SphereGeometry(1, 36, 18, 0, PI * 2, 0, PI / 2);
 function character(c) {
@@ -110,7 +110,7 @@ function setArm(C, a, T, pose) {
   const fd = h.clone().sub(el).normalize(); a.h.quaternion.setFromUnitVectors(UP, fd.lerp(pose.up ? UP : fd, pose.up || 0).normalize());
   a.fin.forEach((f, i) => { const curl = pose.fist ? 1 : pose.pt && i !== (a.s > 0 ? 1 : 2) ? 1 : pose.curl || 0; f.position.y = lerp(0.12, 0.045, curl); f.position.z = lerp(0.012, 0.085, curl); f.rotation.x = curl * 1.9; }); a.th.position.y = pose.thumb ? 0.13 : 0.03; a.th.rotation.z = pose.thumb ? 0 : a.s * 0.8;
 }
-const HANDS = { aponta: { pt: 1 }, canta: { fist: 1 }, mic: { fist: 1 }, polegar: { fist: 1, thumb: 1, up: 1 }, xicara: { fist: 1, up: 0.8 }, prancheta: { curl: 0.7 }, joelho: { curl: 0.6 }, mesa: { curl: 0.25 }, solta: { curl: 0.4 }, peito: { curl: 0.2 }, palma: { up: 0.5 }, palmas: { up: 0.5 }, cima: { up: 0.4 }, cobre: { curl: 0.5 }, violao: { curl: 0.7 }, algema: { fist: 1 }, bolso: { fist: 1 }, segura: { curl: 0.3 }, morto: { curl: 0.5 }, celular: { fist: 1, up: 0.8 } };
+const HANDS = { aponta: { pt: 1 }, canta: { fist: 1 }, mic: { fist: 1 }, polegar: { fist: 1, thumb: 1, up: 1 }, xicara: { fist: 1, up: 0.8 }, prancheta: { curl: 0.7 }, joelho: { curl: 0.6 }, mesa: { curl: 0.25 }, solta: { curl: 0.4 }, peito: { curl: 0.2 }, palma: { up: 0.5 }, palmas: { up: 0.5 }, cima: { up: 0.4 }, cobre: { curl: 0.5 }, violao: { curl: 0.7 }, algema: { fist: 1 }, bolso: { fist: 1 }, segura: { curl: 0.3 }, morto: { curl: 0.5 }, celular: { fist: 1, up: 0.8 }, papel: { curl: 0.6, up: 0.7 } };
 
 function drawMouth(C, open, smile, wide, col) {
   const g = C.mctx; g.clearRect(0, 0, 256, 180); g.save(); g.translate(128, 92); const w = (46 + 26 * wide) * (C.c.mw || 1), h = 4 + open * 52, sm = smile * 13; g.lineCap = g.lineJoin = 'round';

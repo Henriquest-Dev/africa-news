@@ -61,7 +61,7 @@ for i, f in enumerate(D['falas']):
         out.append([round(T + f.get('pre', 0) + (st if st is not None else ws[-1][0]) - a, 3), tkw])
     v0 = T + f.get('pre', 0); hop = SR // FPS; k = int(np.ceil(len(x) / hop))
     env = [float(np.sqrt(np.mean(x[q * hop:(q + 1) * hop] ** 2))) for q in range(k)]; mx = max(env)
-    end = v0 + len(x) / SR + f.get('gap', 0.15) + 0.1
+    end = v0 + len(x) / SR + f.get('gap', 0.15) + 0.17
     lines.append({**{k: q for k, q in f.items() if k in ('w', 't', 's', 'pre', 'gap', 'som', 'sc', 'coro', 'f', 'sai', 'fim')}, 'i': i, 'a': round(T, 3), 'v': round(v0, 3), 'b': round(end, 3), 'env': [round(min(1, q / mx * 1.15), 2) for q in env], 'ws': out})
     clips.append((v0, x)); T = end
 DUR = T; N = int(DUR * SR) + SR
@@ -93,12 +93,12 @@ mus = np.zeros(N); fx = np.zeros(N)
 # blocos seguidos com o mesmo clima
 blocos = []
 for l in lines:
-    md = 'guerra' if l['f'] == 'guerra' else l['s'] if l['s'] in ('cela', 'oficina', 'camarim', 'portao') else {'flash': 'flash', 'manha': 'manha'}.get(l['f'], 'palco')
+    md = 'guerra' if l['f'] == 'guerra' else 'flash' if l['f'] == 'flash' else {'cela': 'cela', 'patio': 'cela', 'cemiterio': 'cela', 'papel': 'cela', 'oficina': 'oficina', 'estudio': 'oficina', 'portao': 'portao', 'camarim': 'camarim', 'delegacia': 'camarim', 'casa': 'camarim'}[l['s']] if l['s'] not in ('laje', 'palco', 'plateia') else {'flash': 'flash', 'manha': 'manha'}.get(l['f'], 'palco')
     if blocos and blocos[-1][0] == md: blocos[-1][2] = l['b']; blocos[-1][3].append(l)
     else: blocos.append([md, l['a'], l['b'], [l]])
 TEMA = [60, 64, 67, 65, 64, 62, 60, 62, 64, 60]
 AC = {'flash': [[48, 55, 60, 64], [45, 52, 60, 64], [41, 53, 57, 60], [43, 50, 59, 62]], 'casa': [[45, 52, 57, 60], [41, 48, 57, 60], [38, 50, 53, 57], [40, 52, 56, 59]], 'manha': [[48, 55, 64, 67], [43, 55, 62, 67], [45, 57, 60, 64], [41, 53, 60, 65]]}
-morte = next(i for i, l in enumerate(lines) if 'Aquele tiro' in l['t']); conf = next(i for i, l in enumerate(lines) if l['t'].startswith('Esse lugar')); canta2 = [i for i, l in enumerate(lines) if l.get('sc')][1]
+morte = next(i for i, l in enumerate(lines) if 'Aquele tiro' in l['t']); conf = next(i for i, l in enumerate(lines) if l['t'].startswith('Quando eu tinha')); canta2 = next(i for i, l in enumerate(lines) if l.get('coro'))
 for md, t0, t1, ls in blocos:
     d = t1 - t0
     if md == 'guerra':
@@ -112,7 +112,7 @@ for md, t0, t1, ls in blocos:
     elif md in ('flash', 'manha', 'oficina', 'portao'):
         ch = AC['casa'] if ls[0]['s'] == 'x' else AC['flash' if md in ('flash', 'oficina') else 'manha']; k = 0
         while k * 3.4 < d - .5:
-            tt = t0 + k * 3.4; casa = any(l['s'] in ('casa', 'rua') and l['a'] <= tt < l['b'] for l in ls); cc = (AC['casa'] if casa else ch)[k % 4]
+            tt = t0 + k * 3.4; casa = any(l['s'] in ('casa', 'rua', 'cela') and l['a'] <= tt < l['b'] for l in ls); cc = (AC['casa'] if casa else ch)[k % 4]
             for m in cc[:3]: add(mus, tt, strings(m, 4.2, 650 if casa else 900), .34)
             for q in range(4): add(mus, tt + q * .85, piano(cc[[1, 2, 3, 2][q]] + 12 * (not casa)), .22)
             if not casa and md != 'oficina': add(mus, tt + .42, piano(TEMA[k % len(TEMA)] + 12), .2)

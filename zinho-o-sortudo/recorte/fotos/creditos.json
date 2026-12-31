@@ -1,0 +1,284 @@
+{
+ "parai": {
+  "arq": "parai.jpg",
+  "ficheiro": "Paraisópolis_I.jpg",
+  "autor": "Vilar Rodrigo",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "paraii": {
+  "arq": "paraii.jpg",
+  "ficheiro": "Paraisópolis_II.jpg",
+  "autor": "Vilar Rodrigo",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "parasol": {
+  "arq": "parasol.jpg",
+  "ficheiro": "Favela_Paraisopolis_Sao_Paulo_2014_A.jpg",
+  "autor": "Roberto Rocco TU Delft",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "beco": {
+  "arq": "beco.jpg",
+  "ficheiro": "Rua_dentro_da_favela_(16695519643).jpg",
+  "autor": "Núcleo Editorial",
+  "licenca": "CC BY 2.0 "
+ },
+ "beco2": {
+  "arq": "beco2.jpg",
+  "ficheiro": "Rua_dentro_da_favela_(17313925442).jpg",
+  "autor": "Núcleo Editorial",
+  "licenca": "CC BY 2.0 "
+ },
+ "sanremo": {
+  "arq": "sanremo.jpg",
+  "ficheiro": "Favela_San_Remo.jpg",
+  "autor": "Ben Tavener",
+  "licenca": "CC BY 2.0 "
+ },
+ "carro": {
+  "arq": "carro.jpg",
+  "ficheiro": "Avenida_Ipiranga_(5228647362).jpg",
+  "autor": "Eli Kazuyuki Hayasaka  from São Paulo, Brazil",
+  "licenca": "CC BY-SA 2.0 "
+ },
+ "cela": {
+  "arq": "cela.jpg",
+  "ficheiro": "Spike_Island_cell.jpg",
+  "autor": "Sheila1988",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "cela2": {
+  "arq": "cela2.jpg",
+  "ficheiro": "Zellen_im_Kellerbereich.JPG",
+  "autor": "Portmoresby",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "galeria": {
+  "arq": "galeria.jpg",
+  "ficheiro": "走出.jpg",
+  "autor": "Cherrylin0711",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "galeria2": {
+  "arq": "galeria2.jpg",
+  "ficheiro": "Old_Chiayi_Prison,_Chih_Cell_Block_(Taiwan).jpg",
+  "autor": "Mk2010",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "ponte": {
+  "arq": "ponte.jpg",
+  "ficheiro": "Ponte_estaiada_Octavio_Frias_-_Sao_Paulo.jpg",
+  "autor": "Marcosleal",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "ponted": {
+  "arq": "ponted.jpg",
+  "ficheiro": "CENU,_São_Paulo,_Brasil.jpg",
+  "autor": "ikedaleo",
+  "licenca": "CC0"
+ },
+ "palco": {
+  "arq": "palco.jpg",
+  "ficheiro": "Berri_Txarrak_IMG_20190630_011211.jpg",
+  "autor": "Aniol",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "palco2": {
+  "arq": "palco2.jpg",
+  "ficheiro": "Berri_Txarrak_IMG_20190630_010956.jpg",
+  "autor": "Aniol",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "plateia": {
+  "arq": "plateia.jpg",
+  "ficheiro": "Color_Fest_2025,_Offlaga_Disco_Pax_sul_palco_della_pineta.jpg",
+  "autor": "Photograph:   Paolo Ascioti",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "plateia2": {
+  "arq": "plateia2.jpg",
+  "ficheiro": "Color_Fest_2025,_palco_principale_di_notte.jpg",
+  "autor": "Photograph:   Paolo Ascioti",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "plateia3": {
+  "arq": "plateia3.jpg",
+  "ficheiro": "Año_Nuevo_2019_Glorieta_Palma_en_CDMX.jpg",
+  "autor": "Gobierno de la Ciudad de México",
+  "licenca": "LGACDMX"
+ },
+ "corrente": {
+  "arq": "corrente.jpg",
+  "ficheiro": "Chain_MET_sf17-190-1718s2.jpg",
+  "autor": "?",
+  "licenca": "CC0"
+ },
+ "moletom": {
+  "arq": "moletom.jpg",
+  "ficheiro": "Sudadera_urban.jpg",
+  "autor": "Davidcanogomez",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "jeans": {
+  "arq": "jeans.jpg",
+  "ficheiro": "Jean_jacket.jpg",
+  "autor": "NikosLikomitros",
+  "licenca": "CC0"
+ },
+ "bomber": {
+  "arq": "bomber.jpg",
+  "ficheiro": "Suede_Bomber_Jacket_(51011161975).jpg",
+  "autor": "ajay_suresh",
+  "licenca": "CC BY 2.0 "
+ },
+ "estudio": {
+  "arq": "estudio.jpg",
+  "ficheiro": "Cstudio.jpg",
+  "autor": "Signsound staff",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "estudio2": {
+  "arq": "estudio2.jpg",
+  "ficheiro": "Black_Records.jpg",
+  "autor": "Black Records Arg",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "violao": {
+  "arq": "violao.jpg",
+  "ficheiro": "Classical_Guitar_two_views-cropped.jpg",
+  "autor": "The original uploader was  Piero Sagnibene  at  Italian Wikipedia .",
+  "licenca": "CC BY-SA 2.0 de"
+ },
+ "casa": {
+  "arq": "casa.jpg",
+  "ficheiro": "Interior_of_typical_house_in_João_Alfredo_municipality_in_Pernambuco_State,_Brazil.jpg",
+  "autor": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;fo",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "camarim": {
+  "arq": "camarim.jpg",
+  "ficheiro": "2025_Haunted_Holidays_Tours_at_The_Rave_26_(Main_Dressing_Room).jpg",
+  "autor": "Michael Barera",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "cemit2": {
+  "arq": "cemit2.jpg",
+  "ficheiro": "Consolata_Cemetery_07.jpg",
+  "autor": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;fo",
+  "licenca": "CC0"
+ },
+ "cova": {
+  "arq": "cova.jpg",
+  "ficheiro": "Sao_paulo_consolacao_spike_1.jpg",
+  "autor": "Seauton , 3 April 2025",
+  "licenca": "CC BY 4.0 "
+ },
+ "oculos2": {
+  "arq": "oculos2.jpg",
+  "ficheiro": "Anteojos_de_sol1.JPG",
+  "autor": "Irisfz",
+  "licenca": "Public domain"
+ },
+ "aula": {
+  "arq": "aula.jpg",
+  "ficheiro": "IMGSala_de_Aula.jpg",
+  "autor": "JúlioJpc",
+  "licenca": "CC0"
+ },
+ "anhang": {
+  "arq": "anhang.jpg",
+  "ficheiro": "Centro,_São_Paulo_-_State_of_São_Paulo,_Brazil_-_panoramio_(7).jpg",
+  "autor": "José Marques de Oliv…",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "lotze": {
+  "arq": "lotze.jpg",
+  "ficheiro": "Rua_Rudolf_Lotze,_Paraisópolis,_São_Paulo._Morro_-_Panorama_(17391885272).jpg",
+  "autor": "Núcleo Editorial",
+  "licenca": "CC BY 2.0 "
+ },
+ "paulista": {
+  "arq": "paulista.jpg",
+  "ficheiro": "Avenida_Paulista_33.jpg",
+  "autor": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;fo",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "rio": {
+  "arq": "rio.jpg",
+  "ficheiro": "1_cristor_redentor_2014.jpg",
+  "autor": "Chensiyuan",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "rocinha": {
+  "arq": "rocinha.jpg",
+  "ficheiro": "1_rocinha_night_2014_panorama_(cropped).jpg",
+  "autor": "Chensiyuan",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "palco3": {
+  "arq": "palco3.jpg",
+  "ficheiro": "Berri_Txarrak_IMG_20190630_013923.jpg",
+  "autor": "Aniol",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "corrente2": {
+  "arq": "corrente2.jpg",
+  "ficheiro": "Gold_chain_with_gemstones_and_enamel,_late_16th_century,_The_Royal_Armoury,_Sweden.jpg",
+  "autor": "Unknown author Unknown author",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "couro": {
+  "arq": "couro.jpg",
+  "ficheiro": "Nepal_made_Leather_Jacket.jpg",
+  "autor": "Gaurav Dhwaj Khadka",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "micro": {
+  "arq": "micro.jpg",
+  "ficheiro": "Micro_Shure_SM58.jpg",
+  "autor": "Nicolas Esposito  from France",
+  "licenca": "CC BY 2.0 "
+ },
+ "casa2": {
+  "arq": "casa2.jpg",
+  "ficheiro": "House_in_recife,_Pernambuco,_Brazil.jpg",
+  "autor": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;fo",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "paulista2": {
+  "arq": "paulista2.jpg",
+  "ficheiro": "Avenida_Paulista_vista_da_Gazeta.jpg",
+  "autor": "Leonardo Aguiar",
+  "licenca": "CC BY 2.0 "
+ },
+ "cemit": {
+  "arq": "cemit.jpg",
+  "ficheiro": "Cemitério_da_Consolação_035.jpg",
+  "autor": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:border-box;fo",
+  "licenca": "CC0"
+ },
+ "teatro": {
+  "arq": "teatro.jpg",
+  "ficheiro": "2013-08-24_Theatro_Municipal_001.jpg",
+  "autor": "Webysther Nunes",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "salvador": {
+  "arq": "salvador.jpg",
+  "ficheiro": "Elevador_Lacerda_-_Salvador_-_20250726175220.jpg",
+  "autor": "Donatas Dabravolskas",
+  "licenca": "CC BY-SA 4.0 "
+ },
+ "bone2": {
+  "arq": "bone2.jpg",
+  "ficheiro": "Anstosskappe.jpg",
+  "autor": "stormcrow",
+  "licenca": "CC BY-SA 3.0 "
+ },
+ "bone": {
+  "arq": "bone.png",
+  "ficheiro": "Baseball_cap.png",
+  "autor": "Original photograph by  TexasRebel   Derivative version by  ReneeWrites",
+  "licenca": "CC BY 4.0 "
+ }
+}

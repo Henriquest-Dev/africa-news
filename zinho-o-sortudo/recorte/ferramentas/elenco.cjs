@@ -1,0 +1,3 @@
+const A=require('../arte.cjs'),fs=require('fs');(async()=>{await A.carregar();const c0=A.createCanvas(1920,1500),c=c0.getContext('2d');c.fillStyle='#6f7f86';c.fillRect(0,0,1920,1500);
+const L=[['davi'],['davi',{capuz:1}],['davif',{oculos:0}],['davij'],['davip'],['davic'],['caio'],['caio',{bone:0}],['caioc'],['mae'],['nivaldo'],['bia'],['pm'],['pm2'],['capanga'],['capanga2'],['menina'],['menino'],['guarda'],['caio',{cara:-.6,olhar:-.6}],['nivaldo',{cara:.6}]];
+L.forEach(([q,o],i)=>A.boneco(c,q,140+(i%7)*272,230+Math.floor(i/7)*490,.98,o||{}));fs.writeFileSync(process.argv[2],c0.toBuffer('image/jpeg',92))})()

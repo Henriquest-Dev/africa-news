@@ -6,15 +6,15 @@ const rot=JSON.parse(fs.readFileSync(path.join(__dirname,'roteiro.json')));
 const nz=s=>s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 // linha do tempo: a verdadeira vem de voz.py; sem ela, uma estimativa para as prévias
 let TL;const tf=path.join(B,'tempo.json');
-if(fs.existsSync(tf))TL=JSON.parse(fs.readFileSync(tf));else{let t=.3;TL={linhas:rot.map(([s,g])=>{const a=t,ws=s.split(/\s+/).map(w=>{const d=.12+.055*w.length+(/[.,:!?]$/.test(w)?.25:0),q=[t,t+d*.9,w];t+=d;return q});t+=g;return{a,b:t,ws}})};TL.dur=t}
+if(fs.existsSync(tf))TL=JSON.parse(fs.readFileSync(tf));else throw Error('falta tempo.json: corre som.py');
 // planos com início e fim absolutos
-const PL=[];TL.linhas.forEach((l,i)=>{const ini=i?l.a:0,fim=TL.linhas[i+1]?.a??TL.dur;
+const PL=[];TL.linhas.forEach((l,z)=>{const i=l.id,ini=z?l.a:0,fim=TL.linhas[z+1]?.a??TL.dur;
  const acha=(g,de)=>{const m=g.match(/^(.*?)(\d)?$/);let n=+(m[2]||1);if(/^\d+$/.test(g)){n=1;m[1]=g}for(const w of l.ws)if(w[0]>=de-1e-3&&nz(w[2]).startsWith(nz(m[1]))&&--n===0)return w[0];return null};
  const ps=X.K[i].map((p,j)=>{if(j===0)return{p,t:ini};const t=acha(p[0],l.a);if(t===null)throw Error(`linha ${i}: gatilho "${p[0]}" não existe`);return{p:p[1],t:t-.06}});
  ps.forEach((q,j)=>{const a=q.t,b=ps[j+1]?.t??fim;PL.push({...q.p,i,j,a,b,W:w=>{const t=acha(w,l.a);if(t===null)throw Error(`linha ${i}: palavra "${w}" não existe`);return t-a}})})});
 // legendas: 1 a 4 palavras de cada vez
 const GR=[];TL.linhas.forEach(l=>{let g=[];const fecha=()=>{if(g.length)GR.push(g);g=[]};for(const w of l.ws){const n=g.reduce((s,q)=>s+q[2].length+1,0);if(g.length&&(g.length>=4||n+w[2].length>24||/[.!?…:,]$/.test(g[g.length-1][2])))fecha();g.push(w)}fecha()});
-const FORTE=/^(pcc|caio|medo|arma|favor|polícia|irmão|irmãos|corrente|dívida|tiro|nome|silêncio|nivaldo|sozinha|final|música|mãe|crime|cobra|promessa|vazia|metade)$/;
+const FORTE=/^(pcc|caramelo|cachorro|fã|caio|medo|arma|favor|polícia|irmão|irmãos|corrente|dívida|tiro|nome|silêncio|nivaldo|sozinha|final|música|mãe|crime|cobra|promessa|vazia|metade)$/;
 function legenda(c,t){let g=null;for(let k=0;k<GR.length;k++){const q=GR[k];if(t>=q[0][0]-.04)g=k;else break}if(g===null)return;const q=GR[g],fim=Math.min(GR[g+1]?.[0][0]??1e9,q[q.length-1][1]+.55);if(t>fim)return;
  let F=84;c.save();c.font=F+'px LEG';const sp=26;let tot=q.reduce((s,w)=>s+c.measureText(w[2]).width,0)+(q.length-1)*sp;const e=clamp((t-q[0][0]+.04)/.12),esc=.8+.2*(1-(1-e)**3);
  c.translate(LW/2,128);c.scale(esc,esc);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';let x=-tot/2;const its=q.map(w=>{const l=c.measureText(w[2]).width,r=[w,x+l/2];x+=l+sp;return r});
@@ -23,8 +23,10 @@ const tela=A.createCanvas(LW,LH),c=tela.getContext('2d');
 // grão e vinheta prontos
 const grao=[0,1,2,3].map(()=>{const k=A.createCanvas(480,270),q=k.getContext('2d'),d=q.createImageData(480,270);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=15}q.putImageData(d,0,0);return k});
 const FX={
- chuva(t){c.save();c.strokeStyle='rgba(200,220,245,.42)';c.lineCap='round';for(let i=0;i<120;i++){const v=1.5+(i%5)*.22,u=(t*v+i*.6180339)%1,x=(i*173.3)%2150-60-u*70,y=u*1300-140;c.lineWidth=1.5+(i%3);c.beginPath();c.moveTo(x,y);c.lineTo(x-7,y+46+(i%4)*14);c.stroke()}c.restore()},
- chuvaj(t){c.save();c.globalAlpha=.35;FX.chuva(t*.7);c.restore()},
+ // gotas recortadas de uma fotografia de chuva verdadeira, em três distâncias, com salpicos no chão
+ chuva(t,g=1){const G=[3,4,7,11,12,22,24,31,39,44],im=A.P.gotas;c.save();for(const [n,v,w,h,al,q] of[[150,2.1,5,58,.42,0],[80,1.7,9,120,.55,7],[14,1.5,26,300,.26,3]])for(let i=0;i<n;i++){const u=(t*v*(.85+(i%7)*.05)+i*.6180339)%1,x=(i*(173.3+q*31))%2200-60-u*110,y=u*(1300+h)-h-60;c.globalAlpha=Math.min(1,1.3*al)*g*(.55+.45*((i*37)%10)/10);c.save();c.translate(x,y);c.rotate(.085);c.drawImage(im,G[(i+q)%10]*32,0,32,128,-w/2,0,w,h);c.restore()}
+  for(let i=0;i<46;i++){const u=(t*2.6+i*.381)%1,k=Math.floor(t*2.6+i*.381),x=(k*733+i*419)%LW,y=860+(k*97+i*61)%215,r=5+u*17;c.globalAlpha=(1-u)*.5*g;c.drawImage(im,12*32,0,32,128,x-r,y-r*.22,r*2,r*.45);for(const d of[-1,0,1])c.drawImage(im,44*32,0,32,128,x+d*r*.8-1.5,y-26*u*(1.2-u)*(d?1:1.5),3,9)}c.restore()},
+ chuvaj(t){FX.chuva(t,.4)},
  sirene(t){c.save();c.globalCompositeOperation='screen';const f=S(t*9);for(const [x,cor,a] of[[0,'255,30,40',f],[LW,'40,80,255',-f]]){const g=c.createRadialGradient(x,300,0,x,300,1300);g.addColorStop(0,`rgba(${cor},${.42*Math.max(0,a)+.05})`);g.addColorStop(1,`rgba(${cor},0)`);c.fillStyle=g;c.fillRect(0,0,LW,LH)}c.restore()},
  fogo(t){c.save();c.globalCompositeOperation='screen';const g=c.createRadialGradient(960,1150,0,960,1150,1100);g.addColorStop(0,`rgba(255,120,30,${.4+.12*S(t*13)*S(t*7.3)})`);g.addColorStop(1,'rgba(255,80,0,0)');c.fillStyle=g;c.fillRect(0,0,LW,LH);for(let i=0;i<26;i++){const u=(t*.4+i*.381)%1;c.fillStyle=`rgba(255,170,70,${1-u})`;c.beginPath();c.arc((i*241)%LW+S(t*2+i)*40,1080-u*900,2+i%4,0,7);c.fill()}c.restore()},
  flashes(t){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const q=Math.floor(t*6+i*1.7),h=(q*7919+i*104729)%997/997;if(h<.35){const x=(q*331+i*577)%LW,y=560+(q*173+i*91)%420,g=c.createRadialGradient(x,y,0,x,y,90);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(x-90,y-90,180,180)}}c.restore()},
@@ -55,10 +57,10 @@ async function quadro(T){
  if(!tr&&u<.2&&k){const w=(1-u/.2)**2;c.fillStyle=`rgba(0,0,0,${.35*w})`;c.fillRect(0,0,LW,LH)}
  legenda(c,T);if(T>TL.dur-.8){c.fillStyle=`rgba(0,0,0,${k01(T,TL.dur-.8,TL.dur-.1)})`;c.fillRect(0,0,LW,LH)}
 }
-module.exports={PL,TL,GR};
+module.exports={PL,TL,GR,quadro};
 if(require.main===module)(async()=>{await A.carregar();const modo=process.argv[2];
- if(modo==='ver'){const at=+(process.env.AT||.6),alvo=process.argv.slice(3),D=path.join(B,'previas');fs.mkdirSync(D,{recursive:true});for(const f of fs.readdirSync(D))fs.unlinkSync(path.join(D,f));const m=A.createCanvas(640,360),q=m.getContext('2d');
-  for(const p of PL){const id=`${p.i}.${p.j}`;if(alvo.length&&!alvo.includes(id)&&!alvo.includes(String(p.i)))continue;try{await quadro(p.a+(p.b-p.a)*at)}catch(e){console.log('ERRO',id,p.bg,e.message);continue}q.drawImage(tela,0,0,640,360);fs.writeFileSync(path.join(D,`${String(p.i).padStart(3,'0')}_${p.j}.jpg`),m.toBuffer('image/jpeg',88));if(alvo.length&&alvo.length<4)fs.writeFileSync(path.join(D,`G${id}.jpg`),tela.toBuffer('image/jpeg',90))}return}
+ if(modo==='ver'){const at=+(process.env.AT||.6),alvo=process.argv.slice(3),D=path.join(B,'previas');fs.mkdirSync(D,{recursive:true});const m=A.createCanvas(640,360),q=m.getContext('2d');
+  for(const p of PL){const id=`${p.i}.${p.j}`;const z=TL.linhas.findIndex(l=>l.id===p.i);if(alvo.length&&!alvo.includes(id)&&!alvo.includes(String(p.i)))continue;try{await quadro(p.a+(p.b-p.a)*at)}catch(e){console.log('ERRO',id,p.bg,e.message);continue}q.drawImage(tela,0,0,640,360);fs.writeFileSync(path.join(D,`${String(z).padStart(3,'0')}_${p.i}_${p.j}.jpg`),m.toBuffer('image/jpeg',88));if(alvo.length&&alvo.length<4)fs.writeFileSync(path.join(D,`G${id}.jpg`),tela.toBuffer('image/jpeg',90))}return}
  const N=Math.round(TL.dur*FPS),PT=path.join(B,'partes');fs.mkdirSync(PT,{recursive:true});const BL=600,parte=k=>path.join(PT,`p${String(k).padStart(3,'0')}.mp4`);
  if(modo==='parte'){for(let k=+process.argv[3];k*BL<N;k+=+process.argv[4]){if(fs.existsSync(parte(k)))continue;const tmp=parte(k)+'.tmp.mp4',ff=spawn('ffmpeg',['-y','-v','error','-f','rawvideo','-pix_fmt','rgba','-s','1920x1080','-r',FPS,'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-threads','1',tmp],{stdio:['pipe','inherit','inherit']});
    for(let f=k*BL;f<Math.min(N,(k+1)*BL);f++){await quadro(f/FPS);const d=Buffer.from(c.getImageData(0,0,LW,LH).data.buffer);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();const x=await new Promise(r=>ff.on('close',r));if(x)process.exit(1);fs.renameSync(tmp,parte(k));console.log('parte',k,'de',Math.ceil(N/BL))}return}

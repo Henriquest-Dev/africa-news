@@ -6,30 +6,35 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));B=os.environ.get('
 D=json.load(open(R+'/recorte/roteiro.json'));BL=json.load(open(B+'/blocos.json'))
 nz=lambda s:re.sub(r'[^\w]','',unicodedata.normalize('NFC',s).lower())
 # 1) tempos de cada palavra. transcrever.py (faster-whisper) deixa n_<id>.json com [[início,fim,palavra]]
-T=.35;linhas=[None]*len(D);clips=[];mau=[]
-for b in BL:
-    t=' '.join(D[i][0] for i in b);h=hashlib.md5(t.encode()).hexdigest()[:10];x,sr=sf.read(f'{B}/n_{h}.wav');W=json.load(open(f'{B}/n_{h}.json'))
-    x=resample_poly(x,SR//1000,sr//1000) if sr!=SR else x
-    tk=[(i,w) for i in b for w in D[i][0].split()];s1=[nz(w) for _,w in tk];s2=[nz(w[2]) for w in W]
-    st=[None]*len(tk);en=[None]*len(tk)
+T=.35;linhas={};ordem=[];clips=[];mau=[]
+CAR=json.load(open(R+'/recorte/caramelo.json'));EX={15:(0,1.0),50:(1,1.5),59:(2,.9),97:(3,1.6)}   # história do Caramelo: entra depois destas linhas
+def alinha(txts,f,nome):
+    x,sr=sf.read(f+'.wav');W=json.load(open(f+'.json'));x=resample_poly(x,SR//1000,sr//1000) if sr!=SR else x
+    tk=[w for t in txts for w in t.split()];s1=[nz(w) for w in tk];s2=[nz(w[2]) for w in W];st=[None]*len(tk);en=[None]*len(tk)
     for op,a0,a1,b0,b1 in difflib.SequenceMatcher(None,s1,s2,autojunk=False).get_opcodes():
         if op=='equal':
             for q in range(a1-a0): st[a0+q],en[a0+q]=W[b0+q][0],W[b0+q][1]
         elif a1>a0:
+            if a0==0: b0=max(b0,b1-(a1-a0))   # a indicação de tom lida em voz alta fica de fora
             lo=W[b0][0] if b1>b0 else (W[b0-1][1] if b0 else 0);hi=W[b1-1][1] if b1>b0 else (W[b0][0] if b0<len(W) else len(x)/SR);c=np.cumsum([0]+[len(w)+1 for w in s1[a0:a1]]);c=c/c[-1]
             for q in range(a1-a0): st[a0+q],en[a0+q]=lo+(hi-lo)*c[q],lo+(hi-lo)*c[q+1]
-            mau.append((b[0],' '.join(s1[a0:a1]),'→',' '.join(s2[b0:b1])))
-        else: mau.append((b[0],'+',' '.join(s2[b0:b1])))
-    # volume e corte das pontas
-    e0=max(0,st[0]-.08);e1=min(len(x)/SR,en[-1]+.28);rms=np.sqrt(np.mean(x[np.abs(x)>.01]**2));x=np.tanh(x*.15/rms*1.1)/1.05
-    # cada linha vira um trecho; a pausa pedida no guião completa a pausa natural
-    k=0;pos=e0
+            mau.append((nome,' '.join(s1[a0:a1]),'→',' '.join(s2[b0:b1])))
+        else: mau.append((nome,'+',' '.join(s2[b0:b1])))
+    rms=np.sqrt(np.mean(x[np.abs(x)>.01]**2));return np.tanh(x*.15/rms*1.1)/1.05,tk,st,en
+def poe(id,x,tk,st,en,k,m,pos,corte):   # um trecho da voz passa a ser a linha id do filme
+    d=T-pos;c=x[int(pos*SR):int(corte*SR)].copy();f=min(int(.008*SR),len(c)//2);c[:f]*=np.linspace(0,1,f);c[-f:]*=np.linspace(1,0,f);clips.append((T,c))
+    ws=[[round(st[k+q]+d,3),round(en[k+q]+d,3),tk[k+q]] for q in range(m)];linhas[id]=dict(id=id,a=ws[0][0]-.05,b=ws[-1][1],ws=ws);ordem.append(id)
+cx=alinha(CAR,B+'/caramelo','C');ini=np.cumsum([0]+[len(t.split()) for t in CAR])
+for b in BL:
+    t=' '.join(D[i][0] for i in b);x,tk,st,en=alinha([D[i][0] for i in b],f"{B}/n_{hashlib.md5(t.encode()).hexdigest()[:10]}",b[0])
+    e0=max(0,st[0]-.08);e1=min(len(x)/SR,en[-1]+.28);k=0;pos=e0
     for n,i in enumerate(b):
         m=len(D[i][0].split());ult=n==len(b)-1;fala_f=en[k+m-1];corte=e1 if ult else (fala_f+st[k+m])/2 if st[k+m]>fala_f else st[k+m]
-        d=T-pos;c=x[int(pos*SR):int(corte*SR)].copy();f=min(int(.008*SR),len(c)//2);c[:f]*=np.linspace(0,1,f);c[-f:]*=np.linspace(1,0,f);clips.append((T,c))
-        ws=[[round(st[k+q]+d,3),round(en[k+q]+d,3),tk[k+q][1]] for q in range(m)];linhas[i]=dict(a=ws[0][0]-.05,b=ws[-1][1],ws=ws)
-        nat=(st[k+m]-fala_f) if not ult else e1-fala_f;T+=corte-pos+max(0,D[i][1]*(1.0 if ult else .8)-nat);pos=corte;k+=m
-DUR=T+2.2;N=int(DUR*SR);json.dump(dict(linhas=linhas,dur=round(DUR,3)),open(B+'/tempo.json','w'),ensure_ascii=False);print('duração',round(DUR,1),'s; diferenças de texto:',len(mau))
+        poe(i,x,tk,st,en,k,m,pos,corte);nat=(st[k+m]-fala_f) if not ult else e1-fala_f;T+=corte-pos+max(0,D[i][1]*(1.0 if ult else .8)-nat);pos=corte;k+=m
+        if i in EX:
+            q,ps=EX[i];X_,tk_,st_,en_=cx;k0,k1=ini[q],ini[q+1];p0=st_[k0]-min(.12,(st_[k0]-en_[k0-1])/2 if k0 else .08);p1=min(en_[k1-1]+.25,(en_[k1-1]+st_[k1])/2 if k1<len(tk_) else 1e9);T+=.25
+            poe(f'C{q}',X_,tk_,st_,en_,k0,k1-k0,p0,p1);T+=p1-p0+ps
+DUR=T+2.2;N=int(DUR*SR);json.dump(dict(linhas=[linhas[i] for i in ordem],dur=round(DUR,3)),open(B+'/tempo.json','w'),ensure_ascii=False);print('duração',round(DUR,1),'s; diferenças de texto:',len(mau))
 for m in mau: print('  ',*m)
 voz=np.zeros(N)
 for t,c in clips: p=int(t*SR);voz[p:p+len(c)]+=c[:N-p]
@@ -125,9 +130,15 @@ cordas(A(87),A(89),[Am,Fa,C,G],3.4,.34,800);dedil(A(87),A(89),[Am,Fa,C,G],66,.22
 tensao(A(90),A(92),.7,60);add(fx,pal(90,'viram'),whoosh(.7),.4);cordas(A(92),A(94)-.2,[Am,Dm,E_],4,.38,700);add(fx,pal(93,'algem'),clang(),.18);add(fx,A(93)+.6,crowd(max(2,F(93)-A(93))),.04)
 cordas(A(94),A(98),[C,G,Am,Fa],3.4,.4,1500);dedil(A(94),A(98),[C,G,Am,Fa],72,.26,piano);tema(A(95),.42,.62);tema(A(96),.4,.62);add(fx,A(96),crowd(max(3,F(96)-A(96)+1)),.05)
 for t in np.arange(A(96),F(96)+.5,60/72): add(mus,t,drum(48),.4)
+def uivo(d=1.5):
+    n=int(d*SR);t=t_(n);f=np.interp(t,[0,.25*d,.6*d,d],[330,560,590,400])*(1+.008*np.sin(2*np.pi*5.5*t));ph=2*np.pi*np.cumsum(f)/SR;return filt(sum(np.sin(ph*k)/k**1.7 for k in range(1,6)),'low',2200)*np.sin(np.pi*np.minimum(t/d,1))**.8*.5
+dedil(A('C0'),F('C0')+.6,[C,G,Am,Fa],88,.32);cordas(A('C0'),F('C0')+.6,[C,G,Am,Fa],3,.16,900);chuva(pal('C0','um')-.1,pal('C0','dividia')-.6,.035);add(fx,pal('C0','uivava')+.35,uivo(),.05)
+chuva(A('C1')-1,pal('C1','ficou'),.045);cordas(A('C1'),F('C1')+1.2,[Am,Fa,C,G],4.4,.36,760);tema(pal('C1','deitou'),.36,.7);dedil(pal('C1','ficou')-.2,F('C1')+1,[C,G],60,.22,piano)
+cordas(A('C2'),F('C2')+.8,[Am,Fa,Dm,E_],4.8,.32,600);dedil(A('C2'),F('C2')+.6,[Am,Fa,C,G],58,.24,piano);chuva(pal('C2','podia'),pal('C2','podia')+1.8,.04)
+cordas(A('C3'),F('C3')+1.2,[C,Am,Fa,G],4.6,.36,900);dedil(A('C3'),F('C3')+1,[C,Am,Fa,G],56,.26,piano);tema(pal('C3','cantou'),.36,.72,guitar);tema(pal('C3','dormiu')-1.4,.3,.75)
 dedil(A(98),DUR-.3,[C,G,Am,Fa],80,.32);cordas(A(98),DUR-.2,[C,G,Am,Fa],3,.28,1300);tema(A(101),.32,.6);tema(A(102)+.2,.3,.6,guitar)
 # transições leves nos cortes de cena
 mus=verb(mus,2.4,.3);fx=verb(fx,2.2,.22);vz=voz+.055*(verb(filt(voz,'high',300),1.0,1)-filt(voz,'high',300))
 e=np.convolve(np.abs(voz[::48]),np.ones(180)/180,'same');duck=1-.6*np.clip(np.interp(np.arange(N),np.arange(len(e))*48,np.convolve(e,np.ones(250)/250,'same'))/.045,0,1)
-r=lambda x:np.sqrt(np.mean(x**2));mus*=.075/r(mus);mx=vz+mus[:N]*duck*.62+fx[:N]*(.45+.55*duck)*.9;fo=int(1*SR);mx[-fo:]*=np.linspace(1,0,fo);sf.write(B+'/mix_.wav',mx/max(1,np.abs(mx).max()/.97),SR)
-subprocess.run(['ffmpeg','-y','-v','error','-i',B+'/mix_.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=11','-ar','48000','-ac','2',B+'/mix.wav'],check=True);print('voz/música dB',round(20*np.log10(r(vz)/r(mus[:N]*duck*.62)),1))
+r=lambda x:np.sqrt(np.mean(x**2));mus*=.075/r(mus);mx=vz+mus[:N]*duck*.5+fx[:N]*(.45+.55*duck)*.9;fo=int(1*SR);mx[-fo:]*=np.linspace(1,0,fo);sf.write(B+'/mix_.wav',mx/max(1,np.abs(mx).max()/.97),SR)
+subprocess.run(['ffmpeg','-y','-v','error','-i',B+'/mix_.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=11','-ar','48000','-ac','2',B+'/mix.wav'],check=True);print('voz/música dB',round(20*np.log10(r(vz)/r(mus[:N]*duck*.5)),1))

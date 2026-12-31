@@ -1,0 +1,2 @@
+const A=require('../arte.cjs'),B=require('../animais.cjs'),fs=require('fs');(async()=>{await A.carregar();const a=A.createCanvas(1800,1150),c=a.getContext('2d');c.fillStyle='#7b8a80';c.fillRect(0,0,1800,1150);
+['parado','anda','uiva','deitado','dorme','sentado'].forEach((p,i)=>B.caramelo(c,310+(i%3)*590,430+Math.floor(i/3)*420,480,1.3,{pose:p,velho:i>3}));B.caramelo(c,310,1110,300,1.55,{pose:'anda'});B.galo(c,900,1120,200,1);B.urubu(c,1400,1100,240,.1);A.boneco(c,'caioc',620,900,.8,{});fs.writeFileSync(process.argv[2],a.toBuffer('image/jpeg',90))})()

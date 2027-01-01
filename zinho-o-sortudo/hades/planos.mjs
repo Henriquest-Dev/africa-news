@@ -214,6 +214,6 @@ export function guiao(){const P=[];for(let l of fs.readFileSync(AQ+'/roteiro.txt
 export const TEMPO=()=>JSON.parse(fs.readFileSync(AQ+'/../build/hades/tempo.json'));
 export function planos(T=TEMPO()){const S=[];let k=0;PARTES.forEach((P,i)=>P.forEach((L,j)=>{const a=T.l[k],b=T.l[k+1],ini=k?a.a-.12:0,fim=b?b.a-.12:T.total,w=L.map(s=>s.w||1),t=w.reduce((x,y)=>x+y,0);let c=ini;L.forEach((s,q)=>{let f=q==L.length-1?fim:c+(fim-ini)*w[q]/t;
   // corte encostado ao início de uma palavra
-  if(q<L.length-1){let m=9;let g=f;for(const x of a.w)if(Math.abs(x[1]-.05-f)<m&&x[1]-c>.7&&fim-x[1]>.6){m=Math.abs(x[1]-.05-f);g=x[1]-.05}f=g}
+  if(q<L.length-1){let m=9;let g=f;a.w.forEach((x,i)=>{const an=i?a.w[i-1][0]:'',d=Math.abs(x[1]-.08-f)-(/[.?!]$/.test(an)?1.9:/[,;:]$/.test(an)?.7:0);if(d<m&&x[1]-c>.7&&fim-x[1]>.6){m=d;g=x[1]-.08}});f=g}
   const x=JSON.parse(JSON.stringify(s));x.ini=Math.round(c*24)/24;x.dur=Math.round(f*24)/24-x.ini;x.id=S.length;x.ref=i+'.'+j+(L.length>1?'abcde'[q]:'');if(j==0&&q==0)x.abre=.45;if(j==P.length-1&&q==L.length-1&&!x.fecha)x.fecha=.5;S.push(x);c=f});k++}));return S}
 if(process.argv[1]?.endsWith('planos.mjs')){const G=guiao();G.forEach((g,i)=>console.log(i,g.length,PARTES[i]?.length,g.length==PARTES[i]?.length?'':'<<<<'));console.log(PARTES.flat(2).length,'planos')}

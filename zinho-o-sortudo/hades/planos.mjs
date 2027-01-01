@@ -37,7 +37,7 @@ export const BIB=[
  [PL('barriga','rosto',J({x:0,z:0,f:0,e:'triste',e2:'duro',te:1.6,o:'cam'}),{az:-10})]],
 // 2 o irmão que escapou
 [[PL('barriga','corpo',[J({x:0,z:0,f:0,o:[0,6,1.5]}),PJ({x:.95,z:-.5,f:-10,o:[0,6,1.5]}),u('hestia',{x:-.95,z:-.5,f:10,o:[0,6,1.5]})],{aza:0,alt:-.12})],
- [PL('gruta','meio',u('reia',{x:0,z:-4,f:180,e:'triste',vai:[[0,-1],[0,-6]],t0:-.6,ik:[r('R',[-.05,1.15,.25]),r('L',[.07,1.1,.26])],mao:{n:'bebe'}}),{az:20,w:.8}),PL('tenda','medio',[u('reia',{x:-.55,z:.2,f:90,e:'duro',ik:[r('R',[-.1,1.15,.5],.2,.7),r('L',[.1,1.15,.5],.2,.7)],mao:{n:'bebe',l:'R'}}),u('cronos',{s:.2,x:.55,z:.2,f:-90,e:'raiva',ik:[r('R',[-.15,1.25,.36],.8,.7)]})],{cam:[.25,1.6,2.9],alvo:[0,1.32,.2],fov:40})],
+ [PL('gruta','meio',u('reia',{x:0,z:-4,f:180,e:'triste',cab:[[0,0,0],[1.5,14,0],[3.5,10,-25]],ik:[r('R',[-.05,1.15,.25]),r('L',[.07,1.1,.26])],mao:{n:'bebe'}}),{az:20,w:.8}),PL('tenda','medio',[u('reia',{x:-.55,z:.2,f:90,e:'duro',ik:[r('R',[-.1,1.15,.5],.2,.7),r('L',[.1,1.15,.5],.2,.7)],mao:{n:'bebe',l:'R'}}),u('cronos',{s:.2,x:.55,z:.2,f:-90,e:'raiva',ik:[r('R',[-.15,1.25,.36],.8,.7)]})],{cam:[.25,1.6,2.9],alvo:[0,1.32,.2],fov:40})],
  [PL('tenda','close',u('cronos',{s:.2,x:0,z:1,f:0,e:'boca',e2:'sorriso',te:1.5,cab:[-10,0]}),{az:-20})],
  [PL('campo','corpo',u('zeusjovem',{x:0,z:1,f:0,e:'sorriso',passo:'run_neutral',vai:[[-4,-3],[12,-1]]}),{aza:25}),PL('campo','close',Z({x:0,z:2,f:10,o:'cam'}),{az:-15})],
  [PL('campo','meio',Z({passo:'run_neutral',vai:[[-3,0],[5,1]]}),{aza:10,w:.9}),PL('barriga','medio',J({x:0,z:0,f:0,a:'crouch_idle',e:'medo',cab:[14,0],tronco:[[0,0],[1,10],[2,-4],[3,10]]}),{az:20})],

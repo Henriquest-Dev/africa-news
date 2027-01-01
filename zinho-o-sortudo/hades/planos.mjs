@@ -13,8 +13,8 @@ const TR=(o={})=>H({a:'sit_chair_idle_neutral_01',senta:'hades',mao:'',...o}),RT
 const gig=(n,x,z,f,o={})=>u(n,{x,z,f,e:'raiva',...o});
 export const PARTES=[
 // 0 abertura
-[[PL('sorteio','close',[],{cam:[0,2.1,1.7],cam2:[0,1.75,1.15],alvo:[0,1.0,0],fov:34,obj:[elmoAltar,pedrasAltar],w:1.2}),PL('sorteio','corpo',tres(),{aza:28,mv:'out'})],
- [PL('sorteio','medio',Z({x:-1.05,z:-.35,f:72,o:[0,9,-6],ik:[r('R',[-.1,1.9,.35])],e:'sorriso'}),{az:-25}),PL('sorteio','medio',PJ({x:1.05,z:-.35,f:-72,e:'sorriso',o:'cam'}),{az:20})],
+[[PL('sorteio','close',[],{cam:[0,2.1,1.7],cam2:[0,1.75,1.15],alvo:[0,1.0,0],fov:34,obj:[elmoAltar,pedrasAltar],w:1.2}),PL('sorteio','corpo',tres(),{em:['hadesj','zeusjovem'],lado:12,mv:'out'})],
+ [PL('sorteio','medio',Z({x:-1.05,z:-.35,f:72,o:[0,9,-6],ik:[r('R',[-.5,1.72,.25])],e:'sorriso'}),{az:-10}),PL('sorteio','medio',PJ({x:1.05,z:-.35,f:-72,e:'sorriso',o:'cam'}),{az:20})],
  [PL('portao','geral',almas(9,i=>({x:-2.2+(i%5)*1.1,z:-4-(i/5|0)*1.5,f:0,e:'triste'})),{aza:0,alt:.25,porta:[[0,1]]}),PL('sorteio','rosto',J({x:0,z:1.05,f:180,e:'medo'}),{az:12})],
  [PL('sorteio','meio',tres({a:'idle_breathe_01',o:'zeusjovem'},{ik:[r('R',[-.05,1.12,.75],.2,.8)]},{}),{em:['hadesj','zeusjovem'],lado:10}),PL('sorteio','close',J({x:0,z:1.05,f:180,a:'idle_breathe_01',o:[0,1.1,0]}),{az:-28})],
  [PL('sorteio','rosto',J({x:0,z:1.05,f:180,o:'cam'}),{az:0})],
@@ -37,7 +37,7 @@ export const PARTES=[
  [PL('barriga','rosto',J({x:0,z:0,f:0,e:'triste',e2:'duro',te:1.6,o:'cam'}),{az:-10})]],
 // 2 o irmão que escapou
 [[PL('barriga','corpo',[J({x:0,z:0,f:0,o:[0,6,1.5]}),PJ({x:.95,z:-.5,f:-10,o:[0,6,1.5]}),u('hestia',{x:-.95,z:-.5,f:10,o:[0,6,1.5]})],{aza:0,alt:-.12})],
- [PL('gruta','meio',u('reia',{x:0,z:-4,f:180,e:'triste',vai:[[0,-1],[0,-6]],t0:-.6,ik:[r('R',[-.05,1.15,.25]),r('L',[.07,1.1,.26])],mao:{n:'bebe'}}),{az:20,w:.8}),PL('tenda','medio',[u('reia',{x:-.55,z:.8,f:90,e:'duro',ik:[r('R',[-.1,1.15,.5],.2,.7),r('L',[.1,1.15,.5],.2,.7)],mao:{n:'bebe',l:'R'}}),u('cronos',{s:.2,x:.55,z:.8,f:-90,e:'raiva',ik:[r('R',[-.15,1.25,.36],.8,.7)]})],{lado:-15})],
+ [PL('gruta','meio',u('reia',{x:0,z:-4,f:180,e:'triste',vai:[[0,-1],[0,-6]],t0:-.6,ik:[r('R',[-.05,1.15,.25]),r('L',[.07,1.1,.26])],mao:{n:'bebe'}}),{az:20,w:.8}),PL('tenda','medio',[u('reia',{x:-.55,z:.2,f:90,e:'duro',ik:[r('R',[-.1,1.15,.5],.2,.7),r('L',[.1,1.15,.5],.2,.7)],mao:{n:'bebe',l:'R'}}),u('cronos',{s:.2,x:.55,z:.2,f:-90,e:'raiva',ik:[r('R',[-.15,1.25,.36],.8,.7)]})],{cam:[.25,1.6,2.9],alvo:[0,1.32,.2],fov:40})],
  [PL('tenda','close',u('cronos',{s:.2,x:0,z:1,f:0,e:'boca',e2:'sorriso',te:1.5,cab:[-10,0]}),{az:-20})],
  [PL('campo','corpo',u('zeusjovem',{x:0,z:1,f:0,e:'sorriso',passo:'run_neutral',vai:[[-2,-5],[1,3]]}),{aza:30}),PL('campo','close',Z({x:0,z:2,f:10,o:'cam'}),{az:-15})],
  [PL('campo','meio',Z({passo:'run_neutral',vai:[[-3,0],[5,1]]}),{aza:10,w:.9}),PL('barriga','medio',J({x:0,z:0,f:0,a:'crouch_idle',e:'medo',cab:[14,0],tronco:[[0,0],[1,10],[2,-4],[3,10]]}),{az:20})],
@@ -57,7 +57,7 @@ export const PARTES=[
  [PL('guerranoite','rosto',J({x:0,z:0,f:0,e:'duro',o:'cam'}),{az:0}),PL('guerranoite','corpo',[J({vai:[[0,0],[0,7]],passo:'walk_slow_01'}),Z({x:-.9,z:-1,f:0,o:'hadesj',e:'neutro'}),PJ({x:.9,z:-1,f:0,o:'hadesj',e:'triste'})],{aza:20,em:['hadesj'],mv:'out'})],
  [PL('tartaro','largo',J({x:0,z:2.4,f:180}),{az:180,alt:.2,H:.8})]],
 // 4 tártaro
-[[PL('tartaro','geral',[],{cam:[3.2,4.6,3.6],cam2:[2.2,2.6,2.6],alvo:[-1,-7,-9],alvo2:[0,-16,-10],fov:58,w:1}),PL('tartaro','geral',[],{cam:[0,3.8,-4],cam2:[0,1.5,-6],alvo:[0,-30,-9.5],fov:62,obj:[{n:'bigorna',s:1.3,mv:[[0,0,3,-9,0],[3.5,.2,-30,-9,200]],rx:30}]}),ARTE('16',[.5,.3,1],[.5,.62,1.1],{w:.9})],
+[[PL('tartaro','geral',[],{cam:[2.4,4.8,-2.2],cam2:[1.2,4.2,-4.2],alvo:[-.5,-14,-9.5],alvo2:[0,-25,-9.5],fov:60,w:1}),PL('tartaro','geral',[],{cam:[0,3.8,-4],cam2:[0,1.5,-6],alvo:[0,-30,-9.5],fov:62,obj:[{n:'bigorna',s:1.3,mv:[[0,0,3,-9,0],[3.5,.2,-30,-9,200]],rx:30}]}),ARTE('16',[.5,.3,1],[.5,.62,1.1],{w:.9})],
  [PL('tartaro','geral',[],{cam:[-3.3,1.5,3.5],cam2:[-1.6,1.9,3.5],alvo:[3,4.4,-20],alvo2:[5,5.6,-20],fov:60})],
  [PL('tartaro','medio',J({x:0,z:1,f:0,e:'medo',a:'idle_look_around_01'}),{az:-22}),PL('tartaro','rosto',J({x:0,z:1,f:0,e:'medo',o:[4,2,4]}),{az:15})],
  [PL('tartaro','corpo',[u('ciclope',{x:-.9,z:-.2,f:20,a:'crouch_idle',e:'triste'}),u('ciclope_b',{x:1.5,z:-.4,f:-25,a:'idle_breathe_01',e:'triste',cab:[22,0]})],{aza:0,obj:[{n:'corrente',x:-.9,y:5,z:-.5,k:36,r:.08},{n:'corrente',x:1.9,y:5.4,z:-.7,k:36,r:.08}]})],
@@ -117,7 +117,7 @@ export const PARTES=[
 // 9 a punição
 [[PL('tartaro','geral',H({vai:[[0,4.2],[0,-.4]],passo:'walk_slow_01',mao:{n:'tocha',l:'L'},punho:1,ik:[r('L',[.28,1.3,.34])]}),{az:180,alt:.15})],
  [PL('tartaro','close',H({x:0,z:.5,f:0,mao:{n:'chave',d:[0,1,0]},punho:1,ik:[r('R',[-.1,1.38,.34])],cab:[12,0]}),{az:10,H:1.3})],
- [PL('tartaro','geral',[],{cam:[0,2.4,2.6],cam2:[0,2,1.6],alvo:[0,-6,-10],fov:56,p:[gig('tita',-5,-11,20,{y:-12.5,e:'raiva',s:.8}),gig('tita2',4.5,-12,-15,{y:-12.8,e:'raiva',s:.8}),gig('cronos',0,-13,0,{y:-12,e:'raiva',cab:[-25,0],s:.95})],w:1,sombra:14}),PL('tartaro','medio',H({x:0,z:-.6,f:180,cab:[20,0]}),{az:145,alt:.1})],
+ [PL('tartaro','geral',[],{cam:[0,4.2,-3.2],cam2:[0,3.6,-3.9],alvo:[0,-9,-10.5],fov:60,p:[gig('tita',-5,-11,20,{y:-12.5,e:'raiva',s:.8}),gig('tita2',4.5,-12,-15,{y:-12.8,e:'raiva',s:.8}),gig('cronos',0,-13,0,{y:-12,e:'raiva',cab:[-25,0],s:.95})],w:1,sombra:14}),PL('tartaro','medio',H({x:0,z:-.6,f:180,cab:[20,0]}),{az:145,alt:.1})],
  [PL('tartaro','corpo',H({x:0,z:-.9,f:180,e:'triste',cab:[24,0],mao:{n:'tocha',l:'L'},punho:1,ik:[r('L',[.28,1.3,.34])]}),{az:-140}),PL('tartaro','rosto',H({x:0,z:-.9,f:180,e:'triste',olhosf:.6}),{az:-25})],
  [PL('tartaro','meio',u('tantalo',{x:0,z:1,y:-.9,f:0,solto:1,e:'choro',cab:[[0,-5,0],[1.6,26,0],[3.4,8,0]],ik:[r('R',[-.12,1.28,.34],.8,.9)]}),{az:10,H:1,obj:[{n:'agua',x:0,y:.42,z:1,r:3.1}],w:1.3,mv:'in'}),PL('tartaro','close',u('tantalo',{x:0,z:1,y:-.9,f:0,solto:1,e:'choro',o:'cam'}),{az:-20,obj:[{n:'agua',x:0,y:.42,z:1,r:3.1}]})],
  [PL('tartaro','geral',u('ixion',{x:0,z:.25,y:.75,f:0,solto:1,e:'choro',girado:1,ik:[r('R',[-.62,1.75,.02],-1,.1),r('L',[.62,1.75,.02],-1,.1)]}),{cam:[1.0,1.7,3.9],alvo:[0,1.65,0],fov:54,obj:[{n:'roda',x:0,y:1.65,z:0}]})],
@@ -168,7 +168,7 @@ export const PARTES=[
  [PL('salao','corpo',u('sisifo',{x:0,z:-2,f:180,a:'gestic_talk_excited_01',fala:[0],e:'triste'}),{az:-150,w:.8}),PL('portao','corpo',u('sisifo',{vai:[[0,-3],[0,6]],passo:'walk_cool_01',e:'sorriso'}),{az:8,porta:[[0,1]]})],
  [PL('guerranoite','geral',u('sisifo',{x:0,z:1.28,f:180,a:'walk_bruised',e:'raiva',tronco:[26,0],ik:[r('R',[-.25,1.3,.5],-1,.1),r('L',[.25,1.3,.5],-1,.1)],corpo:[[0,0,0,0],[3.4,0,0,-1.5]]}),{cam:[4.4,1.6,1.9],alvo:[0,1.0,0],alvo2:[0,1,-1.5],cam2:[4.4,1.6,.4],fov:40,obj:[{n:'pedra',s:1.0,mv:[[0,0,.05,0],[3.4,0,.05,-1.5]],rola:[[0,0],[3.4,-90]]}],w:1}),PL('guerranoite','geral',u('sisifo',{x:-1.3,z:-1.5,f:0,e:'choro',o:[0,.5,5]}),{cam:[3.6,1.5,3.6],alvo:[-.2,1,0],fov:44,obj:[{n:'pedra',mv:[[0,0,.05,-1.5],[.4,0,.05,-1.4],[2.2,0,.05,7]],rola:[[0,0],[2.2,460]]}],w:.7})],
  [PL('descida','corpo',u('orfeu',{vai:[[.2,-12],[.2,2]],passo:'walk_slow_01',e:'triste',mao:{n:'lira',l:'L',d:[0,1,0]},punho:.7,ik:[r('L',[.2,1.2,.28])]}),{az:12})],
- [PL('salao','medio',u('orfeu',{x:0,z:-2.4,f:180,e:'triste',fala:[0],mao:{n:'lira',l:'L',d:[0,1,0]},punho:.7,ik:[r('L',[.16,1.25,.3]),r('R',[[0,.0,1.3,.32],[.4,.1,1.24,.34],[.8,0,1.3,.32],[1.2,.1,1.24,.34],[1.6,0,1.3,.32],[2,.1,1.24,.34],[2.4,0,1.3,.32]],0,.4)]}),{az:-15,w:1}),PL('portao','geral',[],{cam:[1.5,1.5,8.2],alvo:[.5,1.25,1.6],fov:40,obj:[{n:'cerbero',x:.6,z:1.6,f:15,dorme:1}],porta:[[0,1]]}),PL('tartaro','geral',[],{cam:[1.0,1.7,3.9],alvo:[0,1.6,0],fov:52,obj:[{n:'roda',x:0,y:1.65,z:0,vel:.06}],w:.7})],
+ [PL('salao','medio',u('orfeu',{x:0,z:-2.4,f:180,e:'triste',fala:[0],mao:{n:'lira',l:'L',d:[0,1,0]},punho:.7,ik:[r('L',[.16,1.25,.3]),r('R',[[0,.0,1.3,.32],[.4,.1,1.24,.34],[.8,0,1.3,.32],[1.2,.1,1.24,.34],[1.6,0,1.3,.32],[2,.1,1.24,.34],[2.4,0,1.3,.32]],0,.4)]}),{az:-15,w:1}),PL('portao','geral',[],{cam:[1.5,1.5,8.2],alvo:[.5,1.25,1.6],fov:40,obj:[{n:'cerbero',x:.6,y:-.62,z:1.6,f:15,dorme:1}],porta:[[0,1]]}),PL('tartaro','geral',[],{cam:[1.0,1.7,3.9],alvo:[0,1.6,0],fov:52,obj:[{n:'roda',x:0,y:1.65,z:0,vel:.06}],w:.7})],
  [PL('salao','close',TR({e:'triste',e2:'choro',te:.8,lagrima:1}),{az:10})],
  [PL('salao','corpo',[TR({a:'sit_chair_idle_neutral_01',fala:[0,3],e:'triste',ik:[r('R',[-.35,1.15,.5],.3,.8)]}),RT({e:'triste',o:'hades'})],{aza:0})],
  [PL('descida','geral',[u('orfeu',{vai:[[0,4],[.4,-10]],passo:'walk_slow_01',e:'medo'}),u('euridice',{vai:[[.1,6.2],[.45,-7.8]],passo:'walk_slow_01',e:'triste'})],{em:['orfeu','euridice'],aza:160,w:1}),PL('descida','medio',u('orfeu',{vai:[[-.6,-16],[0,-25.6]],passo:'walk_slow_01',e:'choque'}),{az:-25,g:1.5})],
@@ -205,7 +205,7 @@ export const PARTES=[
  [PL('salao','close',H({x:0,z:-1.5,f:0,a:'crouch_idle',e:'sorrisinho',fala:[.5,4],o:'cam'}),{az:10,w:1}),PL('salao','close',u('velho',{x:0,z:-.35,f:180,a:'crouch_idle',ik:[r('R',[-.2,.62,.3],-1),r('L',[.2,.62,.3],-1)],e:'choro',e2:'sorriso',te:1.5,lagrima:1}),{az:-10})],
  [PL('salao','rosto',H({x:0,z:2,f:0,o:'cam',e:'neutro'}),{az:0})],
  [PL('sorteio','close',[J({x:0,z:1.05,f:180,mao:{n:'pedrapreta'},ik:[r('R',[-.05,1.3,.36])],cab:[20,0],e:'triste',punho:.25})],{cam:[.55,1.72,.25],alvo:[.03,1.3,.72],fov:28})],
- [PL('sorteio','corpo',tres({e:'raiva',o:'zeusjovem'}),{aza:28})],
+ [PL('sorteio','corpo',tres({e:'raiva',o:'zeusjovem'}),{em:['hadesj','zeusjovem'],lado:-8})],
  [PL('salao','corpo',[H({x:-.45,z:0,f:10,e:'sorrisinho'}),RA({x:.45,z:0,f:-10,e:'sorriso'})],{aza:0,mv:'out'})],
  [PL('salao','close',H({x:0,z:2,f:0,mao:{n:'pedrapreta'},punho:.25,ik:[r('R',[-.1,1.36,.44],.2,.8)],o:'cam',e:'neutro'}),{az:0,H:1.15})],
  [PL('salao','medio',TR({o:'cam',e:'sorrisinho'}),{az:-10})],

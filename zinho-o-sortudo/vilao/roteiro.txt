@@ -1,0 +1,220 @@
+# 0 abertura | tv,praca | grave, íntimo, quase um segredo; suspense
+Nesta noite, dez mil pessoas estão na rua com velas acesas. | .3
+Elas choram. Elas rezam. Elas gritam um nome. O seu. | .5
+Pra elas, você é o melhor homem que já existiu. | .4
+Você construiu hospitais. Pagou escolas. Abraçou órfãos na televisão. | .4
+E nenhuma daquelas pessoas sabe que foi você quem destruiu a vida delas. | 1.0
+Você não nasceu mau. Ninguém nasce. | .4
+Mas em algum momento, entre o menino que você foi e o homem que você é, existiu uma porta. | .3
+E você passou por ela sorrindo. | .6
+Fica comigo até o final, e me diz uma coisa: em que momento você teria parado? | 1.2
+# 1 infancia | casa pobre | terno, nostálgico, com uma sombra a chegar
+Você tem nove anos. E ainda acredita que o mundo é justo. | .4
+A sua casa é pequena. O teto pinga. Mas tem música no rádio, e tem a risada da sua mãe. | .4
+Ela se chama Lúcia. Limpa a casa dos outros de dia, e costura de noite. | .3
+O seu pai se chama Mauro. Trabalha na fábrica mais rica da cidade. A fábrica do doutor Augusto Ferraz. | .4
+Toda noite, ele chega com as mãos machucadas, senta do seu lado e repete a mesma frase. | .3
+Filho, quem é honesto dorme em paz. | .5
+Você guardou essa frase como quem guarda um tesouro. | .4
+Até o dia em que a máquina sete quebrou. | .9
+# 2 o papel | fabrica, casa | tenso, contido, indignação a crescer
+O seu pai tinha avisado três vezes que aquela máquina ia falhar. Ninguém quis gastar dinheiro. | .3
+Ele nunca mais mexeu a mão direita. | .6
+Uma semana depois, o doutor Ferraz apareceu na sua porta. Terno caro. Sapato brilhando. Um sorriso de quem veio ajudar. | .4
+Ele trouxe um papel. Disse que era a indenização. Disse que era só assinar. | .3
+O seu pai lia muito devagar. Teve vergonha de dizer. | .5
+Então ele confiou. E assinou com a mão esquerda. | .5
+Naquele papel, ele assumia a culpa pelo acidente. E entregava a casa pra pagar a máquina. | .7
+Você viu tudo, atrás da porta. | .3
+E viu o detalhe que ninguém mais viu. Na saída, o doutor Ferraz limpou a mão que tinha apertado a do seu pai. | 1.0
+# 3 a queda | rua, casa | triste, pesado, voz baixa
+Vocês perderam a casa numa quinta-feira. Chovia. | .4
+Os vizinhos olharam pela janela. Nenhum abriu a porta. | .4
+O seu pai procurou advogado, juiz, jornal. Todo mundo ouviu. E ninguém fez nada. | .3
+Aos poucos, ele parou de falar. Ficava horas olhando pra mão que não mexia. | .5
+Um dia ele saiu pra procurar trabalho. E não voltou. | .7
+A sua mãe passou a limpar três casas por dia. Uma delas era a mansão do doutor Ferraz. | .3
+Você ia junto, porque não tinha com quem ficar. | .3
+E foi lá que você viu a sua mãe de joelhos, esfregando o chão que o dinheiro do seu pai tinha pagado. | .5
+Uma convidada derrubou o vinho de propósito. E todo mundo riu. | .4
+A sua mãe também sorriu. Pediu desculpa. E limpou. | .6
+Foi a primeira vez que você sentiu aquilo. Não era tristeza. Era frio. | 1.0
+# 4 o corredor | hospital | dor contida, delicado; no fim gelado
+No inverno seguinte, ela começou a tossir. | .4
+No hospital, não tinha quarto. Tinha um corredor. E uma cadeira do lado de uma máquina de café. | .4
+Vocês esperaram dezenove horas. | .4
+Às duas da manhã, chegou um homem bem vestido com dor de cabeça. Ele foi atendido em quatro minutos. | .5
+Você correu atrás do médico. Puxou o jaleco dele. Disse: moço, a minha mãe. | .3
+Ele olhou pro relógio. E disse: espera a sua vez. | .6
+Ela segurou o seu rosto com as duas mãos. E ainda conseguiu sorrir. | .3
+Promete que você vai ser um homem bom. | .5
+Você prometeu. | .5
+Às cinco e dez da manhã, a vez dela chegou. Ela já não estava mais ali. | 1.2
+E naquela cadeira, com nove anos, você fez uma conta que nenhuma criança devia fazer. | .3
+O seu pai era bom. A sua mãe era boa. O doutor Ferraz era mau. | .4
+E só um dos três dormia numa cama quente. | 1.1
+# 5 o espelho | escola, quarto | frio, inteligente, ritmo a acelerar
+No orfanato, você parou de chorar e começou a observar. | .3
+Você descobriu que as pessoas dizem uma coisa com a boca, e outra com os olhos. | .3
+Treinou na frente do espelho. O sorriso. A pena. A humildade. Um por um, até ficarem perfeitos. | .4
+Descobriu que todo mundo carrega um buraco. E que quem encontra esse buraco, manda na pessoa. | .5
+O diretor queria se sentir importante. Você pedia conselho pra ele todos os dias. | .3
+Em troca, ele escreveu a carta que te levou pra faculdade mais cara do país. | .4
+Com dezoito anos, você atravessou aquele portão com uma mala e dois ternos usados. | .3
+Ali estudavam os filhos de quem mandava em tudo. Juízes. Banqueiros. Ministros. | .3
+Você não invejou nenhum deles. Você estudou todos eles. | .9
+# 6 bento | faculdade | caloroso no começo, depois traição seca
+E então apareceu o Bento. | .3
+Bolsista, igual a você. Dividia o quarto, o pão e a passagem do ônibus. | .3
+Foi o único amigo de verdade que você teve. | .5
+O Bento criou um programa que previa o que as pessoas iam comprar, temer e desejar. Era genial. | .3
+E ele te mostrou primeiro. Porque confiava em você. | .5
+Naquela noite, você ficou acordado olhando pra ele dormir. | .3
+Você ouviu a voz do seu pai: quem é honesto dorme em paz. | .4
+E respondeu baixinho: quem é honesto dorme na rua. | .7
+De manhã, o programa estava registrado no seu nome. | .3
+E uma prova roubada apareceu na mochila do Bento. | .5
+Ele foi expulso na frente de todo mundo. Passou por você chorando, e disse: eu sei que não foi você que fez isso comigo. | .6
+Você abraçou ele. E chorou junto. | .5
+Foi a sua primeira atuação perfeita. E ninguém bateu palma. | 1.1
+# 7 ferraz | festa, escritório | sedutor, elegante, vingança servida fria
+Com o programa do Bento, você ficou rico aos vinte e seis. | .3
+Mas dinheiro, você aprendeu rápido, só compra a porta. O que abre a porta é ser querido. | .4
+Então você deu presentes, guardou segredos, e nunca, nunca levantou a voz. | .3
+Até receber um convite. Uma festa. Na mansão do doutor Ferraz. | .6
+Você pisou de novo naquele chão. O mesmo que a sua mãe esfregou de joelhos. | .4
+Ele apertou a sua mão. E não te reconheceu. | .5
+Você disse que admirava ele desde criança. E não era mentira. | .5
+Em dois anos, você virou o homem de confiança dele. Em três, o filho que ele nunca teve. | .3
+E numa quinta-feira, você colocou um papel na mesa dele. | .4
+Ele já enxergava mal. Teve vergonha de dizer. | .5
+Ele confiou. E assinou. | .6
+Quando ele entendeu, a fábrica era sua. A mansão era sua. Ele te perguntou: por quê? | .4
+Você chegou perto do ouvido dele, e disse só duas palavras: máquina sete. | .8
+Na saída, você limpou a mão. | 1.2
+# 8 clara | jardim, casa | amor verdadeiro, doce, com inquietação por baixo
+Era pra ter acabado ali. Você tinha vencido. | .3
+E a vida até te ofereceu uma saída. Ela se chamava Clara. | .4
+Clara era médica. Ria alto. E foi a única pessoa que olhou pra você e não quis nada. | .4
+Com ela, você esquecia de fingir. Às vezes, por uma tarde inteira. | .4
+Vocês se casaram. Veio o Téo. Depois, a Sofia. | .4
+Você contava histórias pra eles dormirem. Você sabia o nome de todas as bonecas. | .3
+E isso era verdade. Esse é o pedaço que assusta. | .4
+O amor era verdade. E o resto também. | .7
+Porque quando a casa dormia, você descia pro escritório. Acendia uma tela. E voltava a ser o outro. | 1.1
+# 9 a máquina do medo | escritório, tv, rua | revelador, cínico, ritmo de investigação
+O programa do Bento sabia do que cada pessoa tinha medo. Você só precisou dar um empurrão. | .4
+Primeiro, um boato: a água da cidade está contaminada. Não estava. | .3
+Em três dias, as prateleiras ficaram vazias. Em cinco, teve briga na rua. | .3
+No sexto dia, você apareceu na televisão. Calmo. Com água de graça pra todo mundo. | .4
+E a empresa que vendia os filtros também era sua. | .6
+Depois foi o remédio. Depois, a segurança. Depois, a eleição. | .3
+Era sempre igual. Você criava o medo de noite, e vendia o alívio de manhã. | .4
+Ninguém te obedecia. Era muito melhor. Eles te agradeciam. | .5
+Ministros pediam a sua opinião. Jornais publicavam o que você sugeria. Bilionários riam das suas piadas antes do final. | .4
+E você criou o Instituto Lúcia. Um hospital com o nome da sua mãe. | .4
+Na inauguração, você chorou de verdade. Só que já não sabia se era de verdade. | 1.1
+# 10 o menino | hospital | o coração do filme: lento, humano, devastador
+Até que chegou aquele inverno. | .3
+Um relatório na sua mesa dizia que a ala dos pobres dava prejuízo. Bastava uma assinatura pra fechar. | .4
+Você assinou sem ler até o fim. | .6
+Semanas depois, você passou por um corredor do seu próprio hospital. E parou. | .5
+Do lado da máquina de café, tinha uma cadeira. E na cadeira, tinha um menino. | .4
+Nove anos. Segurando a mão de uma mulher que tossia. | .7
+Ele olhou pra você. Puxou o seu paletó. E disse: moço, a minha mãe. | 1.0
+O mundo inteiro parou ali. | .4
+Aquela era a porta. Era só se abaixar. Era só dizer um nome, e ela seria salva em quatro minutos. | .5
+Você olhou pro menino. E olhou pro relógio. | .7
+E disse: espera a sua vez. | 1.5
+Foi nesse segundo que o doutor Ferraz venceu. | .4
+Não quando tirou a sua casa. Mas quando você virou ele. | 1.2
+# 11 renata | redação, estúdio | tenso, duelo, inteligente
+Só uma pessoa desconfiou. Uma jornalista chamada Renata. | .3
+Ela seguiu o dinheiro. Achou os filtros, os boatos, as datas. E achou o Bento, lavando pratos numa cidade do interior. | .4
+Quando ela te ligou, você não ameaçou. Você convidou pra um café. | .3
+Elogiou o trabalho dela. Perguntou da mãe doente. Ofereceu o melhor quarto do Instituto Lúcia. | .5
+Ela recusou. | .4
+Então, na manhã seguinte, o país inteiro acordou sabendo que a Renata inventava notícias. Era mentira. Mas estava em todo lugar. | .4
+Ela perdeu o emprego, os amigos, o nome. | .3
+E você foi à televisão pedir que as pessoas tivessem compaixão dela. | .5
+Aplaudiram de pé. | 1.1
+# 12 o teo | casa | íntimo, arrepiante, pai com medo
+Mas a verdade não entrou pela porta da frente. Ela entrou pela boca do seu filho. | .4
+O Téo tinha nove anos. Chegou da escola com um brinquedo que não era dele. | .3
+Você perguntou onde ele arrumou. E ele contou, tranquilo. | .3
+Quebrou o brinquedo de um colega escondido. Depois consolou o menino. E ganhou o outro de presente. | .5
+Você disse: filho, isso é errado. | .4
+Ele inclinou a cabeça. E sorriu. O seu sorriso. O do espelho. | .5
+E disse: mas, pai, eu fiz igual você. | 1.3
+Atrás da porta, a Clara ouviu tudo. | 1.0
+# 13 o papel volta | escritório, casa | desmoronar, silencioso, a dor dela
+Naquela madrugada, ela desceu até o escritório. Viu a tela acesa. Os boatos de amanhã, já escritos. | .4
+E achou, no fundo de uma gaveta, um papel velho. Assinado com a mão esquerda. | .5
+Quando você entrou, ela não gritou. | .3
+Ela disse: eu trabalhei naquele hospital. Eu vi aquela mulher morrer no corredor. Eu segurei o filho dela. | .6
+E perguntou: o que foi que fizeram com você? | .7
+Pela primeira vez em trinta anos, você não achou nenhum rosto pra usar. | .7
+De manhã, a casa estava em silêncio. As bonecas da Sofia tinham sumido da prateleira. | .5
+Na mesa, a Clara deixou só uma frase. Eles ainda podem ser bons. | 1.2
+# 14 a praça | praça, tv | grandioso, irônico, amargo
+Ela entregou tudo. Os papéis, os áudios, as datas. A Renata publicou. O Bento assinou embaixo. | .4
+E sabe o que aconteceu? | .5
+Ninguém acreditou. | .7
+Disseram que era inveja. Disseram que era montagem. Disseram que um homem que constrói hospitais não faz isso. | .4
+E hoje, quando a polícia te levou, dez mil pessoas saíram pra rua com velas acesas. Por você. | .5
+Porque a verdade é pior do que parece. Você não enganou a humanidade. | .4
+A humanidade precisava de você. | .5
+Precisava de alguém que dissesse do que ter medo. E em quem acreditar. Sem ter que pensar. | .4
+O vilão perfeito não é aquele que todo mundo odeia. É aquele que todo mundo agradece. | 1.2
+# 15 final | cela, casa velha | muito baixo, comovido, pausado; última pergunta olhando nos olhos
+Na cela, não tem espelho. | .5
+Você fecha os olhos, e volta praquela casa pequena. O teto pinga. O rádio toca. | .4
+Na porta, tem um menino de nove anos. | .4
+Você quer avisar ele. Quer pedir perdão. Quer dizer que dava pra ter sido diferente. | .5
+Mas ele olha pro seu terno. Olha pro seu sapato brilhando. E dá um passo pra trás. | .5
+E pergunta: o senhor veio buscar a nossa casa? | 1.8
+Do outro lado da cidade, num corredor de hospital, outro menino está sentado sozinho numa cadeira. | .4
+Ele tem nove anos. E ele também está fazendo uma conta. | .8
+Só que, desta vez, alguém se senta do lado dele. Uma mulher de jaleco. Ela segura a mão dele. E fica. | .8
+Às vezes, é só isso que separa um homem bom de um monstro. Alguém que fica. | .9
+Agora me diz aqui nos comentários: em que momento você teria parado? | .5
+E se você conhece alguém que ficou do seu lado quando ninguém ficou, manda esse vídeo pra essa pessoa. | 1.5
+# 16 a mesa dos ricos | festa, café | sedutor, inteligente, quase a ensinar um truque proibido
+Você aprendeu as regras da mesa deles. Qual talher usar. Quando calar. De quem rir. | .4
+Aprendeu que gente rica não tem medo de perder dinheiro. Tem medo de ficar sozinha. | .5
+Então você virou o amigo que atendia o telefone às três da manhã. | .3
+O filho do juiz bebia demais. Você levou ele pra casa, e não contou pra ninguém. | .3
+A filha do banqueiro chorava escondida. Você sentou do lado dela, e só ouviu. | .4
+Eles achavam que tinham encontrado um irmão. | .3
+Mas toda noite, no seu quarto, você abria um caderno preto. E anotava tudo. | .5
+Nomes. Dívidas. Segredos. | .4
+Você nunca ameaçou ninguém com aquele caderno. Nem precisou. Bastava perguntar, com carinho: e aquele assunto, já passou? | .5
+E as portas se abriam sozinhas. | 1.1
+# 17 o jantar | casa | quente e familiar, com um arrepio no fim
+Aos domingos, você cozinhava. A receita era da sua mãe. | .3
+A Sofia subia nos seus pés, e vocês dançavam pela sala. O Téo batia palma. A Clara filmava, rindo. | .4
+Quem olhasse pela janela, ia querer aquela vida. | .5
+Uma vez, no meio do jantar, o telefone tocou. Você pediu licença. Beijou a testa da sua filha. | .3
+No corredor, com a voz bem baixinha, você mandou demitir quatrocentas pessoas. Na semana do Natal. | .5
+Depois voltou, sentou, e perguntou: quem quer sobremesa? | .7
+A Clara olhou pra você um segundo a mais. | .4
+E você sorriu. O número quatro. O de marido cansado. | .6
+Ela acreditou. Todo mundo sempre acreditava. | 1.1
+# 18 seu antônio | rua, loja | humano, triste, denúncia contida
+Mas todo boato cai em cima de alguém. | .4
+Seu Antônio tinha uma mercearia há trinta anos. Vendia fiado. Sabia o nome de cada criança do bairro. | .3
+Um dia, o seu sistema escolheu um culpado pra história da água. Escolheu por acaso. Escolheu ele. | .5
+Quebraram a porta. Queimaram o balcão. E quem jogou a primeira pedra foi um cliente antigo. | .5
+Você viu tudo ao vivo, tomando café. | .5
+Seu Antônio ficou parado no meio da rua, olhando pras próprias mãos, sem entender. | .5
+Você conhecia aquele olhar. Era o olhar do seu pai. | .6
+Por três segundos, alguma coisa doeu. | .6
+E aí você mudou de canal. | 1.1
+# 19 o túmulo | cemitério | confissão, frio por fora, a rachar por dentro
+Naquele inverno, você foi visitar a sua mãe. Sozinho. Sem câmera nenhuma. | .5
+Limpou a neve da pedra com a mão. Ficou muito tempo em silêncio. | .5
+Você queria contar que tinha vencido. Que o doutor Ferraz morreu sem nada. Que tinha um hospital com o nome dela. | .5
+Mas a única coisa que saiu foi uma pergunta. | .4
+Mãe, a senhora ainda ia me reconhecer? | 1.0
+O vento não respondeu. | .5
+E você percebeu que estava treinando o rosto. De luto. Pra uma pedra. | 1.2

@@ -1,198 +1,186 @@
-# 0 abertura | sorteio,salao | grave e íntimo, como quem conta um segredo
-Três irmãos. Três pedras. Um capacete. | .5
-Um vai ficar com o céu. Outro, com o mar. | .3
-E um vai ficar com todos os mortos do mundo. Pra sempre. | .7
-Você enfia a mão primeiro? Não. Você é o mais velho dos três, e espera a sua vez. | .4
-Porque você acredita em regras. | .5
-Esse foi o seu primeiro erro. | .8
-O seu nome é Hades. Os homens têm tanto medo de você que nem dizem esse nome em voz alta. | .4
-Vão dizer que você é o vilão. Vão te confundir com o diabo. | .4
-Mas ninguém pergunta como foi que você chegou aqui embaixo. | .6
-Então hoje você vai contar. | .9
-# 1 a barriga | barriga | sussurrado, claustrofóbico
-A primeira coisa que você viu na vida foi o rosto do seu pai. | .4
-A segunda foi a boca dele abrindo. | .7
-Cronos era o rei dos titãs. E tinha ouvido uma profecia: um filho seu vai te derrubar. | .4
-Outro pai teria ficado com medo. O seu ficou com fome. | .7
-Ele engoliu você no dia em que nasceu. | .6
-Mas deus não morre. Nem mastigado, nem esquecido. Você caiu no escuro. E no escuro, cresceu. | .6
-Não tinha sol. Não tinha chão. Só o coração dele batendo por cima da sua cabeça, como um tambor. | .5
-Lá dentro estavam as suas irmãs. Héstia, que tentava te aquecer. Deméter, que chorava baixinho. Hera, que não perdoava. | .4
-Anos depois caiu mais um. Poseidon. Gritando. | .4
-Foi você quem segurou ele até parar de tremer. | .6
-Guarda isso. Porque um dia ele vai esquecer. | .9
-# 2 o irmão que escapou | barriga,gruta | tenso, depois luz
-Você esperou o sexto cair. Ele nunca caiu. | .5
-A sua mãe tinha cansado de perder filhos. Escondeu o último numa gruta, e deu ao marido uma pedra enrolada num pano. | .4
-Cronos engoliu a pedra. E nem percebeu a diferença. | .5
-O menino da gruta cresceu com leite, mel e céu aberto. Chamava Zeus. | .5
-Enquanto ele aprendia a correr, você aprendia a não enlouquecer. | .8
-Um dia, tudo tremeu. O seu pai tinha bebido alguma coisa. Um veneno. | .4
-E aquela garganta, que só sabia engolir, abriu ao contrário. | .5
-Você caiu de joelhos na pedra. E viu a luz pela primeira vez. | .6
-Doeu. | .7
-Na sua frente, um rapaz bonito, queimado de sol, estendeu a mão. E disse: eu salvei vocês. | .5
-Era verdade. E ele nunca mais deixou ninguém esquecer. | .9
-# 3 dez anos de guerra | guerra | épico, pesado
-Vieram dez anos de guerra. | .4
-De um lado, os titãs, do tamanho de montanhas. Do outro, seis irmãos que mal sabiam andar na luz. | .5
-Todo dia vocês subiam. Todo dia vocês caíam. | .4
-Até que Zeus teve uma ideia. Embaixo do mundo havia uma prisão. E na prisão havia monstros que odiavam Cronos mais do que vocês. | .5
-Alguém precisava descer. | .4
-Zeus olhou pro céu. Poseidon olhou pro chão. | .4
-Você já conhecia o escuro. Você foi. | .8
-Foi assim que você viu o Tártaro pela primeira vez. | .6
-# 4 o tártaro | tartaro | lento, assombrado
-Imagina um buraco tão fundo, que uma bigorna de bronze cairia nove dias e nove noites antes de bater no chão. | .6
-Muros de bronze. Três voltas de noite em redor, como um colar. | .5
-Não era fogo que te assustava. Era o silêncio entre um grito e outro. | .6
-Ali estavam os ciclopes, presos havia tanto tempo que já tinham esquecido o próprio nome. | .4
-Você quebrou a corrente do primeiro. Ele não fugiu. Ele perguntou: posso? | .6
-Você nunca esqueceu aquela pergunta. | .7
-Em troca da liberdade, eles fizeram três presentes. | .3
-Pra Zeus, o raio. Pra Poseidon, o tridente. | .4
-E pra você, um capacete. Quem usa, ninguém vê. | .6
-Repara bem. Um ganhou o poder de ser temido. Outro, o poder de destruir. | .3
-E você ganhou o poder de não estar lá. | .9
-# 5 a última noite | guerra | rápido, depois seco
-Na última noite, foi você quem ganhou a guerra. | .5
-Colocou o capacete. Atravessou o acampamento dos titãs, no meio de gigantes que te esmagariam com um dedo. | .4
-Entrou na tenda de Cronos. O seu pai estava dormindo. | .5
-Você podia ter feito qualquer coisa. Ficou parado, ouvindo aquele coração. O mesmo tambor. | .6
-E levou só a foice dele. | .6
-De manhã, sem a arma, o rei dos titãs era só um velho com medo. O raio fez o resto. | .5
-E quando os poetas contaram essa história, falaram do raio. | .5
-Do homem invisível, ninguém falou. | .4
-Porque ninguém viu. | 1.0
-# 6 o sorteio | sorteio | contido, com raiva por baixo
-Com a guerra ganha, sobrava o mundo pra dividir. | .4
-Você era o mais velho. Pela regra antiga, o céu era seu. | .5
-Mas Zeus sorriu e falou: vamos sortear. É mais justo. | .6
-Três pedras dentro de um capacete. Do seu capacete. | .6
-Poseidon tirou o mar. E riu. | .3
-Zeus tirou o céu. E nem pareceu surpreso. | .6
-Você abriu a mão. A sua pedra era preta. | .9
-Ninguém falou nada. Poseidon, aquele que você segurou no escuro, olhou pro outro lado. | .6
-Você podia ter gritado. Podia ter dito que aquilo foi combinado. Talvez tenha sido. Você nunca vai saber. | .5
-Mas você tinha uma coisa pior do que a raiva. Você tinha orgulho. | .5
-Você falou: um sorteio é um sorteio. | .5
-E começou a descer. | 1.0
-# 7 a descida | gruta,portao | solitário, passo a passo
-Ninguém te acompanhou até a entrada. | .5
-Era uma gruta comum. Daquelas em que um pastor se esconde da chuva. | .4
-A cada passo, a luz ficava menor. Primeiro uma porta. Depois uma janela. Depois uma estrela. | .5
-Depois, nada. | .8
-E você pensou: eu conheço este lugar. | .4
-Era igual à barriga do seu pai. | .7
-Você passou a vida inteira tentando sair do escuro. E agora o escuro tinha o seu nome na porta. | .8
-No fundo, dois portões de bronze. Você empurrou com as duas mãos. | .5
-Do outro lado, milhares de mortos viraram o rosto ao mesmo tempo. | .5
-Sem rei. Sem ordem. Sem ninguém. | .5
-Estavam esperando por você. | .9
-# 8 o reino | estige,portao,salao | firme, orgulho crescente
-Você podia ter deixado tudo virar ruína. Seria uma bela vingança. | .4
-Mas você era teimoso. | .5
-Se deram pra você o pior pedaço do mundo, então ele ia ser o único que funciona. | .5
-Você deu um barco ao velho Caronte. Uma moeda por alma. Pra rico e pra pobre, o mesmo preço. | .4
-Pôs um cão na porta. Três cabeças. Ele balança o rabo pra quem entra. E nunca deixa ninguém sair. | .5
-Chamou três juízes. E deu uma ordem: aqui não entra presente, não entra sobrenome, não entra choro de rei. | .5
-Lá em cima, Zeus mudava de ideia conforme o humor. Poseidon afundava navios por ciúme. | .4
-Aqui embaixo, a regra era a mesma pra todos. | .5
-Pela primeira vez, os homens tiveram um deus justo. | .4
-E foi justamente esse que eles odiaram. | .9
-# 9 a punição | tartaro | sombrio, confissão
-Mas embaixo do seu reino ainda estava aquele buraco. | .5
-E a chave agora era sua. | .5
-Foi lá que Zeus mandou trancar os titãs. Quem ficou de guarda do próprio pai? Você. | .7
-Toda noite você descia até a beira. E ouvia o tambor. | .6
-Depois vieram os outros. Tântalo, que serviu o próprio filho num banquete. Agora morre de sede, com água até o queixo. | .5
-Íxion, que traiu quem o recebeu em casa. Preso numa roda de fogo que não para. | .5
-Os homens dizem que você gosta disso. | .5
-Ninguém sabe que você conta as voltas da roda. Que você lembra o nome de cada um. | .5
-Porque alguém precisa lembrar. | .5
-O Tártaro não é a casa do diabo. É o lugar onde o mundo joga aquilo que não quer ver. | .5
-E jogaram você junto. | 1.0
-# 10 a cadeira vazia | olimpo,salao | amargo, baixo
-Uma vez por ano, chegava um convite do Olimpo. | .4
-Você subiu uma vez. Só uma. | .5
-Mármore. Música. Doze tronos em volta do fogo. | .5
-Você contou. Contou de novo. | .5
-Doze. Nenhum era o seu. | .8
-Zeus bateu no seu ombro. Falou: irmão, você anda tão pálido. Todo mundo riu. | .5
-Você largou a taça, sem beber. E desceu. | .4
-Mandaram chamar. Você não foi. Mandaram pedir desculpa. Você não abriu a porta. | .4
-Chamaram de rancor. Você chamava de dignidade. | .5
-Às vezes, é só o nome bonito que a gente dá pra solidão. | 1.0
-# 11 a flor | campo,gruta | luz, depois culpa
-Até que um dia você ouviu alguém rindo. | .5
-Lá em cima, num campo, uma moça colhia flores. Perséfone. Filha de Deméter. | .5
-Ela falava com as plantas. E você, que só ouvia choro, ficou parado, ouvindo. | .6
-Você podia ter batido na porta. Podia ter dito o seu nome. | .5
-Mas fez o que aprendeu com a sua família. Foi pedir a Zeus. | .5
-E Zeus falou: leva. Não contou pra mãe. E você também não perguntou pra ela. | .7
-A terra se abriu. O dia ficou escuro. E a risada virou grito. | .7
-Presta atenção, porque aqui ninguém vai te defender. | .5
-Foi isso que o seu pai fez com você. Tirou alguém da luz, e levou pro escuro, sem perguntar. | .6
-Nesse dia, você não foi injustiçado. Você foi o Cronos de alguém. | 1.1
-# 12 o inverno | campo,salao | frio, depois ternura contida
-Deméter procurou a filha por nove dias, com uma tocha em cada mão. | .5
-Quando soube a verdade, parou. E tudo parou com ela. | .4
-Nenhuma semente nasceu. A terra virou gelo. Foi o primeiro inverno do mundo. | .6
-Aqui embaixo, Perséfone não comia. Não falava. Sentava no chão, longe do trono. | .5
-Você mandou fazer um trono pra ela. Do mesmo tamanho do seu. | .4
-Ela olhou e disse: uma cadeira não é uma escolha. | .8
-Foi a primeira vez que alguém te venceu sem levantar a voz. | .6
-Então Hermes chegou com uma ordem. Ela vai voltar. | .4
-E você, o deus mais teimoso de todos, abriu o portão. | .6
-Mas antes, estendeu a mão. Com uma romã. | .6
-E você sabia. Quem come da comida dos mortos, volta. | .5
-Uns dizem que você enganou ela. Outros dizem que ela sabia muito bem o que estava comendo. | .4
-Seis sementes. Seis meses lá em cima. Seis meses aqui embaixo. | .5
-Na volta, ela não sentou no chão. Sentou no trono. E passou a mandar tanto quanto você. | 1.0
-# 13 os que tentaram | salao,gruta | contador de histórias, irônico e triste
-Depois dela, você aprendeu a ouvir. Nem sempre foi uma boa ideia. | .4
-Sísifo veio com uma mentira tão bem contada, que saiu daqui vivo. | .4
-Quando voltou, ganhou uma pedra e uma montanha. Ele empurra. A pedra cai. Ele empurra de novo. | .6
-E teve Orfeu. Um rapaz com uma lira, que desceu vivo pra buscar a mulher que amava. | .5
-Ele cantou. O cão deitou. A roda parou. | .5
-E você, que não chorava desde a barriga do seu pai, chorou. | .7
-Você falou: leva. Só não olha pra trás. | .6
-Ele andou o túnel inteiro. Via a luz. Faltava um passo. | .6
-E olhou. | 1.0
-Dizem que foi crueldade sua. Mas você só pediu uma coisa a ele. | .4
-Confiar no que não dava pra ver. | .5
-Logo você. O deus do capacete. | 1.0
-# 14 a cadeira do esquecimento | portao,salao | ironia fria, tensão
-Mas a visita mais atrevida veio de dois reis. Teseu e Pirítoo. | .4
-Um deles tinha decidido que merecia casar com uma filha de Zeus. E escolheu a sua mulher. | .6
-Atravessaram o rio. Passaram pelo cão. Entraram no seu salão de peito aberto, e pediram Perséfone. Na sua cara. | .6
-Todo mundo esperou pelo grito. | .4
-Você sorriu. Falou: vocês vieram de tão longe. Sentem. Comam alguma coisa. | .6
-Duas cadeiras de pedra. Eles sentaram. | .7
-E esqueceram. | .6
-Esqueceram a espada. Esqueceram o caminho de casa. Esqueceram pra que tinham vindo. A pedra subiu pelas pernas, devagar, como raiz. | .6
-Zeus teria usado um raio. Poseidon, uma onda. Você só ofereceu uma cadeira. | .6
-Anos depois, Hércules apareceu e arrancou Teseu dali. O outro ficou. | .5
-Perséfone perguntou: não vai soltar? Você pensou por muito tempo. E respondeu: ele ainda não lembrou de pedir desculpa. | .6
-Teimoso. Sempre teimoso. | 1.0
-# 15 a conta | olimpo,salao | revelação, crescente
-O tempo passou. E uma coisa estranha aconteceu. | .5
-Os templos de Zeus racharam. Os altares de Poseidon viraram pedra na praia. | .5
-Um por um, os reis que riam de você chegaram de barco, com uma moeda na boca. | .5
-Porque o sorteio tinha um detalhe, e nenhum dos seus irmãos percebeu. | .6
-O céu, os homens só olham. O mar, eles só atravessam. | .6
-Mas na sua casa, todo mundo vem morar. | .9
-Você não ficou com a pior parte do mundo. Você ficou com todas as pessoas que já existiram. | .8
-# 16 a pergunta | salao,gruta,sorteio | íntimo, quase parado
-E numa noite qualquer, chegou um velho. Sem nome, sem moeda. Morrendo de medo. | .5
-Ele perguntou: aqui é o inferno? | .6
-Você desceu do trono. Abaixou até ficar do tamanho dele. E estendeu a mão. | .6
-A mesma mão que segurou um menino tremendo, no escuro. | .6
-Você falou: não. Aqui é onde ninguém mais te esquece. | 1.0
-Então me diz uma coisa. | .4
-Se você abrisse a mão, e a sua pedra fosse a preta. | .5
-Você ia passar a vida inteira odiando quem tirou o céu? | .5
-Ou ia fazer do escuro um lugar onde alguém pudesse morar? | .8
-Escreve aqui embaixo: qual pedra a vida te deu? | .5
-E se você também já ficou com a parte que ninguém queria, se inscreve. | .4
-Aqui, todo lado de você tem um lugar. | 1.5
+# 0 abertura | grave e íntimo, como quem conta um segredo
+E se você fosse Hades? O mundo inteiro teria medo de dizer o seu nome. | .4 | 0.6
+Iam te chamar de vilão. Iam te confundir com o diabo. | .4 | 0.7
+Mas você nunca foi o diabo. Você era o irmão mais velho de Zeus. | .5 | 0.8 0.5
+Você passou a infância trancado no escuro. Desceu sozinho ao pior lugar do universo. E ganhou uma guerra pros seus irmãos. | .4 | 17.7 17.8@desceu 5.0@ganhou
+E no dia de dividir o mundo, eles ficaram com o céu e com o mar. | .3 | 0.1a 0.1b@mar
+Pra você, sobraram os mortos. | .7 | 0.2b 0.2a@sobraram
+Esta é a história de como o irmão mais fiel virou o rei do inferno. | .4 | 0.9
+E no final, eu quero que você me responda uma coisa: dos três irmãos, quem ficou com a melhor parte? | .9 | 0.0 0.4
+# 1 a barriga | sussurrado, claustrofóbico, de suspense
+O seu pai se chamava Cronos. Era o rei dos titãs, os gigantes que mandavam no mundo antes dos deuses. | .4 | 1.2
+Um dia, ele ouviu uma profecia: um dos seus filhos vai tomar o seu trono. | .5 | 1.3
+Então Cronos decidiu que nenhum filho ia crescer. Cada bebê que nascia, ele engolia. | .6 | 1.0 1.1@cada
+Primeiro, as suas três irmãs. Depois, você. | .6 | 1.4
+Mas deus não morre. Você caiu vivo na barriga do seu pai. E foi lá dentro que você cresceu. | .5 | 1.5
+Não tinha sol. Não tinha chão. Só o coração dele batendo em cima da sua cabeça, como um tambor. | .5 | 1.6
+As suas irmãs estavam lá. Héstia, que tentava te aquecer. Deméter, que chorava baixinho. Hera, que não perdoava. | .4 | 1.7a 1.7b@hestia 1.7c@demeter 1.7d@hera
+Anos depois, caiu mais um menino. Poseidon. Gritando de medo. | .4 | 1.8
+Você abraçou o seu irmão até ele parar de tremer. E fez uma promessa: quando a gente sair daqui, ninguém fica pra trás. | .7 | 1.9
+Guarda essa promessa. Ela vai custar caro. | .9 | 1.10
+# 2 o irmão que escapou | tenso, depois luminoso, com uma ponta de ironia
+Faltava cair o sexto filho. Você esperou. Ele nunca caiu. | .5 | 2.0
+Porque a sua mãe, Reia, não aguentava perder mais um. Ela escondeu o bebê numa gruta. E entregou ao marido uma pedra enrolada num pano. | .4 | 2.1a 2.1b@entregou
+Cronos engoliu a pedra. E nem percebeu a diferença. | .5 | 2.2
+O menino escondido se chamava Zeus. Ele cresceu livre, no sol, correndo no campo. | .4 | 2.3b 2.3a
+Enquanto ele aprendia a correr, você aprendia a não enlouquecer. | .7 | 2.4
+Quando ficou adulto, Zeus voltou pra buscar vocês. Botou um veneno na taça do pai. | .4 | 17.9 2.5b@botou
+Lá dentro, tudo tremeu. E a garganta que te engoliu abriu ao contrário. | .5 | 2.5a 2.6@garganta
+Você caiu de joelhos na pedra. Viu a luz pela primeira vez na vida. E doeu. | .6 | 2.7a 2.7b@viu 2.8@doeu
+Na sua frente, um rapaz queimado de sol estendeu a mão e falou: eu sou o seu irmão. Eu salvei vocês. | .5 | 2.9a 2.9b@eu
+Era verdade. E ele nunca mais deixou ninguém esquecer. | .8 | 2.10
+# 3 dez anos de guerra | épico, pesado, depois contido
+Cronos não aceitou perder os filhos, nem o trono. E começou uma guerra que durou dez anos. | .4 | 3.0
+De um lado, os titãs, do tamanho de montanhas. Do outro, seis irmãos que mal sabiam andar na luz. | .5 | 3.1a 3.1b@outro
+Todo dia vocês atacavam. Todo dia vocês perdiam. | .4 | 3.2a 3.2b@todo
+Até que Zeus descobriu um segredo. Embaixo do mundo existia uma prisão, chamada Tártaro. E lá estavam presos os ciclopes, os melhores ferreiros que já existiram. | .4 | 3.3a 17.10@embaixo 3.3b@la
+Se alguém soltasse os ciclopes, eles podiam fabricar armas capazes de ferir um titã. | .5 | 17.0
+Mas alguém precisava descer até lá. | .4 | 3.4
+Zeus olhou pro céu. Poseidon olhou pro chão. | .4 | 3.5a 3.5b@poseidon
+E você pensou: eu já conheço o escuro. Deixa que eu vou. | .8 | 3.6a 3.6b@deixa
+# 4 o tártaro | lento, assombrado
+Foi assim que você viu o Tártaro pela primeira vez. | .5 | 3.7
+Um buraco tão fundo, que se você soltasse uma bigorna lá em cima, ela ia cair nove dias e nove noites antes de bater no chão. | .6 | 4.0
+Muros de bronze. Uma noite que nunca acaba. E gritos que vêm de muito longe. | .5 | 4.1 4.2a@gritos
+Lá no fundo estavam os ciclopes, acorrentados havia tanto tempo, que já tinham esquecido o próprio nome. | .4 | 4.3
+Você quebrou a corrente do primeiro. Ele não correu. Ele olhou pra você, e perguntou: eu posso sair? | .6 | 4.4a 4.4b@olhou
+Você nunca mais esqueceu aquela pergunta. Porque um dia, ela também foi a sua. | .7 | 4.5
+Pra agradecer, os ciclopes fizeram três presentes. | .3 | 4.6
+Pra Zeus, o raio. Pra Poseidon, o tridente. | .4 | 4.7a 4.7b@poseidon
+E pra você, um capacete. Quem coloca, fica invisível. | .6 | 4.8a 4.8b@quem
+Os seus irmãos ganharam o poder de serem temidos. E você ganhou o poder de desaparecer. | .8 | 4.9a 4.9b@temidos 4.10@voce
+# 5 a última noite | tenso, quase sussurrado, depois seco
+Agora vocês tinham armas. Mas Cronos tinha uma foice que cortava até deus. Enquanto ela estivesse na mão dele, ninguém vencia. | .5 | 4.9a 17.1@cronos
+Na última noite, você colocou o capacete e atravessou o acampamento dos titãs. Sozinho. Invisível. No meio de gigantes que te esmagariam com um dedo. | .4 | 5.1a 5.1b@atravessou 5.1c@invisivel
+Entrou na tenda do seu pai. Ele estava dormindo. | .5 | 5.2a 5.2b@ele
+Você podia ter se vingado ali mesmo. Mas ficou parado, ouvindo aquele coração. O mesmo tambor da sua infância. | .6 | 5.3a 5.3b@ouvindo 5.3c@mesmo
+Você pegou a foice. E foi embora sem fazer barulho. | .6 | 5.4
+De manhã, Cronos procurou a arma, e não achou. Sem ela, o rei dos titãs era só um velho com medo. O raio de Zeus fez o resto. | .5 | 5.5a 5.5b@raio
+A guerra acabou. E os poetas cantaram a vitória de Zeus, o dono do raio. | .5 | 5.6
+De você, ninguém falou nada. Afinal, ninguém tinha visto. | .9 | 5.7 5.8@afinal
+# 6 o sorteio | contido, com raiva por baixo
+Os três irmãos agora eram donos de tudo. Só faltava dividir o mundo. | .4 | 6.0
+Existiam três reinos. O céu. O mar. E o mundo dos mortos, que ninguém queria. | .5 | 17.2a 17.2b@ceu 17.2c@mar 17.2d@mundo
+Você era o mais velho. Pela tradição, escolhia primeiro. | .5 | 6.1
+Mas Zeus sorriu e falou: vamos sortear. É mais justo. | .5 | 6.2a 6.2b@vamos
+Pediu o seu capacete emprestado, e colocou três pedras dentro. A branca era o céu. A azul, o mar. A preta, os mortos. | .6 | 6.3b 6.3a@colocou
+Poseidon tirou a azul. E riu, aliviado. | .3 | 6.4
+Zeus tirou a branca. E nem pareceu surpreso. | .6 | 6.5
+Só sobrava uma. Você abriu a mão. | .9 | 0.3b 6.6@voce
+Você olhou pro Poseidon, o menino que você abraçou no escuro. Ele olhou pro outro lado. | .6 | 6.7a 6.7b@ele
+Talvez o sorteio tenha sido roubado. Talvez não. Você nunca vai saber. | .5 | 6.8c 6.8b@nao
+Você podia ter gritado. Podia ter pedido ajuda. Mas você era teimoso, e tinha orgulho. | .5 | 6.8a 6.9@mas
+Falou só uma frase: um sorteio é um sorteio. E começou a descer. | .9 | 6.10 6.11@comecou
+# 7 a descida | solitário, passo a passo
+Ninguém te acompanhou. Ninguém se despediu. | .5 | 7.0
+A entrada era uma gruta comum, dessas em que um pastor se esconde da chuva. | .4 | 7.1
+A cada passo, a luz lá atrás ficava menor. Primeiro, do tamanho de uma porta. Depois, de uma janela. Depois, de uma estrela. | .5 | 7.2a 7.2b@janela 7.2c@estrela
+Depois, sumiu. | .7 | 7.3
+E você reconheceu aquele escuro. Era igual à barriga do seu pai. | .6 | 7.4 7.5@era
+Você prometeu que ninguém ia ficar pra trás. E quem ficou pra trás foi você. | .8 | 1.9 7.6b@quem
+No fundo da gruta, dois portões de bronze. Você empurrou com as duas mãos. | .5 | 7.7
+Do outro lado, milhares de mortos viraram o rosto ao mesmo tempo. | .5 | 7.8
+Eles andavam perdidos. Sem rei, sem ordem, sem ninguém que soubesse o nome deles. | .5 | 7.9
+E olharam pra você como aquele ciclope tinha olhado. Esperando. | .9 | 7.10
+# 8 o reino | firme, orgulho a crescer
+Você podia ter deixado tudo virar ruína, só pra se vingar dos seus irmãos. | .4 | 8.0
+Mas você era teimoso. Se te deram o pior reino do mundo, então ele ia ser o mais bem cuidado de todos. | .5 | 8.1 8.2@se
+Você deu um barco ao velho Caronte, pra levar os mortos pelo rio. Uma moeda por pessoa. Pra rico e pra pobre, o mesmo preço. | .4 | 8.3a 8.3b@moeda 8.3c@rico
+Botou o Cérbero na porta, um cão de três cabeças. Ele abana o rabo pra quem entra. E não deixa ninguém sair. | .5 | 8.4a 8.4b@ele 8.4c@nao
+E chamou três juízes, pra decidir o destino de cada um. Aqui não vale presente, não vale sobrenome, não vale choro de rei. | .5 | 8.5a 8.5b@aqui 8.5c@sobrenome
+Lá em cima, Zeus mudava de ideia conforme o humor. Poseidon afundava navios por ciúme. | .4 | 8.6a 8.6b@poseidon
+Aqui embaixo, a regra era a mesma pra todo mundo. | .5 | 8.7
+Pela primeira vez, os homens tinham um deus justo. | .4 | 8.8
+E foi justamente desse que eles tiveram medo. Porque ninguém gosta de lembrar que vai morrer. | .8 | 8.9
+# 9 a punição | sombrio, em tom de confissão
+Mas o seu reino tinha um porão. O Tártaro. | .5 | 9.0
+Zeus transformou aquele buraco em castigo. E entregou a chave pra você. | .5 | 9.1
+Os primeiros presos foram os titãs. E assim, você virou o carcereiro do próprio pai. | .6 | 9.2a 9.2b@assim
+Toda noite você descia até a beira, e ouvia o coração dele, lá no fundo. O mesmo tambor. | .6 | 9.3a 9.3b@ouvia
+Depois vieram os homens que os deuses queriam castigar. Tântalo, que matou o próprio filho e serviu num banquete. Agora ele morre de sede, com água até o queixo. | .5 | 17.3 9.4a@tantalo 9.4b@agora
+Íxion, que traiu quem deu casa a ele. Ficou preso numa roda de fogo que nunca para. | .5 | 9.5
+Lá em cima, diziam que você gostava daquilo. | .5 | 9.6
+Ninguém sabia que você descia pra contar as voltas da roda. Que você decorou o nome de cada preso. | .5 | 9.7a 9.7b@decorou
+Porque você sabe o que é ser engolido, e esquecido. | .6 | 9.8
+O Tártaro não era a sua maldade. Era o trabalho sujo que os seus irmãos deixaram pra você. E sem perceber, você também ficou preso lá. | .9 | 9.9a 9.9b@era 9.10@sem
+# 10 a cadeira vazia | amargo, baixo
+Os anos passaram. E um dia, chegou um convite do Olimpo, a casa dos deuses. | .5 | 10.0
+Você pensou: finalmente, lembraram de mim. E subiu. | .5 | 10.1
+Mármore. Música. Doze tronos em volta do fogo, um pra cada deus importante. | .5 | 10.2
+Você procurou o seu. Contou uma vez. Contou de novo. | .5 | 10.3
+Doze tronos. Nenhum era seu. | .7 | 10.4a 10.4b@nenhum
+Zeus bateu no seu ombro e brincou: irmão, como você está pálido! Todo mundo riu. Até o Poseidon. | .5 | 10.5a 10.5b@todo
+Você largou a taça sem beber. E desceu. | .4 | 10.6a 10.6b@desceu
+Depois disso, eles chamaram, e você não foi. Pediram desculpa, e você não abriu a porta. | .4 | 10.7a 10.7b@pediram
+Os deuses chamavam aquilo de rancor. Você chamava de dignidade. | .5 | 10.8
+Mas a verdade é que você estava sozinho. E a solidão faz a gente cometer erros. | .9 | 10.9
+# 11 a flor | luminoso, depois grave e cheio de culpa
+O seu maior erro começou com uma risada. | .5 | 11.0
+Lá em cima, num campo, uma moça colhia flores. Era Perséfone, a filha de Deméter. | .5 | 11.1a 11.1b@era
+Ela ria, e falava com as plantas. E você, que só ouvia choro, ficou parado, ouvindo. | .6 | 11.2a 11.2b@voce
+Você se apaixonou. E podia ter feito o certo: chegar perto, e dizer o seu nome. | .5 | 11.3
+Mas você fez do jeito da sua família. Foi pedir ao pai dela. E o pai dela era Zeus. | .5 | 11.4
+Zeus falou: pode levar. Não avisou a mãe. E você não perguntou pra ela. | .7 | 11.5a 11.5b@avisou 11.5c@voce
+Então a terra se abriu. E você agarrou Perséfone pelo braço, e levou pra baixo. | .7 | 11.6a 11.6b@agarrou
+Agora presta atenção, porque aqui ninguém vai te defender. | .5 | 11.7
+O seu pai tirou você da luz, e te trancou no escuro, sem perguntar. E você acabou de fazer a mesma coisa com ela. | .6 | 11.8a 11.8b@acabou
+Nesse dia, você não foi a vítima. Você foi o Cronos de alguém. | 1.0 | 11.9a 11.9b@cronos
+# 12 o inverno | frio, depois ternura contida
+Deméter procurou a filha por nove dias, com uma tocha em cada mão. | .5 | 12.0
+Ela era a deusa das colheitas. Quando descobriu a verdade, ela parou. E a terra parou com ela. | .4 | 12.1
+Nenhuma semente nasceu. Tudo virou gelo. Foi o primeiro inverno do mundo. | .6 | 12.2a 12.2b@tudo
+Aqui embaixo, Perséfone não comia. Não falava. Sentava no chão, longe do seu trono. | .5 | 12.3
+Pra agradar, você mandou fazer um trono pra ela, do mesmo tamanho do seu. | .4 | 12.4
+Ela olhou, e falou: de que adianta um trono, se eu não posso sair? | .8 | 12.5
+E você lembrou do ciclope. Era a mesma pergunta. Só que agora, a corrente era você. | .8 | 12.6 4.4b@mesma 17.11@corrente
+Lá em cima, os homens morriam de fome. Então Zeus mandou Hermes, o mensageiro, com uma ordem: devolve a moça. | .5 | 12.2b 12.7@entao
+Você era o deus mais teimoso que já existiu. Podia ter dito não. Mas abriu o portão. | .6 | 12.8
+E antes de ela ir, estendeu a mão, com uma romã. E contou a verdade: quem come a comida dos mortos, um dia volta. | .5 | 12.9a 12.9b@roma 12.10@contou
+Uns dizem que você enganou ela. Mas ela olhou nos seus olhos. E comeu seis sementes. | .5 | 12.11 12.12a@seis
+Seis sementes, seis meses. Metade do ano com a mãe. A outra metade, com você. | .5 | 12.12b 12.12c@outra
+E quando ela voltou, não sentou no chão. Sentou no trono. Porque dessa vez, foi ela quem escolheu. | 1.0 | 12.13a 12.13b@porque
+# 13 Orfeu | contador de histórias, terno e triste
+Perséfone mudou o reino. E mudou você. Com ela, você aprendeu a ouvir. | .4 | 13.0
+Por isso, quando um rapaz vivo apareceu no mundo dos mortos, você não expulsou ele. | .4 | 13.3
+Ele se chamava Orfeu. A mulher dele, Eurídice, tinha morrido no dia do casamento. E ele veio pedir ela de volta. | .5 | 13.4a 17.5@mulher 17.12@veio
+Ele cantou. O cão de três cabeças deitou. No Tártaro, a roda de fogo parou. | .5 | 17.13 13.4b@cao 13.4c@tartaro
+E você, que não chorava desde a barriga do seu pai, chorou. | .7 | 13.5
+Porque metade do ano, a cadeira do seu lado também ficava vazia. | .6 | 17.6
+Então você falou: pode levar ela. Mas não olha pra trás, até chegar na luz. | .6 | 13.6
+Ele andou o túnel inteiro. Já via a saída. Faltava um passo. | .6 | 13.7a 13.7b@ja
+E ele olhou. | .9 | 13.8
+Ela voltou pro escuro. E disseram que foi crueldade sua. | .4 | 13.9
+Mas você só pediu que ele confiasse no que não dava pra ver. E ninguém entende mais disso, do que o deus do capacete. | 1.0 | 13.10 13.11@ninguem
+# 14 a cadeira do esquecimento | ironia fria, tensão
+Mas nem todo mundo descia por amor. Um dia, chegaram dois reis. Teseu e Pirítoo. | .4 | 14.0
+Pirítoo tinha decidido que merecia casar com uma filha de Zeus. E escolheu justo Perséfone. A sua mulher. | .6 | 14.1a 14.1b@escolheu
+Entraram no seu salão de peito aberto, e pediram ela, na sua cara. | .6 | 14.2a 14.2b@pediram 14.2c@cara
+Todo mundo esperou você explodir. | .4 | 14.3
+Você sorriu, e falou: vocês vieram de tão longe. Sentem. Comam alguma coisa. | .6 | 14.4a 14.4b@sentem
+Eram duas cadeiras de pedra. Eles sentaram. | .6 | 14.5
+Só que eram as cadeiras do esquecimento. | .6 | 14.6
+Eles esqueceram a espada. Esqueceram o caminho de casa. Esqueceram o que tinham vindo fazer. E a pedra foi subindo pelas pernas, devagar, como raiz. | .6 | 14.7a 14.7b@pedra
+Zeus teria usado um raio. Poseidon, uma onda. Você só ofereceu uma cadeira. | .6 | 14.8a 14.8b@poseidon 14.8c@voce
+Anos depois, Hércules desceu, e arrancou Teseu dali. Pirítoo ficou. | .5 | 14.9a 14.9b@piritoo
+Perséfone perguntou: você não vai soltar ele nunca? E você respondeu: quando ele pedir desculpa. | .6 | 14.10a 14.10b@respondeu
+Teimoso. Até o fim. | 1.0 | 14.11
+# 15 a conta | revelação, a crescer
+E o tempo passou. Muito tempo. | .5 | 15.0
+Os homens pararam de rezar. Os templos de Zeus racharam. Os altares de Poseidon viraram ruína na praia. | .5 | 15.1a 15.1b@poseidon
+E um por um, os reis que riam de você chegaram aqui, de barco. | .5 | 15.2
+Foi aí que você entendeu uma coisa sobre aquele sorteio. | .6 | 15.3
+O céu, as pessoas só olham. O mar, elas só atravessam. | .6 | 15.4a 15.4b@mar
+Mas na sua casa, todo mundo vem morar. | .8 | 15.5
+Zeus ficou com um céu vazio. Poseidon ficou com a água. E você ficou com todas as pessoas que já existiram. | 1.0 | 17.14 17.15@poseidon 15.6@voce
+# 16 a promessa | íntimo, quase parado, emocionado
+E numa noite qualquer, chegou um velho. Sem nome, sem moeda, morrendo de medo. | .5 | 16.0a 16.0b@sem
+Ele perguntou: aqui é o inferno? | .6 | 16.1
+Você desceu do trono. Abaixou até ficar do tamanho dele. E estendeu a mão. | .6 | 16.2a 16.2b@abaixou
+A mesma mão que segurou um menino, tremendo, dentro da barriga do seu pai. | .6 | 16.3
+E falou: não. Aqui, ninguém fica pra trás. | 1.1 | 16.4
+Você cumpriu a promessa. | .9 | 16.5
+Agora me responde. Se você abrisse a mão, e a sua pedra fosse a preta... | .5 | 16.6
+Você ia passar a vida inteira com raiva de quem ficou com o céu? | .5 | 16.7
+Ou ia fazer do escuro um lugar onde alguém pudesse morar? | .8 | 16.8
+Escreve aqui embaixo: dos três irmãos, quem ficou com a melhor parte? | .5 | 16.9
+E se inscreve. Porque aqui, todo lado de você tem um lugar. | 1.5 | 16.10 16.11

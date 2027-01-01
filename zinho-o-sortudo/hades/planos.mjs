@@ -11,7 +11,7 @@ const elmoAltar={n:'elmo',y:.94,s:1.05},pedrasAltar={n:'sorte',x:0,y:1.0,z:0,s:1
 const almas=(n,f)=>Array.from({length:n},(_,i)=>u('alma'+i%10+(i>9?'_b'+i:''),f(i)));
 const TR=(o={})=>H({a:'sit_chair_idle_neutral_01',senta:'hades',mao:'',...o}),RT=(o={})=>RA({a:'sit_chair_idle_neutral_01',senta:'rainha',...o});
 const gig=(n,x,z,f,o={})=>u(n,{x,z,f,e:'raiva',...o});
-export const PARTES=[
+export const BIB=[
 // 0 abertura
 [[PL('sorteio','close',[],{cam:[0,2.1,1.7],cam2:[0,1.75,1.15],alvo:[0,1.0,0],fov:34,obj:[elmoAltar,pedrasAltar],w:1.2}),PL('sorteio','corpo',tres(),{em:['hadesj','zeusjovem'],lado:12,mv:'out'})],
  [PL('sorteio','medio',Z({x:-1.05,z:-.35,f:72,o:[0,9,-6],ik:[r('R',[-.5,1.72,.25])],e:'sorriso'}),{az:-10}),PL('sorteio','medio',PJ({x:1.05,z:-.35,f:-72,e:'sorriso',o:'cam'}),{az:20})],
@@ -209,11 +209,35 @@ export const PARTES=[
  [PL('salao','corpo',[H({x:-.45,z:0,f:10,e:'sorrisinho'}),RA({x:.45,z:0,f:-10,e:'sorriso'})],{aza:0,mv:'out'})],
  [PL('salao','close',H({x:0,z:2,f:0,mao:{n:'pedrapreta'},punho:.25,ik:[r('R',[-.1,1.36,.44],.2,.8)],o:'cam',e:'neutro'}),{az:0,H:1.15})],
  [PL('salao','medio',TR({o:'cam',e:'sorrisinho'}),{az:-10})],
- [PL('salao','largo',[TR({o:'cam'}),RT({o:'cam'})],{aza:0,mv:'out',amp:1.6,alt:.12,H:.58,g:1.5,fecha:1.4})]]];
-export function guiao(){const P=[];for(let l of fs.readFileSync(AQ+'/roteiro.txt','utf8').split('\n')){l=l.trim();if(!l)continue;if(l[0]=='#')P.push([]);else{const i=l.lastIndexOf('|');P.at(-1).push([l.slice(0,i).trim(),+l.slice(i+1)])}}return P}
+ [PL('salao','largo',[TR({o:'cam'}),RT({o:'cam'})],{aza:0,mv:'out',amp:1.6,alt:.12,H:.58,g:1.5,fecha:1.4})]],
+// 17 planos novos da segunda versão
+[[PL('tartaro','medio',u('ciclope',{x:0,z:1,f:0,e:'neutro',mao:'martelo',punho:1,ik:[r('R',[-.3,1.35,.35])],o:'cam'}),{az:14,alt:-.1})],
+ [PL('guerra','medio',u('cronos',{x:0,z:-6,f:0,e:'raiva',mao:{n:'foice',d:[-.2,1,.1]},punho:1,ik:[r('R',[-.34,1.25,.3])],o:[0,1,4]}),{az:-16,alt:-.15})],
+ [PL('sorteio','geral',[],{cam:[0,1.5,2],cam2:[0,1.9,2],alvo:[0,1.7,-8],alvo2:[0,5,-8],fov:50,w:1}),PL('olimpo','geral',[],{cam:[0,1.8,9.5],cam2:[0,2.1,8.4],alvo:[0,2.5,-3],fov:50,w:.6}),PL('estige','geral',[],{cam:[3,1.6,5],cam2:[1.5,1.6,5],alvo:[0,.6,-4],fov:46,w:.6}),PL('portao','geral',almas(9,i=>({x:-2.2+(i%5)*1.1,z:-4-(i/5|0)*1.5,f:0,e:'triste'})),{aza:0,alt:.25,porta:[[0,1]],w:1.3})],
+ [PL('tartaro','corpo',[u('alma3',{x:-.9,z:0,f:20,a:'crouch_idle',e:'choro'}),u('alma6',{x:.3,z:-.5,f:-5,e:'medo',cab:[20,0]}),u('alma8',{x:1.4,z:0,f:-25,e:'triste',cab:[24,0]})],{aza:0,mv:'lado',w:.8})],
+ [],
+ [PL('portao','medio',u('euridice',{x:0,z:-3,f:0,e:'triste',cab:[10,0]}),{az:12,porta:[[0,1]]})],
+ [PL('salao','corpo',TR({e:'triste',cab:[[0,0,0],[1.4,8,30]]}),{aza:0,mv:'out',H:1.15})],
+ [PL('barriga','corpo',J({x:0,z:0,f:0,a:'crouch_idle',e:'medo',o:[0,4,2]}),{az:-20})],
+ [PL('tartaro','largo',J({x:0,z:2.4,f:180}),{az:175,alt:.25,H:.8})],
+ [PL('campo','medio',Z({x:0,z:2,f:10,e:'duro',o:[2,2,8]}),{az:18,w:.9})],
+ [PL('tartaro','geral',[],{cam:[2.4,4.8,-2.2],cam2:[1.2,4.2,-4.2],alvo:[-.5,-14,-9.5],alvo2:[0,-25,-9.5],fov:60,w:.8})],
+ [PL('salao','rosto',H({x:0,z:-3.4,f:0,e:'triste',o:'cam',cab:[8,0]}),{az:10})],
+ [PL('salao','medio',u('orfeu',{x:0,z:-2.4,f:180,e:'triste',fala:[.2,3],mao:{n:'lira',l:'L',d:[0,1,0]},punho:.7,ik:[r('L',[.16,1.25,.3])]}),{az:18})],
+ [PL('salao','corpo',u('orfeu',{x:0,z:-2.4,f:180,e:'triste',fala:[0],mao:{n:'lira',l:'L',d:[0,1,0]},punho:.7,ik:[r('L',[.16,1.25,.3]),r('R',[[0,.0,1.3,.32],[.4,.1,1.24,.34],[.8,0,1.3,.32],[1.2,.1,1.24,.34],[1.6,0,1.3,.32]],0,.4)]}),{az:-12,w:.6})],
+ [PL('olimpo','geral',[],{cam:[-3.6,1.8,2.4],cam2:[-1.6,1.8,3],alvo:[-3,1,-4.6],alvo2:[3,1,-4.6],fov:42,luz:{sol:1.3,corSol:'#b8c0d8',amb:.5},w:.7})],
+ [PL('estige','geral',PO({x:0,z:5.2,f:180,e:'triste',mao:'tridente',punho:1,ik:[r('R',[-.34,1.2,.28])]}),{az:-165,w:.7})]]];
+// cada frase do guião diz que planos da biblioteca usa ("4.4" = a linha toda, "4.4b" = só o segundo plano)
+// "4.4b@olhou" começa quando a voz diz "olhou"
+const busca=q=>{const[,p,l,x,an]=q.match(/^(\d+)\.(\d+)([a-e]?)(?:@(\w+))?$/),L=BIB[p][l];const r=x?[L?.['abcde'.indexOf(x)]]:L;if(!r?.length||!r[0])throw Error('falta plano '+q);return r.map((s,i)=>i||!an?s:{...s,an})};
+const nz=s=>s.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toLowerCase();
+export const PARTES=guiao().map(P=>P.map(l=>l[2].split(/\s+/).flatMap(busca)));
+export function guiao(){const P=[];for(let l of fs.readFileSync(AQ+'/roteiro.txt','utf8').split('\n')){l=l.trim();if(!l)continue;if(l[0]=='#')P.push([]);else{const c=l.split('|').map(x=>x.trim());P.at(-1).push([c[0],+c[1],c[2]])}}return P}
 export const TEMPO=()=>JSON.parse(fs.readFileSync(AQ+'/../build/hades/tempo.json'));
-export function planos(T=TEMPO()){const S=[];let k=0;PARTES.forEach((P,i)=>P.forEach((L,j)=>{const a=T.l[k],b=T.l[k+1],ini=k?a.a-.12:0,fim=b?b.a-.12:T.total,w=L.map(s=>s.w||1),t=w.reduce((x,y)=>x+y,0);let c=ini;L.forEach((s,q)=>{let f=q==L.length-1?fim:c+(fim-ini)*w[q]/t;
-  // corte encostado ao início de uma palavra
-  if(q<L.length-1){let m=9;let g=f;a.w.forEach((x,i)=>{const an=i?a.w[i-1][0]:'',d=Math.abs(x[1]-.08-f)-(/[.?!]$/.test(an)?1.9:/[,;:]$/.test(an)?.7:0);if(d<m&&x[1]-c>.7&&fim-x[1]>.6){m=d;g=x[1]-.08}});f=g}
-  const x=JSON.parse(JSON.stringify(s));x.ini=Math.round(c*24)/24;x.dur=Math.round(f*24)/24-x.ini;x.id=S.length;x.ref=i+'.'+j+(L.length>1?'abcde'[q]:'');if(j==0&&q==0)x.abre=.45;if(j==P.length-1&&q==L.length-1&&!x.fecha)x.fecha=.5;S.push(x);c=f});k++}));return S}
+export function planos(T=TEMPO()){const S=[];let k=0;PARTES.forEach((P,i)=>P.forEach((L,j)=>{const a=T.l[k],b=T.l[k+1],ini=k?a.a-.12:0,fim=b?b.a-.12:T.total,C=[ini];let wi=0;
+  // início de cada plano: preso à palavra pedida; os outros repartem o tempo que sobra e encostam ao início de uma palavra
+  L.forEach((s,q)=>{if(!q)return;if(s.an){const n=a.w.findIndex((x,y)=>y>=wi&&nz(x[0])==s.an);if(n<0)throw Error(`palavra ${s.an} não está em: ${a.t}`);wi=n+1;C[q]=Math.min(a.w[n][1]-.12,fim-.8)}});
+  for(let q=1;q<L.length;q++)if(C[q]===undefined){let e=q;while(e<L.length&&C[e]===undefined)e++;const f0=e<L.length?C[e]:fim,G=L.slice(q-1,e).map(s=>s.w||1),t=G.reduce((x,y)=>x+y,0);let f=C[q-1]+(f0-C[q-1])*G[0]/t,m=9,g=f;a.w.forEach((x,y)=>{const an=y?a.w[y-1][0]:'',d=Math.abs(x[1]-.08-f)-(/[.?!]$/.test(an)?1.9:/[,;:]$/.test(an)?.7:0);if(d<m&&x[1]-C[q-1]>.7&&f0-x[1]>.6){m=d;g=x[1]-.08}});C[q]=g}
+  for(let q=1;q<L.length;q++)if(C[q]-C[q-1]<.7)C[q]=C[q-1]+.7;
+  L.forEach((s,q)=>{const c=C[q],f=q==L.length-1?fim:C[q+1],x=JSON.parse(JSON.stringify(s));delete x.an;x.ini=Math.round(c*24)/24;x.dur=Math.round(f*24)/24-x.ini;if(x.dur<.6)console.error('curto',i+'.'+j,q,x.dur);x.id=S.length;x.ref=i+'.'+j+(L.length>1?'abcde'[q]:'');if(j==0&&q==0)x.abre=.45;if(j==P.length-1&&q==L.length-1&&!x.fecha)x.fecha=.5;S.push(x)});k++}));return S}
 if(process.argv[1]?.endsWith('planos.mjs')){const G=guiao();G.forEach((g,i)=>console.log(i,g.length,PARTES[i]?.length,g.length==PARTES[i]?.length?'':'<<<<'));console.log(PARTES.flat(2).length,'planos')}

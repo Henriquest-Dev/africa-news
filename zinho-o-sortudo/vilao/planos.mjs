@@ -147,12 +147,12 @@ S('6.10','passou',exp([g('bento',-.25,2.5,50,'triste','choro',{o:'jovem',fala:1,
 S('6.11',0,exp([g('bento',-.16,2.5,75,'triste','choro',{o:'jovem',curva:10}),g('jovem',.2,2.5,-75,'triste','choro',{o:'bento',lagrima:1})],{q:'medio'}));
 S('6.12',0,exp([g('jovem',0,2.4,0,'idle','choro',{o:'cam',lagrima:1,e2:'duro',te:1.3})],{q:'rosto',mv:'in',tom:'noite',fecha:.9}));
 // ============ 7 Ferraz
-S('7.0',0,{c:'avenida',y:96,tom:'noite',p:[g('voce',0,3.4,0,'anda','duro',{o:'cam',ate:1.3})],q:'geral',abre:.6});
+S('7.0',0,{c:'avenida',y:76,tom:'noite',p:[g('voce',0,3.4,0,'anda','duro',{o:'cam',ate:1.3})],q:'geral',abre:.6});
 S('7.1',0,fest([g('voce',0,2.5,0,'idle','duro',{o:'cam'})],{q:'medio'}));
 S('7.1','porta',fest([g('voce',-.35,2.6,40,'relax','sorriso',{o:'senhora'}),g('senhora',.4,2.6,-40,'riso','sorriso',{o:'voce'}),g('ministro',1.3,3.4,-45,'ouve','sorriso',{o:'voce'})],{q:'meio',em:['voce','senhora']}));
 S('7.2',0,fest([g('voce',-.35,2.6,40,'relax','sorriso',{o:'ministro',fala:1}),g('ministro',.4,2.6,-40,'ouve','sorriso',{o:'voce'})],{q:'close',em:['voce'],az:18}));
 S('7.2','levantou',fest([g('voce',0,2.4,0,'bebe','sorriso',{o:'cam',mao:'copo'})],{q:'medio',mv:'in'}));
-S('7.3',0,{c:'avenida',y:96,tom:'noite',p:[g('voce',0,2.5,0,'docs','choque',{mao:'papel',o:[0,1.3,1.5]})],q:'medio'});
+S('7.3',0,{c:'avenida',y:76,tom:'noite',p:[g('voce',0,2.5,0,'docs','choque',{mao:'papel',o:[0,1.3,1.5]})],q:'medio'});
 S('7.3','mansao',fest([g('ferraz',0,2.6,0,'bebe','sorriso',{mao:'copo',o:'cam'}),g('convidada',-.95,3.2,15,'riso','sorriso'),g('banq',.95,3.2,-15,'ri','sorriso')],{q:'geral',em:['ferraz','convidada','banq']}));
 S('7.4',0,fest([g('voce',0,3.6,0,'lento','duro',{ate:1,o:[0,0,1.8]})],{q:'geral'}));
 S('7.4','esfregou',fest([g('mae',0,2.7,35,'agachag','triste',{o:[.3,0,2.2]})],{tom:'memoria',q:'geral',obj:[{n:'balde',x:-.65,z:2.6}],flash:1}));
@@ -236,7 +236,7 @@ S('18.6','pai',{c:'casavazia',y:20,tom:'memoria',p:[g('pai',0,2.4,0,'triste','ch
 S('18.7',0,esc([g('voce',0,2.9,0,'idle','triste',{o:'cam'})],{q:'rosto',em:['voce'],mv:'in',obj:[]}));
 S('18.8',0,esc([g('voce',0,2.9,0,'idle','duro',{o:'cam'})],{q:'rosto',em:['voce'],obj:[],flash:1,fecha:.9}));
 // ============ 10 o menino
-S('10.0',0,{c:'avenida',y:96,tom:'neve',fx:'neve',p:[g('voce',0,3,0,'lento','duro',{ate:1})],q:'geral',abre:.7});
+S('10.0',0,{c:'avenida',y:76,tom:'neve',fx:'neve',p:[g('voce',0,3,0,'lento','duro',{ate:1})],q:'geral',abre:.7});
 S('10.1',0,scr({tipo:'ala'},{fov:38}));
 S('10.2',0,esc([g('voce',0,2.9,0,'teclado','duro',{o:[1,1.5,1.5]})],{q:'medio',em:['voce']}));
 S('10.3',0,hosp([g('voce',0,3.3,0,'lento','duro',{ate:.9})],{q:'geral',obj:[{n:'cafe',x:1.6,z:3.1,f:-14}]}));
@@ -266,7 +266,7 @@ S('11.3',0,cf([g('voce',-.5,2.6,40,'senta','sorriso',{o:'renata',fala:1}),g('ren
 S('11.3','ofereceu',cf([g('voce',-.5,2.6,40,'senta','sorriso',{o:'renata',fala:1}),g('renata',.5,2.6,-40,'senta','medo',{o:'voce'})],{q:'close',em:['voce'],az:22}));
 S('11.4',0,cf([g('voce',-.5,2.6,40,'senta','sorriso',{o:'renata'}),g('renata',.5,2.6,-40,'senta','raiva',{o:'voce'})],{q:'close',em:['renata'],az:-22}));
 S('11.5',0,scr({tipo:'noticia',chapeu:'ESCÂNDALO',l:['JORNALISTA INVENTAVA','NOTÍCIAS, DIZEM','FONTES']}));
-S('11.5','mentira',{c:'avenida',y:96,tom:'noite',p:[g('renata',0,2.5,0,'triste','choque',{o:'cam'}),g('h1',-.95,3.2,30,'tel','duro',{mao:'telefone',o:'renata'}),g('m1',.95,3.3,-30,'ouve','duro',{o:'renata'})],q:'meio',em:['renata']});
+S('11.5','mentira',{c:'avenida',y:76,tom:'noite',p:[g('renata',0,2.5,0,'triste','choque',{o:'cam'}),g('h1',-.95,3.2,30,'tel','duro',{mao:'telefone',o:'renata'}),g('m1',.95,3.3,-30,'ouve','duro',{o:'renata'})],q:'meio',em:['renata']});
 S('11.6',0,red([g('renata',0,2.4,10,'triste','choro',{lagrima:1,curva:8})],{q:'close',tom:'triste'}));
 S('11.7',0,tv([g('voce',0,2.5,0,'lamenta','triste',{o:'cam',fala:1})],{q:'medio'}));
 S('11.8',0,{c:'palco',y:95,tom:'festa',p:['h1','m1','h2','m2'].map((n,i)=>g(n,(i-1.5)*.75,2.8+(i%2)*.3,0,'palmas','sorriso',{t0:i*2})),q:'geral',fecha:.7});
@@ -317,7 +317,7 @@ S('14.2',0,{c:'redacao',y:185,tom:'triste',p:[g('renata',0,2.4,0,'triste','choqu
 S('14.3',0,{c:'rua',y:100,tom:'dia',p:[g('h5',0,2.5,0,'zanga','raiva',{o:'cam',fala:1})],q:'medio'});
 S('14.3','montagem',{c:'rua',y:10,tom:'dia',p:[g('m1',0,2.5,0,'ombros','duro',{o:'cam',fala:1})],q:'medio'});
 S('14.3','homem',{c:'uni',y:-4,tom:'dia',p:[g('senhora',0,2.5,0,'zanga','triste',{o:'cam',fala:1})],q:'medio'});
-S('14.4',0,{c:'avenida',y:96,tom:'noite',p:[g('voce',0,3.5,0,'lento','duro',{ate:1,o:'cam'}),g('policia',-.65,3.7,0,'lento','duro',{ate:1}),g('policia2',.65,3.7,0,'lento','duro',{ate:1,t0:.4})],q:'geral'});
+S('14.4',0,{c:'avenida',y:76,tom:'noite',p:[g('voce',0,3.5,0,'lento','duro',{ate:1,o:'cam'}),g('policia',-.65,3.7,0,'lento','duro',{ate:1}),g('policia2',.65,3.7,0,'lento','duro',{ate:1,t0:.4})],q:'geral'});
 S('14.4','pessoas',praca(MULT(14),{q:'geral',pes:0,mv:'lado',fov:34}));
 S('14.5',0,praca([g('voce',0,2.4,0,'idle','duro',{o:'cam'}),...MULT(8,5,'vela',3.7)],{q:'close',em:['voce'],mv:'in'}));
 S('14.6',0,praca(MULT(12,5),{q:'geral',pes:0,mv:'in',fov:30}));

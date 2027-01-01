@@ -1,6 +1,6 @@
 // node render.mjs ver [filtro] -> um fotograma por plano em out/vilao/prev ; node render.mjs filme k n -> planos k mod n em mp4
 import fs from 'fs';import {spawn} from 'child_process';import {servidor,pagina,RAIZ} from './serve.mjs';import {planos,TEMPO as TT} from './planos.mjs';
-const [,,modo,a1,a2]=process.argv,TEMPO=TT(),S=planos(),B=RAIZ+'/out/hades/',FPS=24;fs.mkdirSync(B+'prev',{recursive:true});fs.mkdirSync(B+'seg',{recursive:true});
+const [,,modo,a1,a2]=process.argv,TEMPO=TT(),S=planos(),B=RAIZ+'/out/hades/',FPS=24;if(modo=="filme")process.env.QP??="&q=.75";fs.mkdirSync(B+'prev',{recursive:true});fs.mkdirSync(B+'seg',{recursive:true});
 const ver=modo=='ver',s=await servidor();let {b,p}=await pagina(s,ver?960:1920);
 const escolhe=ver?S.filter(x=>{if(!a1)return 1;if(/^\d+\/\d+$/.test(a1)){const[k,n]=a1.split('/');return x.id%n==k}return a1.split(',').some(q=>q.includes('-')?x.id>=+q.split('-')[0]&&x.id<=+q.split('-')[1]:q==x.id)}):(a1.includes(',')?S.filter(x=>a1.split(',').includes(''+x.id)):S.filter(x=>x.id%+a2==+a1));
 escolhe.sort((a,b)=>a.c<b.c?-1:a.c>b.c?1:a.id-b.id);

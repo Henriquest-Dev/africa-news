@@ -327,7 +327,7 @@ S('14.8',0,tv([g('voce',0,2.5,0,'idle','sorriso',{o:'cam'})],{q:'close',tom:'noi
 S('14.8','agradece',praca(MULT(14,7),{q:'geral',pes:0,mv:'out',fov:36,fecha:1}));
 // ============ 15 final
 const cela=(p,o={})=>({c:'cela',y:0,tom:'cela',p,...o});
-S('15.0',0,cela([g('voce',0,2.4,10,'triste','triste')],{q:'geral',abre:.9,obj:[{n:'portao',x:0,z:1.35}]}));
+S('15.0',0,cela([g('voce',.2,2.4,10,'triste','triste')],{q:'geral',abre:.9,obj:[{n:'portao',x:0,z:1.35}]}));
 S('15.1',0,cela([g('voce',0,2.4,0,'idle',{Blink:1,BrowInnerUp:.5})],{q:'rosto',mv:'in'}));
 S('15.1','casa',casa([],{obj:MOB,fx:'pinga',cam:[0,1.5,0],alvo:[0,1.25,2.8],fov:46,bok:0,flash:1}));
 S('15.2',0,casa([g('menino',.15,2.9,0,'idle','neutro',{o:'cam'})],{q:'geral',obj:MOB,mv:'in'}));
